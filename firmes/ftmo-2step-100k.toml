@@ -1,0 +1,35 @@
+# FTMO Challenge 2-Step, compte de 100 000 $ (CFD US100). Lu sur ftmo.com le 26/11/2026.
+id = "ftmo-2step"
+nom = "FTMO"
+plan = "2-Step 100K"
+marche = "cfd"
+prix = 592.8                 # 540 € au taux EUR/USD de 1,0978 (Yahoo, 26/11/2026)
+prix_affiche = "540 € une fois, remboursés avec le premier paiement"
+prix_mensuel = false
+activation = 0
+cibles = [10000, 5000]       # phase 1 : +10 %, phase 2 : +5 %
+jours_min = 4                # par phase
+consistance = false
+unite_par_point = 0.01       # taille quasi continue (0,01 lot) ; FTMO ne publie pas de plafond de lots
+verifie_le = "2026-11-26"
+sources = ["https://ftmo.com/en/trading-objectives/", "https://ftmo.com/en/comparison-table/",
+           "https://ftmo.com/en/faq/is-the-entry-fee-refunded/", "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/"]
+notes = "Perte du jour mesurée sur le flottant contre le solde de 00:00 (heure de Prague). Sur le compte financé, pas d'ordre 2 min avant et après les annonces importantes."
+
+[evaluation]
+taille = 100000
+perte_max = 10000
+dd = "statique"
+perte_jour = 5000
+
+[finance]
+taille = 100000
+perte_max = 10000
+dd = "statique"
+perte_jour = 5000
+
+[paiement]
+partage = 0.8
+cycle = 10                   # première demande 14 jours après le premier trade, puis toutes les 2 semaines
+retrait_min = 20
+rembourse = true

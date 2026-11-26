@@ -1,0 +1,34 @@
+# FTMO Challenge 1-Step, compte de 100 000 $ (CFD US100). Lu sur ftmo.com le 26/11/2026.
+id = "ftmo-1step"
+nom = "FTMO"
+plan = "1-Step 100K"
+marche = "cfd"
+prix = 547.8                 # 499 € au taux EUR/USD de 1,0978 (Yahoo, 26/11/2026)
+prix_affiche = "499 € une fois, non remboursés"
+prix_mensuel = false
+activation = 0
+cibles = [10000]
+jours_min = 0
+consistance = 0.5            # meilleur jour ≤ 50 % du gain total, sinon on continue à trader
+unite_par_point = 0.01
+verifie_le = "2026-11-26"
+sources = ["https://ftmo.com/en/trading-objectives/", "https://ftmo.com/en/comparison-table/",
+           "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/"]
+notes = "Perte maximale de 10 % qui suit le plus haut solde de 00:00 (Prague), sans blocage publié."
+
+[evaluation]
+taille = 100000
+perte_max = 10000
+dd = "fin_de_jour"
+perte_jour = 3000
+
+[finance]
+taille = 100000
+perte_max = 10000
+dd = "fin_de_jour"
+perte_jour = 3000
+
+[paiement]
+partage = 0.9
+cycle = 10
+consistance = 0.5

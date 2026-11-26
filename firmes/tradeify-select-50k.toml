@@ -1,0 +1,37 @@
+# Tradeify Select 50K, consistance 40 % (futures), compte financé « Select Flex ». Lu le 26/11/2026.
+id = "tradeify"
+nom = "Tradeify"
+plan = "Select 50K"
+marche = "futures"
+prix = 174                   # la page affiche 165 $ et 174 $ pour la même offre : on garde le plus cher
+prix_affiche = "174 $ une fois (sans promotion)"
+prix_mensuel = false
+activation = 0
+cibles = [3000]
+jours_min = 3
+consistance = 0.4
+unite_par_point = 2.0
+unites_max = 40              # 4 minis = 40 micros
+contrats_max = 4
+verifie_le = "2026-11-26"
+sources = ["https://tradeify.co/", "https://help.tradeify.co/ (articles 12853921, 12853966, 10495897 : pages en 403, lus par extraits de recherche)"]
+notes = "Plancher de l'évaluation sans blocage publié : on le laisse monter (hypothèse prudente). Tout fermer à 16:45 ET."
+
+[evaluation]
+taille = 50000
+perte_max = 2000
+dd = "fin_de_jour"
+
+[finance]
+taille = 50000
+perte_max = 2000
+dd = "fin_de_jour"
+dd_blocage = 100             # bloqué à 50 100 $ quand la clôture atteint 52 100 $
+
+[paiement]
+partage = 0.9
+cycle = 5
+jours_gagnants_min = 5
+gain_min_jour = 150
+retrait_max = 2500
+part_max = 0.5

@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-26",
+ "ia": "claude-code",
+ "consigne": "Pour la prochaine séance, sortez des familles déjà publiées (cassure du range d'ouverture, momentum de clôture, gap) et cherchez des situations plus rares où le mouvement attendu par trade est assez grand pour que l'avantage brut dépasse nettement les quelque 0,1 R de frais.",
+ "idees": [
+  "I010",
+  "I011",
+  "I012"
+ ],
+ "directeur": {
+  "memo": "Séance close : trois idées testées, trois rejetées dès l'étape de construction, car aucune ne bat le pile ou face sur 2010-2019. I010 (retour après un choc brutal sur 30 minutes) obtient p = 0,137 pour un seuil de 0,0125, avec +0,064 R par trade avant frais mais −0,077 R après, sur 658 trades. I011 (cassure rare d'un range de 2 à 4 heures) obtient p = 0,795 pour un seuil de 0,0125, avec −0,002 R avant frais et −0,129 R après, sur 1 401 trades : la cassure ne rapporte rien, même sans coûts. I012 (retour vers la moyenne de 1 à 2 heures) obtient p = 0,346 pour un seuil de 0,0250, avec +0,038 R avant frais et −0,089 R après, sur 1 472 trades. Ce que ça apprend : avec des stops de 0,15 à 0,25 ATR, les frais coûtent environ 0,13 à 0,14 R par trade, soit plus que tout avantage brut mesuré, et les variantes intraday de « retour » et de cassure s'épuisent ; le registre compte 12 idées, 0 validée, 0 ouverture du coffre.",
+  "consigne": "Quitte les familles « retour » intraday et « donchian » et cherche des idées où le stop, mesuré en ATR, est assez large pour que les frais deviennent négligeables en R, quitte à trader beaucoup moins souvent."
+ },
+ "etat": {
+  "idees": 12,
+  "validees": 0,
+  "ouvertures_coffre": 0
+ },
+ "cout_dollars": 0.0
+}

@@ -1,0 +1,11 @@
+.venv
+donnees
+desk
+tests
+registre
+bots
+firmes
+outils
+*.log
+ARRET
+.env

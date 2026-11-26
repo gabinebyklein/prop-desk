@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-26",
+ "ia": "claude-code",
+ "consigne": "Première séance : commence par les familles les plus documentées dans la recherche publique.",
+ "idees": [
+  "I001",
+  "I002",
+  "I003",
+  "I004"
+ ],
+ "directeur": {
+  "memo": "La séance a testé quatre idées intraday sur 2010-2019 : la cassure du range d'ouverture de 15 à 60 minutes (I001), le momentum de fin de séance après un fort début de journée (I002), la cassure du range d'ouverture de 5 minutes (I003) et le comblement des gaps moyens à larges (I004), et le code les a toutes rejetées dès l'étape de construction. Aucune ne bat le pile ou face une fois pris en compte le nombre de combinaisons essayées : p = 0,754 pour un seuil de 0,0056 (I001), p = 0,573 pour 0,0083 (I002), p = 0,137 pour 0,0125 (I003) et p = 0,176 pour 0,0063 (I004). Avant frais, la meilleure combinaison de chaque idée gagne à peine +0,006 R, +0,031 R, +0,044 R et +0,036 R par trade ; après frais, elle perd -0,107 R, -0,109 R, -0,083 R et -0,024 R. La leçon : des frais d'environ 0,06 à 0,14 R par trade effacent à chaque fois tout l'avantage brut, et ces effets publiés depuis longtemps (Crabel 1990, Gao et al., Zarattini et al., comblement de gap) semblent déjà arbitrés sur la période. État du registre : 4 idées, 0 validée, 0 ouverture du coffre.",
+  "consigne": "Pour la prochaine séance, sortez des familles déjà publiées (cassure du range d'ouverture, momentum de clôture, gap) et cherchez des situations plus rares où le mouvement attendu par trade est assez grand pour que l'avantage brut dépasse nettement les quelque 0,1 R de frais."
+ },
+ "etat": {
+  "idees": 4,
+  "validees": 0,
+  "ouvertures_coffre": 0
+ },
+ "cout_dollars": 0.0
+}

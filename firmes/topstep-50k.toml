@@ -1,0 +1,44 @@
+# Topstep Trading Combine 50K (futures, chemin Standard). Lu sur help.topstep.com le 26/11/2026.
+id = "topstep"
+nom = "Topstep"
+plan = "Trading Combine 50K"
+marche = "futures"
+prix = 49
+prix_affiche = "49 $ par mois + 149 $ d'activation du compte financé"
+prix_mensuel = true
+activation = 149
+cibles = [3000]
+jours_min = 2
+consistance = 0.55           # meilleur jour ≤ 55 % du gain : sinon l'objectif monte, sans échec
+unite_par_point = 2.0        # micro Nasdaq (MNQ)
+unites_max = 50              # 5 minis = 50 micros
+contrats_max = 5
+verifie_le = "2026-11-26"
+sources = ["https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+           "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+           "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+           "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+           "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"]
+notes = "Perte du jour de 1 000 $ en option, non choisie ici. Tout fermer à 15:10 CT. Plafond de retrait : 2 000 $ (Payout Policy) ; une autre page annonce 5 000 $, on garde le plus prudent."
+
+[evaluation]
+taille = 50000
+perte_max = 2000
+dd = "fin_de_jour"
+dd_blocage = 0               # le plancher s'arrête au solde de départ
+
+[finance]
+taille = 50000
+perte_max = 2000
+dd = "fin_de_jour"
+dd_blocage = 0
+
+[paiement]
+partage = 0.9
+cycle = 5
+jours_gagnants_min = 5
+gain_min_jour = 150
+retrait_min = 125
+retrait_max = 2000
+part_max = 0.5
+plancher_apres = "depart"    # après chaque retrait, la perte maximale revient au solde de départ

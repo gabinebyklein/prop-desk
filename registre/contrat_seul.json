@@ -1,0 +1,659 @@
+{
+ "reglages": {
+  "heure": 600,
+  "stop_atr": 0.15,
+  "cible": 2.0
+ },
+ "stats": {
+  "n": 1484,
+  "gagnants": 36,
+  "espR": -0.007,
+  "totR": -10.6,
+  "pf": 0.99,
+  "pire_baisseR": -71.4,
+  "par_an": 216,
+  "t": -0.2
+ },
+ "par_firme": [
+  {
+   "firme": "ftmo-1step",
+   "nom": "FTMO 1-Step 100K",
+   "meilleure": {
+    "firme": "ftmo-1step",
+    "mode": "fixe",
+    "risque": 0.01,
+    "n": 726,
+    "taux": 38.3,
+    "seances_med": 36,
+    "cout_moyen": 548,
+    "paye_moyen": 1828,
+    "esperance": 1280,
+    "cout_par_compte": 1431,
+    "paye_si_reussie": 4774,
+    "premier_retrait": 62.9,
+    "raisons": {
+     "marge épuisée": 448
+    },
+    "sautes": 0.0,
+    "plafonnes": 0.0
+   },
+   "toutes": [
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.01,
+     "n": 726,
+     "taux": 38.3,
+     "seances_med": 36,
+     "cout_moyen": 548,
+     "paye_moyen": 1828,
+     "esperance": 1280,
+     "cout_par_compte": 1431,
+     "paye_si_reussie": 4774,
+     "premier_retrait": 62.9,
+     "raisons": {
+      "marge épuisée": 448
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.02,
+     "n": 742,
+     "taux": 32.6,
+     "seances_med": 9,
+     "cout_moyen": 548,
+     "paye_moyen": 1655,
+     "esperance": 1107,
+     "cout_par_compte": 1680,
+     "paye_si_reussie": 5074,
+     "premier_retrait": 42.1,
+     "raisons": {
+      "marge épuisée": 500
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.03,
+     "n": 742,
+     "taux": 32.1,
+     "seances_med": 7,
+     "cout_moyen": 548,
+     "paye_moyen": 1600,
+     "esperance": 1052,
+     "cout_par_compte": 1708,
+     "paye_si_reussie": 4987,
+     "premier_retrait": 32.8,
+     "raisons": {
+      "marge épuisée": 504
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.015,
+     "n": 740,
+     "taux": 32.6,
+     "seances_med": 16,
+     "cout_moyen": 548,
+     "paye_moyen": 1483,
+     "esperance": 936,
+     "cout_par_compte": 1682,
+     "paye_si_reussie": 4555,
+     "premier_retrait": 49.0,
+     "raisons": {
+      "marge épuisée": 499
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.0075,
+     "n": 713,
+     "taux": 37.4,
+     "seances_med": 53,
+     "cout_moyen": 548,
+     "paye_moyen": 1318,
+     "esperance": 770,
+     "cout_par_compte": 1463,
+     "paye_si_reussie": 3520,
+     "premier_retrait": 62.9,
+     "raisons": {
+      "marge épuisée": 446
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.005,
+     "n": 621,
+     "taux": 28.8,
+     "seances_med": 82,
+     "cout_moyen": 548,
+     "paye_moyen": 464,
+     "esperance": -84,
+     "cout_par_compte": 1900,
+     "paye_si_reussie": 1610,
+     "premier_retrait": 52.5,
+     "raisons": {
+      "marge épuisée": 414,
+      "un an sans atteindre l'objectif": 28
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-1step",
+     "mode": "fixe",
+     "risque": 0.0025,
+     "n": 619,
+     "taux": 0.0,
+     "seances_med": null,
+     "cout_moyen": 548,
+     "paye_moyen": 0,
+     "esperance": -548,
+     "cout_par_compte": null,
+     "paye_si_reussie": 0,
+     "premier_retrait": 0.0,
+     "raisons": {
+      "un an sans atteindre l'objectif": 460,
+      "marge épuisée": 159
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    }
+   ]
+  },
+  {
+   "firme": "ftmo-2step",
+   "nom": "FTMO 2-Step 100K",
+   "meilleure": {
+    "firme": "ftmo-2step",
+    "mode": "fixe",
+    "risque": 0.015,
+    "n": 728,
+    "taux": 32.0,
+    "seances_med": 37,
+    "cout_moyen": 593,
+    "paye_moyen": 2047,
+    "esperance": 1455,
+    "cout_par_compte": 1852,
+    "paye_si_reussie": 6397,
+    "premier_retrait": 78.5,
+    "raisons": {
+     "marge épuisée": 495
+    },
+    "sautes": 0.0,
+    "plafonnes": 0.0
+   },
+   "toutes": [
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.015,
+     "n": 728,
+     "taux": 32.0,
+     "seances_med": 37,
+     "cout_moyen": 593,
+     "paye_moyen": 2047,
+     "esperance": 1455,
+     "cout_par_compte": 1852,
+     "paye_si_reussie": 6397,
+     "premier_retrait": 78.5,
+     "raisons": {
+      "marge épuisée": 495
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.03,
+     "n": 740,
+     "taux": 20.7,
+     "seances_med": 11,
+     "cout_moyen": 593,
+     "paye_moyen": 2002,
+     "esperance": 1409,
+     "cout_par_compte": 2867,
+     "paye_si_reussie": 9682,
+     "premier_retrait": 52.3,
+     "raisons": {
+      "marge épuisée": 587
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.02,
+     "n": 731,
+     "taux": 25.4,
+     "seances_med": 22,
+     "cout_moyen": 593,
+     "paye_moyen": 1804,
+     "esperance": 1212,
+     "cout_par_compte": 2330,
+     "paye_si_reussie": 7092,
+     "premier_retrait": 71.5,
+     "raisons": {
+      "marge épuisée": 545
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.01,
+     "n": 693,
+     "taux": 29.9,
+     "seances_med": 61,
+     "cout_moyen": 593,
+     "paye_moyen": 1511,
+     "esperance": 919,
+     "cout_par_compte": 1985,
+     "paye_si_reussie": 5060,
+     "premier_retrait": 89.9,
+     "raisons": {
+      "marge épuisée": 486
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.0075,
+     "n": 650,
+     "taux": 24.9,
+     "seances_med": 80,
+     "cout_moyen": 593,
+     "paye_moyen": 668,
+     "esperance": 76,
+     "cout_par_compte": 2379,
+     "paye_si_reussie": 2682,
+     "premier_retrait": 75.3,
+     "raisons": {
+      "marge épuisée": 455,
+      "un an sans atteindre l'objectif": 33
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.005,
+     "n": 619,
+     "taux": 4.2,
+     "seances_med": 108,
+     "cout_moyen": 593,
+     "paye_moyen": 20,
+     "esperance": -573,
+     "cout_par_compte": 14113,
+     "paye_si_reussie": 479,
+     "premier_retrait": 57.7,
+     "raisons": {
+      "marge épuisée": 344,
+      "un an sans atteindre l'objectif": 249
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "ftmo-2step",
+     "mode": "fixe",
+     "risque": 0.0025,
+     "n": 619,
+     "taux": 0.0,
+     "seances_med": null,
+     "cout_moyen": 593,
+     "paye_moyen": 0,
+     "esperance": -593,
+     "cout_par_compte": null,
+     "paye_si_reussie": 0,
+     "premier_retrait": 0.0,
+     "raisons": {
+      "un an sans atteindre l'objectif": 537,
+      "marge épuisée": 82
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    }
+   ]
+  },
+  {
+   "firme": "topstep",
+   "nom": "Topstep Trading Combine 50K",
+   "meilleure": {
+    "firme": "topstep",
+    "mode": "fixe",
+    "risque": 0.015,
+    "n": 742,
+    "taux": 18.9,
+    "seances_med": 4,
+    "cout_moyen": 77,
+    "paye_moyen": 210,
+    "esperance": 133,
+    "cout_par_compte": 409,
+    "paye_si_reussie": 1113,
+    "premier_retrait": 25.0,
+    "raisons": {
+     "marge épuisée": 602
+    },
+    "sautes": 0.0,
+    "plafonnes": 0.0
+   },
+   "toutes": [
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.015,
+     "n": 742,
+     "taux": 18.9,
+     "seances_med": 4,
+     "cout_moyen": 77,
+     "paye_moyen": 210,
+     "esperance": 133,
+     "cout_par_compte": 409,
+     "paye_si_reussie": 1113,
+     "premier_retrait": 25.0,
+     "raisons": {
+      "marge épuisée": 602
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.01,
+     "n": 741,
+     "taux": 22.3,
+     "seances_med": 12,
+     "cout_moyen": 87,
+     "paye_moyen": 212,
+     "esperance": 125,
+     "cout_par_compte": 391,
+     "paye_si_reussie": 952,
+     "premier_retrait": 46.1,
+     "raisons": {
+      "marge épuisée": 576
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.02,
+     "n": 742,
+     "taux": 19.7,
+     "seances_med": 2,
+     "cout_moyen": 78,
+     "paye_moyen": 127,
+     "esperance": 48,
+     "cout_par_compte": 398,
+     "paye_si_reussie": 644,
+     "premier_retrait": 17.1,
+     "raisons": {
+      "marge épuisée": 596
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.0075,
+     "n": 738,
+     "taux": 24.1,
+     "seances_med": 21,
+     "cout_moyen": 109,
+     "paye_moyen": 153,
+     "esperance": 44,
+     "cout_par_compte": 450,
+     "paye_si_reussie": 634,
+     "premier_retrait": 60.1,
+     "raisons": {
+      "marge épuisée": 560
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.03,
+     "n": 742,
+     "taux": 14.6,
+     "seances_med": 2,
+     "cout_moyen": 71,
+     "paye_moyen": 85,
+     "esperance": 14,
+     "cout_par_compte": 486,
+     "paye_si_reussie": 583,
+     "premier_retrait": 10.2,
+     "raisons": {
+      "marge épuisée": 634
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.8
+    },
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.005,
+     "n": 714,
+     "taux": 26.3,
+     "seances_med": 53,
+     "cout_moyen": 172,
+     "paye_moyen": 97,
+     "esperance": -75,
+     "cout_par_compte": 653,
+     "paye_si_reussie": 367,
+     "premier_retrait": 72.9,
+     "raisons": {
+      "marge épuisée": 526
+     },
+     "sautes": 1.1,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "topstep",
+     "mode": "fixe",
+     "risque": 0.0025,
+     "n": 619,
+     "taux": 3.7,
+     "seances_med": 112,
+     "cout_moyen": 429,
+     "paye_moyen": 1,
+     "esperance": -428,
+     "cout_par_compte": 11549,
+     "paye_si_reussie": 22,
+     "premier_retrait": 13.0,
+     "raisons": {
+      "marge épuisée": 372,
+      "un an sans atteindre l'objectif": 224
+     },
+     "sautes": 19.9,
+     "plafonnes": 0.0
+    }
+   ]
+  },
+  {
+   "firme": "tradeify",
+   "nom": "Tradeify Select 50K",
+   "meilleure": {
+    "firme": "tradeify",
+    "mode": "fixe",
+    "risque": 0.01,
+    "n": 741,
+    "taux": 20.2,
+    "seances_med": 10,
+    "cout_moyen": 174,
+    "paye_moyen": 221,
+    "esperance": 47,
+    "cout_par_compte": 860,
+    "paye_si_reussie": 1091,
+    "premier_retrait": 46.7,
+    "raisons": {
+     "marge épuisée": 591
+    },
+    "sautes": 0.0,
+    "plafonnes": 0.0
+   },
+   "toutes": [
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.01,
+     "n": 741,
+     "taux": 20.2,
+     "seances_med": 10,
+     "cout_moyen": 174,
+     "paye_moyen": 221,
+     "esperance": 47,
+     "cout_par_compte": 860,
+     "paye_si_reussie": 1091,
+     "premier_retrait": 46.7,
+     "raisons": {
+      "marge épuisée": 591
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.0075,
+     "n": 738,
+     "taux": 23.6,
+     "seances_med": 20,
+     "cout_moyen": 174,
+     "paye_moyen": 179,
+     "esperance": 5,
+     "cout_par_compte": 738,
+     "paye_si_reussie": 757,
+     "premier_retrait": 59.2,
+     "raisons": {
+      "marge épuisée": 564
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.005,
+     "n": 714,
+     "taux": 26.3,
+     "seances_med": 53,
+     "cout_moyen": 174,
+     "paye_moyen": 152,
+     "esperance": -22,
+     "cout_par_compte": 661,
+     "paye_si_reussie": 578,
+     "premier_retrait": 75.0,
+     "raisons": {
+      "marge épuisée": 526
+     },
+     "sautes": 1.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.02,
+     "n": 742,
+     "taux": 10.0,
+     "seances_med": 5,
+     "cout_moyen": 174,
+     "paye_moyen": 108,
+     "esperance": -66,
+     "cout_par_compte": 1745,
+     "paye_si_reussie": 1085,
+     "premier_retrait": 23.0,
+     "raisons": {
+      "marge épuisée": 668
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.1
+    },
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.015,
+     "n": 742,
+     "taux": 13.5,
+     "seances_med": 6,
+     "cout_moyen": 174,
+     "paye_moyen": 107,
+     "esperance": -67,
+     "cout_par_compte": 1291,
+     "paye_si_reussie": 791,
+     "premier_retrait": 25.0,
+     "raisons": {
+      "marge épuisée": 642
+     },
+     "sautes": 0.0,
+     "plafonnes": 0.0
+    },
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.03,
+     "n": 743,
+     "taux": 3.9,
+     "seances_med": 3,
+     "cout_moyen": 174,
+     "paye_moyen": 15,
+     "esperance": -159,
+     "cout_par_compte": 4458,
+     "paye_si_reussie": 388,
+     "premier_retrait": 10.3,
+     "raisons": {
+      "marge épuisée": 714
+     },
+     "sautes": 0.0,
+     "plafonnes": 1.8
+    },
+    {
+     "firme": "tradeify",
+     "mode": "fixe",
+     "risque": 0.0025,
+     "n": 619,
+     "taux": 3.2,
+     "seances_med": 110,
+     "cout_moyen": 174,
+     "paye_moyen": 0,
+     "esperance": -174,
+     "cout_par_compte": 5385,
+     "paye_si_reussie": 0,
+     "premier_retrait": 10.0,
+     "raisons": {
+      "marge épuisée": 375,
+      "un an sans atteindre l'objectif": 224
+     },
+     "sautes": 19.8,
+     "plafonnes": 0.0
+    }
+   ]
+  }
+ ],
+ "date": "2026-11-26"
+}

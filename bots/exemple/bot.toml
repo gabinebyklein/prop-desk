@@ -1,0 +1,18 @@
+# Bot d'exemple : il trade à PILE OU FACE (aucun avantage). Il sert à montrer la mécanique du bot
+# (ordres, stop, cible, Discord, garde-fous, bouton d'arrêt), jamais à gagner. Papier seulement.
+idee = "exemple"
+valide = false
+famille = "pile"
+firme = "topstep"
+mode_taille = "fixe"
+risque = 0.005
+instrument = "MNQ"
+
+[reglages]
+heure = 600
+stop_atr = 0.15
+cible = 2.0
+
+[garde_fous]
+arret_jour = 0.5
+arret_objectif = true
