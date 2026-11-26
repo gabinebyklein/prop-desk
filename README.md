@@ -2,7 +2,7 @@
 
 **Une mini-agence d'agents IA qui cherche, teste et rejette des stratégies de trading sur 16 ans de Nasdaq à la minute, puis règle un bot sur les règles exactes des prop firms (FTMO, Topstep, Tradeify).**
 
-Page du projet : le dossier `web/` (`python -m http.server -d web`, puis http://localhost:8000).
+Page du projet : https://prop-desk-drab.vercel.app
 
 Des agents Claude proposent et critiquent. Du code Python teste et décide. Aucun agent ne peut changer un verdict ni passer un ordre.
 
