@@ -46,6 +46,9 @@ def main(argv=None):
     b.add_argument("--direct", action="store_true", help="flux Yahoo en direct, papier")
     b.add_argument("--reel", choices=["tradovate", "mt5"])
     b.add_argument("--repartir", action="store_true", help="efface le fichier ARRET avant de démarrer")
+    cp = sous.add_parser("compte", help="« Mon challenge » en direct depuis le pont MT5")
+    cp.add_argument("--port", type=int, default=4430)
+    cp.add_argument("--fichier", help="chemin de propdesk_compte.json si MT5 n'est pas trouvé")
     sous.add_parser("stop")
     sous.add_parser("site")
     x = a.parse_args(argv)
@@ -71,6 +74,9 @@ def main(argv=None):
         r = V.construire(s, D.contexte(s), x.famille, choix)
         print(json.dumps({k: r[k] for k in ("combinaisons", "seuil", "meilleur", "passe", "raisons")},
                          ensure_ascii=False, indent=1, default=str))
+    elif x.cmd == "compte":
+        from . import compte
+        compte.servir(x.port, x.fichier)
     elif x.cmd == "stop":
         from .bot import arret
         arret.demander()

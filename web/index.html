@@ -2,29 +2,41 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prop Desk · l'agence qui construit un bot pour les challenges</title>
 <meta name="description" content="Une mini-agence d'agents IA qui cherche, teste et rejette des stratégies de trading sur 16 ans de Nasdaq à la minute, puis règle un bot sur les règles des prop firms (FTMO, Topstep, Tradeify).">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hud">
-  <div class="hud-l"><span class="logo" aria-hidden="true">▚▞</span><b>PROP DESK</b><span class="sourd">/ AGENCE DE RECHERCHE · BOT DE CHALLENGE</span></div>
+<header class="barre">
+  <span class="marque">PROP DESK</span>
+  <span class="section" id="section">Comprendre</span>
+  <span class="meta"><span class="point" aria-hidden="true"></span><span id="maj">—</span></span>
+  <span class="meta cache-mobile" id="metas"></span>
+  <span class="espace"></span>
   <nav class="onglets" aria-label="Sections">
-    <a href="#comprendre">Comprendre</a>
-    <a href="#agence">Agence</a>
-    <a href="#challenges">Challenges</a>
-    <a href="#bot">Bot</a>
-    <a href="#methode">Méthode</a>
+    <a href="#comprendre" data-code="CMP"><kbd>CMP</kbd>Comprendre</a>
+    <a href="#agence" data-code="AGC"><kbd>AGC</kbd>Agence</a>
+    <a href="#challenges" data-code="CHL"><kbd>CHL</kbd>Challenges</a>
+    <a href="#bot" data-code="BOT"><kbd>BOT</kbd>Bot</a>
+    <a href="#methode" data-code="MET"><kbd>MET</kbd>Méthode</a>
+    <a href="#monchallenge" data-code="MCH" class="mc"><kbd>MCH</kbd>Mon challenge</a>
   </nav>
-  <div class="hud-r"><span class="point" aria-hidden="true"></span><span id="maj">—</span><span class="sourd">LECTURE SEULE</span></div>
+  <label class="cmd" title="Tapez un code (AGC, BOT…), une idée (I007) ou une firme (FTMO)"><span class="invite">&gt;</span><input id="cmd" placeholder="code, I007, FTMO" autocomplete="off" spellcheck="false" aria-label="Barre de commande"><kbd>GO</kbd></label>
+  <span class="horloge cache-mobile" id="horloge"></span>
 </header>
-<div class="bandeau" aria-hidden="true"><div class="defilant" id="bandeau"></div></div>
+<div class="bandeau" aria-hidden="true"><span class="etiquette">DESK</span><div class="fenetre"><div class="piste" id="bandeau"></div></div></div>
 <main id="page"><p class="vide">Chargement…</p></main>
-<dialog id="fiche"><button class="fermer" aria-label="Fermer">×</button><div id="fiche-corps"></div></dialog>
+<footer class="sources" id="sources"></footer>
+<aside class="fiche" id="fiche" aria-hidden="true"><button class="fermer" aria-label="Fermer">×</button><div id="fiche-corps"></div></aside>
+<div class="voile" id="voile"></div>
+<div class="bulle" id="bulle" hidden></div>
+<script src="moteur.js"></script>
 <script src="app.js"></script>
+<script src="monchallenge.js"></script>
 </body>
 </html>

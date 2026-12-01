@@ -7,3 +7,4 @@ ARRET
 registre_seance*.log
 .DS_Store
 .vercel
+launchd/

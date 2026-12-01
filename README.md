@@ -58,6 +58,16 @@ Au 26 novembre 2026 : **12 idées** proposées par les agents (cassure d'ouvertu
 
 Les règles de chaque firme sont dans `firmes/*.toml`, avec les pages officielles et la date de lecture (26/11/2026). Apex et Lucid ne sont pas simulés : pages officielles inaccessibles ou prix non publiés. Plutôt rien qu'un chiffre inventé.
 
+## Mon challenge : ton compte, lu en direct
+
+L'onglet « Mon challenge » de la page lit un compte MT5 réel et calcule la mise qui maximise les chances de passer le challenge, avec les règles exactes de la firme ramenées à la taille du compte.
+
+1. `web/telechargements/PropDeskPont.mq5` : un programme MT5 **en lecture seule** (il ne passe aucun ordre). Il écrit toutes les 30 secondes le solde, les positions et l'historique dans `propdesk_compte.json` (fichiers communs de MT5).
+2. En direct : `python -m desk compte` sert la page sur `http://127.0.0.1:4430/#monchallenge` et lui donne le fichier ; la page se met à jour seule. Sans rien installer : déposer le fichier sur la page en ligne.
+3. La page mesure la façon de trader (réussite, R par trade, trades par jour), puis rejoue 2 000 suites de journées tirées de l'historique du trader, pour 7 mises et deux arrêts du jour : chance de réussir, de perdre le compte, durée médiane.
+
+Le calcul se fait dans le navigateur (`web/moteur.js`) : rien ne quitte l'ordinateur. `tests/test_moteur.py` vérifie que ce moteur JavaScript juge un compte exactement comme `desk/regles.py`. Le bot ne trade pas le compte tant qu'aucune stratégie n'a passé le coffre.
+
 ## Lancer
 
 ```bash
@@ -69,7 +79,9 @@ python -m desk bot --jours 5                # le bot d'exemple rejoue 5 séances
 python -m desk bot --direct                 # en direct, papier (flux Yahoo retardé)
 python -m desk stop                         # le bouton d'arrêt
 python -m desk site                         # met à jour la page web (web/)
-pytest                                      # 18 tests
+python -m desk compte                       # « Mon challenge » en direct depuis le pont MT5
+outils/seance.sh                            # une séance sans personne (pour une tâche planifiée)
+pytest                                      # 27 tests
 ```
 
 Variables (fichier `.env`, voir `.env.exemple`) : `ANTHROPIC_API_KEY` ou `DESK_IA=claude-code`, `DISCORD_WEBHOOK`, identifiants Tradovate.
@@ -80,6 +92,7 @@ Variables (fichier `.env`, voir `.env.exemple`) : `ANTHROPIC_API_KEY` ou `DESK_I
 - `test_futur.py` : aucune stratégie ne lit une barre qu'elle n'aurait pas vue en direct ;
 - `test_bot.py` : le bot en papier donne **exactement** les mêmes trades que le backtest sur 30 séances ; le bouton d'arrêt solde tout ; le réel est refusé sans validation ;
 - `test_agence.py` : une séance complète sans IA ; une grille hors bibliothèque est refusée ; un veto ne peut que rejeter.
+- `test_moteur.py` : le moteur JavaScript de « Mon challenge » donne le même verdict que le moteur Python, trade par trade.
 
 ## Limites
 
@@ -98,6 +111,8 @@ desk/validation.py   construction, coffre, seuils
 desk/regles.py       le moteur de règles des prop firms
 desk/taille.py       nombre de contrats et garde-fous (le même code dans le simulateur et le bot)
 desk/challenge.py    tentatives décalées, espérance par tentative, comparaison au hasard
+desk/compte.py       « Mon challenge » en direct : sert la page et le fichier du pont MT5
+web/moteur.js        lecture du compte, statistiques, simulation et optimisation de la mise
 desk/agence.py       les agents et le registre ; desk/prompts/ leurs consignes
 desk/ia.py           API Claude, Claude Code ou mode démo
 desk/bot/            le bot : flux, courtiers, Discord, bouton d'arrêt
