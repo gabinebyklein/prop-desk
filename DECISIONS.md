@@ -69,3 +69,16 @@
 - **Bug trouvé et corrigé (2 déc)** : 7 entrées de contamination (D2, D3) écrites par une boucle zsh avaient un champ
   « marche » illisible (« ES 2010-11-15 ») : la garde les ignorait. Aucune décision faussée (les pré-enregistrements
   déclaraient ces contaminations), mais un test vérifie désormais que les registres du laboratoire sont bien formés.
+- **Coûts de D3 / D5 (2 déc, sans aucun achat)** : test de nécessité sur les résultats déjà inscrits (outils/plafond_couts.py) :
+  la porte E2 exigerait ≤ 0,97 tick (D3) et ≤ 1,07 tick (D5) aller-retour, alors que le plancher physique avec ordres au
+  marché est ≥ 1,28 tick (ES) à 3,0 ticks (MNQ) avec les commissions Lucid officielles. Des cotations mesurées ne peuvent pas
+  changer ces verdicts → l'achat de cotations n'est PAS recommandé pour D3/D5 (le critère B est rempli, mais il ne suffit pas :
+  il faudrait aussi que la mesure puisse changer une décision). Protocole R1 préparé (labo/protocoles/), non figé, non exécuté.
+  Interdiction de Gabin du 2 déc : AUCUN achat, crédit ou dépense sans son autorisation explicite dans une conversation ultérieure.
+- **Filtre de viabilité intégré au moteur (2 déc)** : desk/couts.py + labo/contrats.toml. Audit de l'ancien calcul :
+  (1) 3 ticks de base codés en dur, (2) marchés regroupés alors qu'un tick ne vaut pas la même chose partout. Le
+  filtre calcule désormais, trade par trade et contrat par contrat (mini par défaut, micro si le pré-enregistrement le
+  dit), le coût physique minimal en R (1 tick d'écart + commissions Lucid). Recalcul exact : D3 +0,03 R et D5 +0,004 R
+  à la porte E2 au coût minimal (< 0,08) → conclusion inchangée. Si aucune variante n'est viable, rejet immédiat
+  (porte « viabilite »), sans calculer les statistiques du niveau 2. Commission inconnue (ZN, M6E) → pas de rejet
+  par ce filtre, verdict « plancher inconnu ».

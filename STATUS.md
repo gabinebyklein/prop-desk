@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 69 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 84 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -32,9 +32,12 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 69 verts. Registre :
 - Démo papier des règles rejetées arrêtée et archivée.
 - Tests : 69 verts, dont un test qui prouve que le contrôle anti-futur attrape une famille tricheuse.
 
+- Filtre de viabilité économique intégré au moteur (desk/couts.py, labo/contrats.toml) ; rejet précoce ; 84 tests.
+- Interdiction de Gabin : aucun achat, crédit, abonnement ni dépense sans son autorisation explicite.
+
 ## Prochaine tâche
-Si Gabin accepte le critère B : devis puis achat des cotations bbo-1m, modèle de coûts mesuré et figé, puis
-rejugement compté de toutes les expériences. Sinon : nouvelles familles (une par semaine via la séance autonome).
+V2 (préfiltre d'amplitude), puis RD1 (base de connaissances du Research Director). Hypothèse candidate n°1 à
+pré-enregistrer ensuite : dérive pré-FOMC limitée à une séance Lucid (18:00 → 13:55 le jour de l'annonce).
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

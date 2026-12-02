@@ -37,6 +37,15 @@ def replication(m: dict, s: dict) -> dict:
     return _verdict("replication", raisons, "répliquée", "non répliquée", m)
 
 
+def viabilite(m: dict) -> dict:
+    """Filtre économique AVANT le niveau 2 : si aucune variante ne peut, même au coût physique minimal, tenir la
+    condition d'espérance de la porte E2, la stratégie est rejetée tout de suite (desk/couts.py)."""
+    imp = [v for v, x in m["variantes"].items() if x == "impossible"]
+    r = [] if len(imp) < len(m["variantes"]) else [
+        "aucune variante ne peut supporter le coût physique minimal (1 tick d'écart + commissions) à la porte E2"]
+    return _verdict("viabilite", r, "viable au coût minimal (à juger par E2)", "rejetée : impossible après coûts minimaux", m)
+
+
 def reference(m: dict) -> dict:
     """Une mesure de référence (ligne de base, étalonnage) : pas une stratégie, rien à valider."""
     return dict(source="desk.portes", porte="reference", passe=None, verdict="référence (pas une stratégie)",

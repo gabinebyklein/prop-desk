@@ -17,6 +17,14 @@ Chaque tâche a ses dépendances et un critère de sortie mesurable. ✅ = fait,
 | T6b | Séance autonome encadrée du dimanche | T5b | doublons et sauvetages refusés (tests) | ✅ |
 | T6c | Catalogue élargi : retour (D4), momentum (D5), orb ; archives par le code | T5b | niveaux 1 et 2 | ✅ D4 rejetée ; D5 phénomène oui, stratégie non |
 | T6d | Mesurer les vrais frais (cotations bbo-1m) puis rejuger TOUT avec un modèle de coûts figé d'avance | critère B (DECISIONS) + accord | rejugement compté | ⛔ accord + devis |
+| V1 | Filtre de viabilité économique dans le moteur (coût physique minimal par contrat, rejet précoce) | T5b | conversions testées à la main ; rejet précoce testé | ✅ |
+| V2 | Préfiltre d'amplitude AVANT le moteur : sur l'exploration (descriptif), l'effet brut minimal requis par les coûts vs le plus grand effet plausible | V1 | une hypothèse au seuil irréaliste n'est jamais lancée (test) | à faire |
+| RD1 | Research Director — base de connaissances automatique (labo/connaissances.json + .md) : statut famille × marché, effets, plafonds de coût, questions ouvertes déduites par règles | V1 | régénérée après chaque expérience (test) | à faire |
+| RD2 | Bibliothèque d'hypothèses (labo/hypotheses.toml) : mécanisme, source, effet attendu, horizon, compatibilité Lucid (à plat à 16:45), famille requise | RD1 | chaque entrée sourcée | à faire |
+| RD3 | Évaluation déterministe avant moteur : distinction (archives, voisins), viabilité (V2), puissance, compatibilité Lucid, budget d'essais | RD1, RD2, V2 | classement reproductible (test) | à faire |
+| RD4 | Séance autonome branchée sur RD3 : l'IA choisit dans le classement ou ajoute une hypothèse « à coder » (jamais exécutée sans famille testée) | RD3 | refus testés | à faire |
+| RD5 | Budget global de tests multiples (plafond d'essais par trimestre, DSR à jour) | RD3 | compteur testé | à faire |
+| M1 | Mesure des coûts en démo (architecture seulement) : collecteur de cotations, journal prix voulu / prix exécuté, analyse mini / micro par heure | compte Lucid démo (Gabin) | aucune création de compte, aucun ordre | à faire |
 | T7 | Volatilité conditionnelle pour la mise (levier prop, pas un avantage) | T3 | espérance du cycle Lucid au bootstrap par blocs vs mise fixe | à faire |
 | T8 | Données futures (RTY, YM, ZN + 6E, GC, CL, ES, NQ) | accord + achat | contrôle E0 passé | ⛔ compte Databento / achat (Gabin) |
 | T9 | Validation (2020-2023) des familles passées en E2, sur futures non vus | T5-T8 | porte E3 | ⛔ T8 |

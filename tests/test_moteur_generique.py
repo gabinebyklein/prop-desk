@@ -48,7 +48,7 @@ def _famille(nom, moyenne):
     def trades(s, p):
         rng = np.random.default_rng(int(p["x"]) * 7 + (0 if nom.endswith("vrai") else 1))
         r = rng.normal(moyenne, 1.0, len(s))
-        return [dict(date=pd.Timestamp(d), sens=1, entree=100.0, sortie=100.0 + x, risque=1.0, issue="heure")
+        return [dict(date=pd.Timestamp(d), sens=1, entree=100.0, sortie=100.0 + 100.0 * x, risque=100.0, issue="heure")
                 for d, x in zip(s.jours, r)]
     return types.SimpleNamespace(NOM=nom, BORNES={"x": [1, 2, 3]}, trades=trades)
 
@@ -56,6 +56,7 @@ def _famille(nom, moyenne):
 @pytest.fixture
 def lab(tmp_path, monkeypatch):
     shutil.copy(RACINE / "labo" / "plan.toml", tmp_path / "plan.toml")
+    shutil.copy(RACINE / "labo" / "contrats.toml", tmp_path / "contrats.toml")
     (tmp_path / "contamination.toml").write_text("")          # laboratoire de test : rien n'a été lu
     (tmp_path / "prereg").mkdir()
     monkeypatch.setenv("LABO_DIR", str(tmp_path))
@@ -96,3 +97,18 @@ def test_grille_hors_bornes_et_trop_grande(lab):
     _ecrit(lab, "T_GROS", "test_vrai", grille=str(list(range(12))))
     with pytest.raises(labo.AccesRefuse, match="variantes"):
         moteur.lance("T_GROS")
+
+
+def test_rejet_precoce_si_les_couts_minimaux_sont_impossibles(lab, monkeypatch):
+    """Un avantage réel (+0,15 R) mais un risque minuscule face au tick (le coût minimal vaut des R entiers) :
+    le moteur rejette au filtre de viabilité, sans calculer le niveau 2."""
+    fam = _famille("test_vrai", 0.15)
+    base = fam.trades
+    fam.trades = lambda s, p: [dict(t, risque=0.01, sortie=100.0 + (t["sortie"] - 100.0) / 10000) for t in base(s, p)]
+    monkeypatch.setitem(FAM.CATALOGUE, "test_cher", fam)
+    _ecrit(lab, "T_CHER", "test_cher")
+    r = moteur.lance("T_CHER")
+    c = r["construction"]
+    assert c["rejet_precoce"] and c["niveau2"]["porte"] == "viabilite" and not c["niveau2"]["passe"]
+    assert c["niveau1"]["passe"]                           # le phénomène existe : seul le coût le rend inexploitable
+    assert "rejet précoce" in (lab / "resultats" / "T_CHER.md").read_text()

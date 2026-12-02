@@ -1,0 +1,82 @@
+# Fiche des contrats : de quoi convertir ticks ↔ prix ↔ dollars ↔ R, et le coût PHYSIQUE minimal d'un aller-retour.
+# Tailles et valeurs de tick : spécifications CME (cmegroup.com, citées de mémoire le 2026-12-02 — à revérifier
+# avant toute décision d'argent). Commissions : Lucid Help Center « Approved Products and Commissions »
+# (mise à jour du 26 août 2026, lue le 2 déc 2026), PAR CÔTÉ. La page ne dit pas si les frais de bourse sont inclus :
+# le plancher calculé est donc un MINIMUM. commission_cote absente = INCONNUE (jamais supposée).
+# Coût physique minimal avec ordres au marché = 1 tick d'écart (règle du CME) + commissions aller-retour.
+
+[ES]
+marche = "ES"
+tick = 0.25
+valeur_tick = 12.50
+commission_cote = 1.75
+[MES]
+marche = "ES"
+tick = 0.25
+valeur_tick = 1.25
+commission_cote = 0.50
+[NQ]
+marche = "NQ"
+tick = 0.25
+valeur_tick = 5.00
+commission_cote = 1.75
+[MNQ]
+marche = "NQ"
+tick = 0.25
+valeur_tick = 0.50
+commission_cote = 0.50
+[RTY]
+marche = "RTY"
+tick = 0.10
+valeur_tick = 5.00
+commission_cote = 1.75
+[M2K]
+marche = "RTY"
+tick = 0.10
+valeur_tick = 0.50
+commission_cote = 0.50
+[YM]
+marche = "YM"
+tick = 1.0
+valeur_tick = 5.00
+commission_cote = 1.75
+[MYM]
+marche = "YM"
+tick = 1.0
+valeur_tick = 0.50
+commission_cote = 0.50
+[GC]
+marche = "GC"
+tick = 0.10
+valeur_tick = 10.00
+commission_cote = 2.30
+[MGC]
+marche = "GC"
+tick = 0.10
+valeur_tick = 1.00
+commission_cote = 0.80
+[CL]
+marche = "CL"
+tick = 0.01
+valeur_tick = 10.00
+commission_cote = 2.00
+[MCL]
+marche = "CL"
+tick = 0.01
+valeur_tick = 1.00
+commission_cote = 0.50
+[6E]
+marche = "6E"
+tick = 0.00005
+valeur_tick = 6.25
+commission_cote = 2.40
+[M6E]
+marche = "6E"
+tick = 0.0001
+valeur_tick = 1.25
+# commission non listée par Lucid : inconnue
+[ZN]
+marche = "ZN"
+tick = 0.015625
+valeur_tick = 15.625
+# commission non listée par Lucid : inconnue
