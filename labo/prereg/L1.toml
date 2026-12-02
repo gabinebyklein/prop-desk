@@ -1,0 +1,25 @@
+# L1 — Référence : ce que vaut LucidFlex pour un trader SANS avantage (pile ou face), par scénario.
+# Écrit le 2026-12-02. Ce n'est pas une stratégie : c'est la ligne de base contre laquelle toute stratégie
+# validée devra être jugée au niveau 3 (comme le pile ou face FTMO, mais avec la leçon de l'audit :
+# beaucoup de chemins, des blocs de vraies journées, médiane et P10 rapportés, pas seulement la moyenne).
+titre = "L1 : ligne de base LucidFlex sans avantage (NQ 2015-2019, sens au hasard), 2 scénarios de rupture"
+auteur = "Claude (Prop Desk)"
+
+hypothese = """
+Mesure (pas de test d'avantage) : pour un trader qui tire son sens au hasard, un trade par jour à 10:00 sur MNQ
+(stop 0,15 ATR, cible 2 R, comme la référence FTMO), avec un budget de 10 évaluations : réussite par évaluation,
+part des chemins avec au moins un retrait, retraits totaux (moyenne, médiane, P10, P90) et prix d'équilibre d'une
+évaluation, pour chaque taille LucidFlex et chaque scénario de rupture de la perte maximale.
+"""
+
+decision = """
+Aucune porte de stratégie : verdict « référence » (desk/portes.reference). Les chiffres serviront de seuil :
+une stratégie validée aux niveaux 1 et 2 devra faire nettement mieux que cette référence au niveau 3.
+Mises étudiées : 0,5 %, 1 %, 1,5 %, 2 % de la taille du compte par trade (mode fixe). Coût 0,75 pt (3 ticks MNQ).
+Trajectoires : 400 chemins de 1 500 séances par cas (32 cas), blocs de vraies journées (bootstrap stationnaire) ; précision ≈ ± 2,5 points sur les proportions.
+"""
+
+[marches.NQ]
+periode = ["2015-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-11-15"]
+note = "construction 2015-2019 ; le sens est tiré au hasard : la contamination est sans objet pour une référence"

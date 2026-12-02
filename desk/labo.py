@@ -225,3 +225,16 @@ def enregistre_experience(id_: str, donnees: dict, parametres: dict, resultats: 
     return inscrit(dict(type="experience", id=id_, sha_prereg=verifie_prereg(id_), sha_plan=sha_plan(),
                         code=version_code(), donnees=donnees, parametres=parametres, resultats=resultats,
                         verdict=verdict))
+
+
+def essais_total() -> int:
+    """Nombre total d'essais de RECHERCHE inscrits au registre, pour le DSR : chaque variante compte
+    (n_variantes, sinon la longueur de la liste « variantes », sinon 1). Les étalonnages du juge (C0, C1…)
+    ne cherchent pas d'avantage : ils ne comptent pas."""
+    n = 0
+    for e in entrees("experience"):
+        if e.get("verdict", {}).get("porte") in ("etalonnage", "reference"):
+            continue
+        p = e.get("parametres", {})
+        n += int(p.get("n_variantes") or len(p.get("variantes") or []) or 1)
+    return n

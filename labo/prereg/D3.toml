@@ -1,0 +1,73 @@
+# D3 — Dérive de nuit sur les indices américains. Écrit le 2026-12-02, avant toute lecture des rendements de nuit
+# sur ces marchés et ces années (la recherche quant n'a regardé la nuit que sur NQ 2020-2026).
+titre = "D3 : acheter la nuit, revendre avant l'ouverture (NQ et ES, contrôles or et euro, 2010-2019)"
+auteur = "Claude (Prop Desk), moteur générique, sur accord de Gabin du 2026-12-02"
+
+hypothese = """
+H1 (niveau 1, phénomène) : sur les indices américains, une fenêtre fixe de la nuit a un rendement moyen positif.
+H1 (niveau 2, stratégie) : l'acheter à heure fixe et la revendre à heure fixe rapporte après frais et glissement.
+H0 : rendement de la fenêtre ≤ 0 (avant frais pour le niveau 1, après pour le niveau 2).
+Prior : la recherche quant a mesuré ~2 points de base par jour sur NQ 2020-2026, mangés par 2 points de frais CFD ;
+en futures, 3 ticks pèsent bien moins sur une détention de plusieurs heures (leçon de D2).
+"""
+
+mecanisme = """
+Boyarchenko, Larsen & Whelan (2023, Review of Financial Studies, cité de mémoire) : sur les futures S&P, une grande
+part du rendement est gagnée la nuit, autour de l'ouverture européenne, en rémunération des teneurs de marché qui
+portent les déséquilibres d'ordres de la séance américaine précédente. Mécanisme propre aux indices actions : l'or et
+l'euro servent de CONTRÔLES (rapportés, hors décision ; on n'y attend pas d'effet).
+Réserve écrite d'avance : 2015-2019 est une période haussière ; un effet « long » peut refléter la hausse générale
+des actions plutôt qu'un phénomène propre à la nuit. Les contrôles et les années aident à le voir, sans le trancher.
+"""
+
+decision = """
+Moteur générique (desk/moteur.py), étape construction 2015-2019 ; 2010-2014 = exploration descriptive.
+Décision sur NQ et ES regroupés par date (or et euro : contrôles rapportés).
+Niveau 1 : porte « phenomene » : p Romano-Wolf avant frais < 0,05 sur les 9 variantes, espérance avant frais > 0.
+Niveau 2 : porte E2 du plan : p Romano-Wolf net < 0,05, espérance à frais × 1,5 ≥ 0,08 R, PBO ≤ 0,30,
+  au moins 2/3 des années 2015-2019 positives.
+Niveau 3 : seulement si le niveau 2 passe (simulation Lucid, desk/cycle.py).
+Échec au niveau 2 : famille « nuit » archivée sur ces marchés, sans variante de sauvetage. Un effet détecté au
+niveau 1 seulement justifierait, au plus, une confirmation sur futures (ES, YM, RTY), après accord de Gabin.
+"""
+
+[puissance]
+note = """
+Avant les données : 5 ans × ~250 dates ; NQ et ES très liés (≈ 1,2 marché effectif) ; σ d'une date ≈ 1,2 R
+(R = mouvement habituel de la fenêtre) ; 9 variantes, puissance 80 % → effet détectable ≈ 0,12 R. Les ordres de
+grandeur publiés (quelques points de base pour des mouvements de nuit de 40-60 pb) donnent ~0,05-0,08 R :
+ce test risque de manquer un effet réel mais petit. Si le niveau 1 échoue de peu, la conclusion sera « non
+détecté avec ces données », pas « inexistant ».
+"""
+
+[experience]
+famille = "nuit"
+etape = "construction"
+source_donnees = "proxies"
+marches_decision = ["NQ", "ES"]
+
+[grille]
+entree = ["18:00", "00:00", "02:00"]
+sortie = ["03:00", "04:00", "09:25"]
+sens = [1]
+
+[couts]
+note = "3 ticks aller-retour (glissement d'entrée, de sortie, ~1 tick de commission) ; stress 6 ticks"
+base_ticks = 3
+stress_ticks = 6
+ticks = { NQ = 0.25, ES = 0.25, GC = 0.10, 6E = 0.00005 }
+
+[marches.NQ]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["direct:2010-11-15"]
+note = "lu par I001-I018 et D2 (séance de jour) ; la NUIT de 2010-2019 n'a jamais été étudiée"
+[marches.ES]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["indirect:1993-01-01", "direct:2010-11-15"]
+note = "lu par D1 et D2 (séance de jour) ; nuit jamais étudiée ; SPXUSD : cotations de nuit plus clairsemées"
+[marches.GC]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]
+[marches.6E]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]

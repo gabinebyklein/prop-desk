@@ -144,3 +144,43 @@ fin = "2019-12-31"
 niveau = "direct"
 par = "D2 : périodicité des tranches de 30 min (rejetée)"
 source = "labo/resultats/D2.json"
+
+[[entree]]
+marche = "NQ 2010-11-15"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D3 : rendements de NUIT (famille nuit, 9 fenêtres) ; phénomène détecté sur NQ/ES, stratégie rejetée"
+source = "labo/resultats/D3.json"
+
+[[entree]]
+marche = "ES 2010-11-15"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D3 : rendements de NUIT (famille nuit, 9 fenêtres) ; phénomène détecté sur NQ/ES, stratégie rejetée"
+source = "labo/resultats/D3.json"
+
+[[entree]]
+marche = "GC 2010-01-01"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D3 : rendements de NUIT (famille nuit, 9 fenêtres) ; phénomène détecté sur NQ/ES, stratégie rejetée"
+source = "labo/resultats/D3.json"
+
+[[entree]]
+marche = "6E 2010-01-01"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D3 : rendements de NUIT (famille nuit, 9 fenêtres) ; phénomène détecté sur NQ/ES, stratégie rejetée"
+source = "labo/resultats/D3.json"
+
+[[entree]]
+marche = "NQ"
+debut = "2015-01-01"
+fin = "2019-12-31"
+niveau = "direct"
+par = "L1 : ligne de base Lucid (sens tiré au hasard, sans recherche d avantage)"
+source = "labo/resultats/L1.json"

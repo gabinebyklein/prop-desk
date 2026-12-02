@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 55 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 61 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -20,8 +20,17 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 55 verts. Registre :
 - D2 (périodicité intrajournalière) : rejetée en construction ; effet quasi nul même sans coût.
 - Devis Databento : O1 57,09 $, reste du plan 68,14 $ ; achat NON fait (Gabin préfère tester le gratuit d'abord).
 
+- Moteur générique en place (desk/moteur.py, desk/familles/) : juge à trois niveaux.
+- D3 (dérive de nuit, moteur) : phénomène DÉTECTÉ (niveau 1), stratégie REJETÉE (niveau 2, frais).
+
+- Simulateur du cycle prop (desk/cycle.py) + L1 : sans avantage, Lucid perd quel que soit son prix.
+- Séance du dimanche branchée sur le laboratoire (desk/autonome.py via outils/seance.sh) ; prochaine : dimanche 6 déc, 9 h.
+- Essais de recherche comptés : 20.
+
 ## Prochaine tâche
-T6 : pré-enregistrer D3 (dérive de nuit hors NQ sur proxies gratuits, détention de plusieurs heures) ; O1 attend l'achat.
+Enrichir le catalogue de familles (chaque nouvelle famille = un module + un test « pas de regard vers le futur ») pour
+donner de la matière à la séance autonome ; O1 attend l'achat des données ; D3 (nuit) : confirmation sur futures
+seulement avec accord.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

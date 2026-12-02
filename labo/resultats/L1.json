@@ -1,0 +1,578 @@
+{
+ "lucidflex-100k risque=0.005 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.015,
+  "part_chemins_avec_retrait": 0.035,
+  "retraits_totaux": {
+   "moyenne": 33,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.005 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.015,
+  "part_chemins_avec_retrait": 0.035,
+  "retraits_totaux": {
+   "moyenne": 33,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.01 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.07,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 21,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 2,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.01 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.07,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 21,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 2,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.015 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.079,
+  "part_chemins_avec_retrait": 0.012,
+  "retraits_totaux": {
+   "moyenne": 38,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 4,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.015 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.079,
+  "part_chemins_avec_retrait": 0.012,
+  "retraits_totaux": {
+   "moyenne": 38,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 4,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.02 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.067,
+  "part_chemins_avec_retrait": 0.007,
+  "retraits_totaux": {
+   "moyenne": 28,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-100k risque=0.02 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.067,
+  "part_chemins_avec_retrait": 0.007,
+  "retraits_totaux": {
+   "moyenne": 28,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.005 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.015,
+  "part_chemins_avec_retrait": 0.042,
+  "retraits_totaux": {
+   "moyenne": 50,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 5,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.005 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.015,
+  "part_chemins_avec_retrait": 0.042,
+  "retraits_totaux": {
+   "moyenne": 50,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 5,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.01 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.074,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 30,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.01 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.074,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 30,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.015 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.079,
+  "part_chemins_avec_retrait": 0.012,
+  "retraits_totaux": {
+   "moyenne": 60,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 6,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.015 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.079,
+  "part_chemins_avec_retrait": 0.012,
+  "retraits_totaux": {
+   "moyenne": 60,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 6,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.02 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.053,
+  "part_chemins_avec_retrait": 0.005,
+  "retraits_totaux": {
+   "moyenne": 13,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 1,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-150k risque=0.02 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.053,
+  "part_chemins_avec_retrait": 0.005,
+  "retraits_totaux": {
+   "moyenne": 13,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 1,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.005 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.025,
+  "part_chemins_avec_retrait": 0.005,
+  "retraits_totaux": {
+   "moyenne": 4,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 0,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.005 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.025,
+  "part_chemins_avec_retrait": 0.005,
+  "retraits_totaux": {
+   "moyenne": 4,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 0,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.01 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.124,
+  "part_chemins_avec_retrait": 0.045,
+  "retraits_totaux": {
+   "moyenne": 29,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.01 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.124,
+  "part_chemins_avec_retrait": 0.045,
+  "retraits_totaux": {
+   "moyenne": 29,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.015 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.081,
+  "part_chemins_avec_retrait": 0.022,
+  "retraits_totaux": {
+   "moyenne": 19,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 2,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.015 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.081,
+  "part_chemins_avec_retrait": 0.022,
+  "retraits_totaux": {
+   "moyenne": 19,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 2,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.02 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.072,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 13,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 1,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-25k risque=0.02 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.072,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 13,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 1,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.005 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.013,
+  "part_chemins_avec_retrait": 0.008,
+  "retraits_totaux": {
+   "moyenne": 6,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 9.99,
+  "prix_equilibre_par_evaluation": 1,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.005 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.013,
+  "part_chemins_avec_retrait": 0.008,
+  "retraits_totaux": {
+   "moyenne": 6,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 9.99,
+  "prix_equilibre_par_evaluation": 1,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.01 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.099,
+  "part_chemins_avec_retrait": 0.04,
+  "retraits_totaux": {
+   "moyenne": 37,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 4,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.01 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.099,
+  "part_chemins_avec_retrait": 0.04,
+  "retraits_totaux": {
+   "moyenne": 37,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 4,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.015 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.081,
+  "part_chemins_avec_retrait": 0.028,
+  "retraits_totaux": {
+   "moyenne": 49,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 5,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.015 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.081,
+  "part_chemins_avec_retrait": 0.028,
+  "retraits_totaux": {
+   "moyenne": 49,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 5,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.02 rupture=seance": {
+  "scenario": {
+   "rupture": "seance"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.079,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 26,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ },
+ "lucidflex-50k risque=0.02 rupture=cloture": {
+  "scenario": {
+   "rupture": "cloture"
+  },
+  "budget": 10,
+  "chemins": 400,
+  "reussite_par_evaluation": 0.079,
+  "part_chemins_avec_retrait": 0.01,
+  "retraits_totaux": {
+   "moyenne": 26,
+   "mediane": 0,
+   "p10": 0,
+   "p90": 0
+  },
+  "evaluations_utilisees_moy": 10.0,
+  "prix_equilibre_par_evaluation": 3,
+  "lecture": "le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; la médiane et le P10 disent ce que vit un trader typique"
+ }
+}

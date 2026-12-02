@@ -40,3 +40,12 @@
 - **Après D2** : les coûts d'un trade de 30 min (3 ticks) valent ~0,24 R quand R = mouvement habituel de la tranche.
   Les prochaines familles privilégient des détentions plus longues (heures), où le coût pèse moins par rapport au mouvement :
   dérive de nuit (Lucid autorise le trading de nuit tant qu'on est à plat à 16:45), mise ajustée à la volatilité.
+- **Moteur générique (cœur, vision du 2 déc)** : une idée = un plugin de famille + un pré-enregistrement ; 9 variantes au plus ;
+  trois niveaux jugés séparément (phénomène avant frais / stratégie après frais / prop). Chaque variante compte comme un essai
+  (labo.essais_total, utilisé par le DSR) ; étalonnages et références exclus du compte.
+- **Niveau 3 par scénarios** : les règles Lucid inconnues (déclenchement de la perte max) sont traitées en scénarios explicites,
+  le prix inconnu en prix d'équilibre ; rien n'est supposé en silence.
+- **L1** : sans avantage, Lucid n'a aucune valeur de loterie (5 jours gagnants, retrait ≤ 50 %, plancher figé après retrait) :
+  le niveau 3 n'a de sens qu'après une stratégie validée aux niveaux 1 et 2.
+- **Séance du dimanche** : desk/autonome.py remplace l'ancienne agence (qui contournait le laboratoire). Une expérience par
+  semaine, famille du catalogue, grille dans les bornes, construction seulement, doublons et sauvetages refusés par le code.

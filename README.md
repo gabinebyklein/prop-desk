@@ -13,6 +13,11 @@ Des agents Claude proposent et critiquent des hypothèses. Du code Python déter
 - **Correction d'un résultat publié** : le « pile ou face qui passe le FTMO 2-Step 32 % du temps » (+1 455 $ par tentative) reposait sur **un seul tirage** et sur la meilleure mise choisie après coup. Sur 50 tirages : **environ 25 %** (entre 17 et 30 %), +870 $ d'espérance médiane, et l'espérance s'annule vers 5 points de frais par aller-retour. Pour un trader seul qui enchaîne 10 tentatives, la moyenne est positive mais **la médiane est de −1 821 $** : c'est une loterie, pas une stratégie.
 - Le projet passe des CFD (FTMO, MT5) aux **futures** (Lucid Trading). Les règles officielles de Lucid sont saisies mais **verrouillées** tant que le prix et le mode de déclenchement de la perte maximale ne sont pas confirmés.
 
+- **Moteur d'expérience générique** (`desk/moteur.py`) : une idée = un module de famille (`desk/familles/`) + un pré-enregistrement. Le juge rend **trois verdicts séparés** : le phénomène existe-t-il avant frais ? la stratégie est-elle rentable après frais ? est-elle exploitable aux règles d'une prop firm ?
+- **D3, dérive de nuit** : premier **phénomène réel** détecté (acheter le Nasdaq ou le S&P à minuit, revendre à 3 h : +0,19 R avant frais, positif 5 années sur 5, absent sur l'or et l'euro), mais **stratégie rejetée** : les frais de futures mangent l'effet.
+- **L1, ligne de base Lucid** : pour un trader sans avantage, LucidFlex n'a aucune « valeur de loterie » (au plus 4 % des trajectoires obtiennent un retrait) : contrairement au FTMO 2-Step, seul un vrai avantage peut le rendre rentable.
+- **Séance autonome encadrée** chaque dimanche (`desk/autonome.py`) : l'IA propose une expérience, le code impose le cadre (famille du catalogue, 9 variantes au plus, années de construction seulement, doublons et « sauvetages » refusés).
+
 Aucune stratégie n'est validée. C'est le résultat attendu d'un protocole honnête sur des données publiques ; la suite est dans [ROADMAP.md](ROADMAP.md).
 
 ## Le laboratoire (décembre 2026)

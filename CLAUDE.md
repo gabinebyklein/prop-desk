@@ -1,5 +1,14 @@
 # Prop Desk — règles permanentes du laboratoire
 
+## Vision directrice (Gabin, 2 déc 2026)
+Prop Desk est une infrastructure autonome de recherche quantitative, pas une suite de bots. Cœur : le moteur
+d'expérience générique (`desk/moteur.py`). Une nouvelle idée = un plugin de famille (`desk/familles/`) + un
+pré-enregistrement, jamais un nouveau programme. Chaîne : découverte → formalisation figée → expérimentation →
+validation par le juge → optimisation prop (seulement si edge robuste) → forward → réel (avec autorisation).
+**L'autonomie ne passe jamais avant la rigueur** : chaque essai est compté, les tests multiples corrigés, les périodes
+protégées préservées. Trois validations distinctes : (1) phénomène statistique (avant frais), (2) stratégie rentable
+(après frais et glissement), (3) exploitable aux règles d'une prop firm. Des négatifs fiables valent autant que des positifs.
+
 À lire en début de session, avec STATUS.md (où on en est) et ROADMAP.md (quoi faire ensuite).
 
 ## Règles scientifiques (non négociables)

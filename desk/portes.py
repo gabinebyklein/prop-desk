@@ -37,6 +37,23 @@ def replication(m: dict, s: dict) -> dict:
     return _verdict("replication", raisons, "répliquée", "non répliquée", m)
 
 
+def reference(m: dict) -> dict:
+    """Une mesure de référence (ligne de base, étalonnage) : pas une stratégie, rien à valider."""
+    return dict(source="desk.portes", porte="reference", passe=None, verdict="référence (pas une stratégie)",
+                raisons=[], mesures=m)
+
+
+def phenomene(m: dict, p_max: float = 0.05) -> dict:
+    """Niveau 1 : le phénomène statistique existe-t-il AVANT frais ? m : p_rw (Romano-Wolf sur les variantes,
+    rendements bruts), esperance_brut_R. Ne dit RIEN de la rentabilité : c'est le rôle d'E2."""
+    r = []
+    if not m["esperance_brut_R"] > 0:
+        r.append(f"espérance avant frais {m['esperance_brut_R']:+.4f} R ≤ 0")
+    if not m["p_rw"] < p_max:
+        r.append(f"p Romano-Wolf avant frais {m['p_rw']:.3f} ≥ {p_max}")
+    return _verdict("phenomene", r, "phénomène détecté", "phénomène non détecté", m)
+
+
 def e2(m: dict, plus_stricts=None) -> dict:
     """Sortie de construction. m : p_rw, esperance_R_stress, pbo, part_annees_positives."""
     s = _seuils("E2", plus_stricts)

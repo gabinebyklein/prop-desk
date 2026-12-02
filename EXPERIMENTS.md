@@ -18,6 +18,8 @@
 | C0 | 2026-12-02 | Étalonnage du juge : stratégies à sens aléatoire (stop 1 R, cible 2 R) | synthétique + NQ 2010-2019 | **juge déclaré « non calibré »** : synthétique nul 0 % de familles retenues (naïf 4 %), témoin +0,10 R détecté 65 % ; réel sans coût **22 %** (naïf 78 %) ; réel avec coût 0 % |
 | C1 | 2026-12-02 | Étalonnage sur un VRAI zéro réel (sens aléatoire, sortie 15:59, gain symétrique) | NQ 2010-2019 | **juge calibré** : 3 % des familles retenues (naïf 38 %), espérance mesurée +0,0007 R |
 | D2 | 2026-12-02 | Périodicité intrajournalière (même tranche de 30 min, jours précédents), 9 variantes | NQ, ES, GC, 6E 2010-2019 | **rejetée en construction** : net −0,17 à −0,25 R par trade ; SANS coût ≈ 0 (meilleure variante non filtrée +0,0008 R, IC [−0,014 ; +0,015]) ; seule L250-t2 +0,055 R brut (p non corrigée 0,04, NQ négatif) ; PBO 0,14 |
+| D3 | 2026-12-02 | Dérive de nuit (achat à heure fixe la nuit, 9 fenêtres) — moteur générique | NQ, ES (décision) ; or, euro (contrôles) 2010-2019 | **Niveau 1 : phénomène DÉTECTÉ** (00:00→03:00 : +0,186 R avant frais, IC [+0,08 ; +0,31], p RW 0,004, 5/5 années, exploration +0,12 R ; contrôles or/euro ≤ 0). **Niveau 2 : stratégie REJETÉE** (meilleure nette +0,036 R, ≈ 0 à frais × 1,5 ; PBO 0,38). NQ et ES ≈ 1 seul marché (ρ 0,96) |
+| L1 | 2026-12-02 | Référence : LucidFlex pour un trader SANS avantage (pile ou face, MNQ), 4 tailles × 4 mises × 2 scénarios de rupture | NQ 2015-2019, 400 trajectoires par cas | **référence** : réussite 1-12 % par évaluation ; au plus 4 % des trajectoires obtiennent un retrait ; prix d'équilibre 0-6 $ → sans avantage, Lucid perd de l'argent quel que soit son prix (contrairement au FTMO 2-Step) |
 | O1 | 2026-12-02 | Famille ORB sur RTY, YM, ZN, 6E (9 variantes) | futures Databento 2010-2023 | **pré-enregistré et figé AVANT l'achat des données** ; code prêt (desk/experiences/o1.py) ; en attente des données |
 
 Lecture de C0 + C1 : C0 ne mesurait pas des zéros. Avec un stop à 1 R et une cible à 2 R, l'espérance d'un sens tiré
@@ -28,5 +30,10 @@ zéro (C1), son taux de faux positifs est de 3 %, sous les 5 % nominaux.
 Lecture de D2 : le phénomène n'existe pratiquement pas à 30 minutes sur ces marchés (effet brut ≤ 0,015 R),
 et de toute façon 3 ticks coûtent environ 0,24 R sur un trade de 30 min (R = mouvement habituel de la tranche) :
 toute stratégie à détention très courte devrait avoir un avantage brut de plus de 0,25 R par trade pour survivre.
+
+Lecture de D3 : premier phénomène réel du laboratoire, cohérent avec la littérature (rendement gagné la nuit
+autour de l'ouverture européenne, propre aux indices actions). Mais les fenêtres courtes bougent peu : 3 ticks
+de frais en mangent l'essentiel. Archivé comme stratégie sur ces marchés (pas de variante de sauvetage) ; seule
+suite permise par le pré-enregistrement : une confirmation sur futures jamais vus (YM, RTY), avec l'accord de Gabin.
 
 Détail : labo/resultats/*.json ; registre : labo/registre.jsonl.

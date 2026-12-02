@@ -1,0 +1,1790 @@
+{
+ "famille": "nuit",
+ "variantes": [
+  "entree=18:00 sens=1 sortie=03:00",
+  "entree=18:00 sens=1 sortie=04:00",
+  "entree=18:00 sens=1 sortie=09:25",
+  "entree=00:00 sens=1 sortie=03:00",
+  "entree=00:00 sens=1 sortie=04:00",
+  "entree=00:00 sens=1 sortie=09:25",
+  "entree=02:00 sens=1 sortie=03:00",
+  "entree=02:00 sens=1 sortie=04:00",
+  "entree=02:00 sens=1 sortie=09:25"
+ ],
+ "marches_decision": [
+  "NQ",
+  "ES"
+ ],
+ "exploration": {
+  "entree=00:00 sens=1 sortie=03:00": {
+   "trades": 4165,
+   "dates": 1240,
+   "esperance_trade": 0.1221,
+   "esperance_date": 0.1166,
+   "ic95": [
+    0.0588,
+    0.1776
+   ],
+   "p_unilat": 0.0005,
+   "t": 3.9,
+   "drawdown_R": -50.9,
+   "annees": {
+    "2010": 0.12,
+    "2011": 0.063,
+    "2012": 0.131,
+    "2013": 0.108,
+    "2014": 0.161
+   },
+   "part_annees_positives": 1.0
+  },
+  "entree=00:00 sens=1 sortie=04:00": {
+   "trades": 4168,
+   "dates": 1240,
+   "esperance_trade": 0.0929,
+   "esperance_date": 0.0862,
+   "ic95": [
+    0.032,
+    0.1463
+   ],
+   "p_unilat": 0.0035,
+   "t": 2.97,
+   "drawdown_R": -52.0,
+   "annees": {
+    "2010": 0.108,
+    "2011": 0.116,
+    "2012": 0.048,
+    "2013": 0.065,
+    "2014": 0.098
+   },
+   "part_annees_positives": 1.0
+  },
+  "entree=00:00 sens=1 sortie=09:25": {
+   "trades": 4167,
+   "dates": 1240,
+   "esperance_trade": 0.0052,
+   "esperance_date": 0.0016,
+   "ic95": [
+    -0.0456,
+    0.0478
+   ],
+   "p_unilat": 0.4828,
+   "t": 0.07,
+   "drawdown_R": -87.6,
+   "annees": {
+    "2010": 0.003,
+    "2011": 0.032,
+    "2012": 0.003,
+    "2013": -0.013,
+    "2014": -0.017
+   },
+   "part_annees_positives": 0.6
+  },
+  "entree=02:00 sens=1 sortie=03:00": {
+   "trades": 4216,
+   "dates": 1242,
+   "esperance_trade": 0.0675,
+   "esperance_date": 0.0643,
+   "ic95": [
+    0.0093,
+    0.1204
+   ],
+   "p_unilat": 0.0135,
+   "t": 2.29,
+   "drawdown_R": -55.1,
+   "annees": {
+    "2010": 0.078,
+    "2011": 0.063,
+    "2012": 0.06,
+    "2013": 0.06,
+    "2014": 0.063
+   },
+   "part_annees_positives": 1.0
+  },
+  "entree=02:00 sens=1 sortie=04:00": {
+   "trades": 4219,
+   "dates": 1242,
+   "esperance_trade": 0.0393,
+   "esperance_date": 0.0365,
+   "ic95": [
+    -0.0126,
+    0.091
+   ],
+   "p_unilat": 0.0945,
+   "t": 1.37,
+   "drawdown_R": -62.7,
+   "annees": {
+    "2010": 0.058,
+    "2011": 0.113,
+    "2012": -0.009,
+    "2013": 0.008,
+    "2014": 0.016
+   },
+   "part_annees_positives": 0.8
+  },
+  "entree=02:00 sens=1 sortie=09:25": {
+   "trades": 4218,
+   "dates": 1242,
+   "esperance_trade": -0.0211,
+   "esperance_date": -0.0224,
+   "ic95": [
+    -0.0657,
+    0.0212
+   ],
+   "p_unilat": 0.8441,
+   "t": -1.01,
+   "drawdown_R": -134.3,
+   "annees": {
+    "2010": -0.029,
+    "2011": 0.024,
+    "2012": -0.02,
+    "2013": -0.04,
+    "2014": -0.048
+   },
+   "part_annees_positives": 0.2
+  },
+  "entree=18:00 sens=1 sortie=03:00": {
+   "trades": 4193,
+   "dates": 1240,
+   "esperance_trade": 0.087,
+   "esperance_date": 0.0925,
+   "ic95": [
+    0.0427,
+    0.1467
+   ],
+   "p_unilat": 0.0005,
+   "t": 3.49,
+   "drawdown_R": -57.8,
+   "annees": {
+    "2010": 0.124,
+    "2011": 0.084,
+    "2012": 0.094,
+    "2013": 0.051,
+    "2014": 0.116
+   },
+   "part_annees_positives": 1.0
+  },
+  "entree=18:00 sens=1 sortie=04:00": {
+   "trades": 4196,
+   "dates": 1240,
+   "esperance_trade": 0.0756,
+   "esperance_date": 0.0793,
+   "ic95": [
+    0.0285,
+    0.1333
+   ],
+   "p_unilat": 0.003,
+   "t": 2.93,
+   "drawdown_R": -48.9,
+   "annees": {
+    "2010": 0.118,
+    "2011": 0.12,
+    "2012": 0.053,
+    "2013": 0.024,
+    "2014": 0.089
+   },
+   "part_annees_positives": 1.0
+  },
+  "entree=18:00 sens=1 sortie=09:25": {
+   "trades": 4196,
+   "dates": 1240,
+   "esperance_trade": 0.0129,
+   "esperance_date": 0.015,
+   "ic95": [
+    -0.0304,
+    0.0614
+   ],
+   "p_unilat": 0.2564,
+   "t": 0.65,
+   "drawdown_R": -82.0,
+   "annees": {
+    "2010": 0.034,
+    "2011": 0.048,
+    "2012": 0.025,
+    "2013": -0.026,
+    "2014": -0.002
+   },
+   "part_annees_positives": 0.6
+  }
+ },
+ "construction": {
+  "par_variante": {
+   "entree=18:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 2405,
+     "dates": 1241,
+     "esperance_trade": 0.1225,
+     "esperance_date": 0.1251,
+     "ic95": [
+      0.0435,
+      0.2075
+     ],
+     "p_unilat": 0.0018,
+     "t": 2.95,
+     "drawdown_R": -65.0,
+     "annees": {
+      "2015": 0.212,
+      "2016": -0.081,
+      "2017": 0.173,
+      "2018": 0.152,
+      "2019": 0.173
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 2405,
+     "dates": 1241,
+     "esperance_trade": 0.0096,
+     "esperance_date": 0.0127,
+     "ic95": [
+      -0.0704,
+      0.0956
+     ],
+     "p_unilat": 0.3883,
+     "t": 0.3,
+     "drawdown_R": -123.4,
+     "annees": {
+      "2015": 0.085,
+      "2016": -0.193,
+      "2017": 0.014,
+      "2018": 0.061,
+      "2019": 0.099
+     },
+     "part_annees_positives": 0.8
+    },
+    "net_couts_x1_5": -0.0434,
+    "net_couts_x2": -0.0996,
+    "p_rw_brut": 0.0188,
+    "p_rw_net": 0.792,
+    "net_par_marche": {
+     "ES": -0.0713,
+     "NQ": 0.0886
+    },
+    "brut_par_marche": {
+     "ES": 0.0922,
+     "NQ": 0.1521
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.967,
+     "K_eff": 1.02
+    }
+   },
+   "entree=18:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 2409,
+     "dates": 1241,
+     "esperance_trade": 0.0948,
+     "esperance_date": 0.0962,
+     "ic95": [
+      0.021,
+      0.1747
+     ],
+     "p_unilat": 0.0098,
+     "t": 2.45,
+     "drawdown_R": -62.2,
+     "annees": {
+      "2015": 0.156,
+      "2016": -0.069,
+      "2017": 0.112,
+      "2018": 0.123,
+      "2019": 0.161
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 2409,
+     "dates": 1241,
+     "esperance_trade": -0.0036,
+     "esperance_date": -0.0018,
+     "ic95": [
+      -0.077,
+      0.0784
+     ],
+     "p_unilat": 0.5197,
+     "t": -0.04,
+     "drawdown_R": -128.4,
+     "annees": {
+      "2015": 0.052,
+      "2016": -0.16,
+      "2017": -0.037,
+      "2018": 0.042,
+      "2019": 0.096
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.0507,
+    "net_couts_x2": -0.0997,
+    "p_rw_brut": 0.036,
+    "p_rw_net": 0.8694,
+    "net_par_marche": {
+     "ES": -0.0595,
+     "NQ": 0.0511
+    },
+    "brut_par_marche": {
+     "ES": 0.0846,
+     "NQ": 0.1047
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.958,
+     "K_eff": 1.02
+    }
+   },
+   "entree=18:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 2408,
+     "dates": 1241,
+     "esperance_trade": 0.1073,
+     "esperance_date": 0.1082,
+     "ic95": [
+      0.036,
+      0.1812
+     ],
+     "p_unilat": 0.0024,
+     "t": 2.92,
+     "drawdown_R": -58.4,
+     "annees": {
+      "2015": 0.078,
+      "2016": -0.016,
+      "2017": 0.264,
+      "2018": 0.065,
+      "2019": 0.152
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 2408,
+     "dates": 1241,
+     "esperance_trade": 0.0347,
+     "esperance_date": 0.0359,
+     "ic95": [
+      -0.0358,
+      0.1089
+     ],
+     "p_unilat": 0.164,
+     "t": 0.98,
+     "drawdown_R": -82.2,
+     "annees": {
+      "2015": 0.006,
+      "2016": -0.09,
+      "2017": 0.156,
+      "2018": 0.004,
+      "2019": 0.106
+     },
+     "part_annees_positives": 0.8
+    },
+    "net_couts_x1_5": -0.0002,
+    "net_couts_x2": -0.0363,
+    "p_rw_brut": 0.0188,
+    "p_rw_net": 0.5269,
+    "net_par_marche": {
+     "ES": -0.0158,
+     "NQ": 0.0842
+    },
+    "brut_par_marche": {
+     "ES": 0.09,
+     "NQ": 0.1243
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.952,
+     "K_eff": 1.02
+    }
+   },
+   "entree=00:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 2378,
+     "dates": 1243,
+     "esperance_trade": 0.1969,
+     "esperance_date": 0.1864,
+     "ic95": [
+      0.0773,
+      0.3092
+     ],
+     "p_unilat": 0.0024,
+     "t": 3.14,
+     "drawdown_R": -50.8,
+     "annees": {
+      "2015": 0.271,
+      "2016": 0.279,
+      "2017": 0.123,
+      "2018": 0.241,
+      "2019": 0.017
+     },
+     "part_annees_positives": 1.0
+    },
+    "net": {
+     "trades": 2378,
+     "dates": 1243,
+     "esperance_trade": -0.0247,
+     "esperance_date": -0.0338,
+     "ic95": [
+      -0.142,
+      0.0882
+     ],
+     "p_unilat": 0.7133,
+     "t": -0.58,
+     "drawdown_R": -145.7,
+     "annees": {
+      "2015": 0.049,
+      "2016": 0.041,
+      "2017": -0.209,
+      "2018": 0.079,
+      "2019": -0.131
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.1439,
+    "net_couts_x2": -0.254,
+    "p_rw_brut": 0.004,
+    "p_rw_net": 0.8734,
+    "net_par_marche": {
+     "ES": -0.1259,
+     "NQ": 0.0716
+    },
+    "brut_par_marche": {
+     "ES": 0.1946,
+     "NQ": 0.199
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.959,
+     "K_eff": 1.02
+    }
+   },
+   "entree=00:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 2381,
+     "dates": 1243,
+     "esperance_trade": 0.0986,
+     "esperance_date": 0.0893,
+     "ic95": [
+      -0.0042,
+      0.1944
+     ],
+     "p_unilat": 0.0478,
+     "t": 1.76,
+     "drawdown_R": -64.2,
+     "annees": {
+      "2015": 0.167,
+      "2016": 0.132,
+      "2017": -0.005,
+      "2018": 0.119,
+      "2019": 0.032
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 2381,
+     "dates": 1243,
+     "esperance_trade": -0.0447,
+     "esperance_date": -0.0533,
+     "ic95": [
+      -0.1464,
+      0.0528
+     ],
+     "p_unilat": 0.856,
+     "t": -1.05,
+     "drawdown_R": -141.4,
+     "annees": {
+      "2015": 0.019,
+      "2016": 0.002,
+      "2017": -0.222,
+      "2018": 0.006,
+      "2019": -0.075
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.1246,
+    "net_couts_x2": -0.1959,
+    "p_rw_brut": 0.0536,
+    "p_rw_net": 0.9444,
+    "net_par_marche": {
+     "ES": -0.086,
+     "NQ": -0.0054
+    },
+    "brut_par_marche": {
+     "ES": 0.1224,
+     "NQ": 0.076
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.956,
+     "K_eff": 1.02
+    }
+   },
+   "entree=00:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 2380,
+     "dates": 1243,
+     "esperance_trade": 0.1008,
+     "esperance_date": 0.0985,
+     "ic95": [
+      0.024,
+      0.177
+     ],
+     "p_unilat": 0.008,
+     "t": 2.52,
+     "drawdown_R": -47.6,
+     "annees": {
+      "2015": 0.047,
+      "2016": 0.116,
+      "2017": 0.212,
+      "2018": 0.054,
+      "2019": 0.065
+     },
+     "part_annees_positives": 1.0
+    },
+    "net": {
+     "trades": 2380,
+     "dates": 1243,
+     "esperance_trade": 0.0157,
+     "esperance_date": 0.0141,
+     "ic95": [
+      -0.0594,
+      0.09
+     ],
+     "p_unilat": 0.3589,
+     "t": 0.37,
+     "drawdown_R": -69.5,
+     "annees": {
+      "2015": -0.036,
+      "2016": 0.028,
+      "2017": 0.094,
+      "2018": -0.02,
+      "2019": 0.006
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.0281,
+    "net_couts_x2": -0.0703,
+    "p_rw_brut": 0.0268,
+    "p_rw_net": 0.7606,
+    "net_par_marche": {
+     "ES": -0.0176,
+     "NQ": 0.0476
+    },
+    "brut_par_marche": {
+     "ES": 0.1066,
+     "NQ": 0.0952
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.944,
+     "K_eff": 1.03
+    }
+   },
+   "entree=02:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 2408,
+     "dates": 1243,
+     "esperance_trade": 0.1697,
+     "esperance_date": 0.1664,
+     "ic95": [
+      0.0713,
+      0.2667
+     ],
+     "p_unilat": 0.0012,
+     "t": 3.29,
+     "drawdown_R": -71.3,
+     "annees": {
+      "2015": 0.294,
+      "2016": 0.253,
+      "2017": 0.1,
+      "2018": 0.237,
+      "2019": -0.054
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 2408,
+     "dates": 1243,
+     "esperance_trade": -0.1405,
+     "esperance_date": -0.143,
+     "ic95": [
+      -0.238,
+      -0.0412
+     ],
+     "p_unilat": 0.9994,
+     "t": -2.81,
+     "drawdown_R": -379.9,
+     "annees": {
+      "2015": -0.002,
+      "2016": -0.065,
+      "2017": -0.375,
+      "2018": -0.004,
+      "2019": -0.274
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.2977,
+    "net_couts_x2": -0.4525,
+    "p_rw_brut": 0.004,
+    "p_rw_net": 0.9994,
+    "net_par_marche": {
+     "ES": -0.2715,
+     "NQ": -0.0127
+    },
+    "brut_par_marche": {
+     "ES": 0.176,
+     "NQ": 0.1635
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.947,
+     "K_eff": 1.03
+    }
+   },
+   "entree=02:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 2411,
+     "dates": 1243,
+     "esperance_trade": 0.0631,
+     "esperance_date": 0.0589,
+     "ic95": [
+      -0.0282,
+      0.1531
+     ],
+     "p_unilat": 0.1046,
+     "t": 1.28,
+     "drawdown_R": -77.2,
+     "annees": {
+      "2015": 0.144,
+      "2016": 0.102,
+      "2017": -0.033,
+      "2018": 0.096,
+      "2019": -0.017
+     },
+     "part_annees_positives": 0.6
+    },
+    "net": {
+     "trades": 2411,
+     "dates": 1243,
+     "esperance_trade": -0.1003,
+     "esperance_date": -0.1042,
+     "ic95": [
+      -0.1906,
+      -0.0117
+     ],
+     "p_unilat": 0.99,
+     "t": -2.25,
+     "drawdown_R": -248.3,
+     "annees": {
+      "2015": -0.018,
+      "2016": -0.043,
+      "2017": -0.28,
+      "2018": -0.043,
+      "2019": -0.14
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.1857,
+    "net_couts_x2": -0.2673,
+    "p_rw_brut": 0.1046,
+    "p_rw_net": 0.9976,
+    "net_par_marche": {
+     "ES": -0.1431,
+     "NQ": -0.0585
+    },
+    "brut_par_marche": {
+     "ES": 0.0938,
+     "NQ": 0.0332
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.949,
+     "K_eff": 1.03
+    }
+   },
+   "entree=02:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 2410,
+     "dates": 1243,
+     "esperance_trade": 0.0808,
+     "esperance_date": 0.082,
+     "ic95": [
+      0.0067,
+      0.1576
+     ],
+     "p_unilat": 0.0162,
+     "t": 2.16,
+     "drawdown_R": -54.5,
+     "annees": {
+      "2015": 0.025,
+      "2016": 0.09,
+      "2017": 0.212,
+      "2018": 0.038,
+      "2019": 0.047
+     },
+     "part_annees_positives": 1.0
+    },
+    "net": {
+     "trades": 2410,
+     "dates": 1243,
+     "esperance_trade": -0.0088,
+     "esperance_date": -0.0072,
+     "ic95": [
+      -0.0811,
+      0.0667
+     ],
+     "p_unilat": 0.5887,
+     "t": -0.19,
+     "drawdown_R": -77.9,
+     "annees": {
+      "2015": -0.062,
+      "2016": 0.0,
+      "2017": 0.085,
+      "2018": -0.043,
+      "2019": -0.015
+     },
+     "part_annees_positives": 0.4
+    },
+    "net_couts_x1_5": -0.0518,
+    "net_couts_x2": -0.0964,
+    "p_rw_brut": 0.0536,
+    "p_rw_net": 0.8694,
+    "net_par_marche": {
+     "ES": -0.0417,
+     "NQ": 0.0234
+    },
+    "brut_par_marche": {
+     "ES": 0.089,
+     "NQ": 0.0729
+    },
+    "marches_effectifs": {
+     "K": 2,
+     "rho": 0.941,
+     "K_eff": 1.03
+    }
+   }
+  },
+  "pbo": 0.376984126984127,
+  "niveau1": {
+   "variante": "entree=00:00 sens=1 sortie=03:00",
+   "source": "desk.portes",
+   "porte": "phenomene",
+   "passe": true,
+   "verdict": "phénomène détecté",
+   "raisons": [],
+   "mesures": {
+    "p_rw": 0.004,
+    "esperance_brut_R": 0.1864
+   }
+  },
+  "niveau2": {
+   "variante": "entree=18:00 sens=1 sortie=09:25",
+   "source": "desk.portes",
+   "porte": "E2",
+   "passe": false,
+   "verdict": "rejetée en construction",
+   "raisons": [
+    "p Romano-Wolf 0.527 ≥ 0.05",
+    "espérance (coûts ×1.5) -0.000 R < 0.08",
+    "PBO 0.38 > 0.3"
+   ],
+   "mesures": {
+    "p_rw": 0.5269,
+    "esperance_R_stress": -0.0002,
+    "pbo": 0.376984126984127,
+    "part_annees_positives": 0.8
+   }
+  }
+ },
+ "controles": {
+  "GC": {
+   "entree=18:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": 0.0962,
+     "esperance_date": 0.0962,
+     "ic95": [
+      0.0195,
+      0.1764
+     ],
+     "p_unilat": 0.0108,
+     "t": 2.37,
+     "drawdown_R": -31.6,
+     "annees": {
+      "2015": 0.099,
+      "2016": 0.225,
+      "2017": 0.067,
+      "2018": -0.025,
+      "2019": 0.114
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": 0.0007,
+     "esperance_date": 0.0007,
+     "ic95": [
+      -0.0764,
+      0.0817
+     ],
+     "p_unilat": 0.4773,
+     "t": 0.02,
+     "drawdown_R": -62.4,
+     "annees": {
+      "2015": 0.006,
+      "2016": 0.15,
+      "2017": -0.034,
+      "2018": -0.139,
+      "2019": 0.021
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.047,
+    "net_couts_x2": -0.0947,
+    "p_rw_brut": 0.0445,
+    "p_rw_net": 0.8751,
+    "net_par_marche": {
+     "GC": 0.0007
+    },
+    "brut_par_marche": {
+     "GC": 0.0962
+    },
+    "marches_effectifs": null
+   },
+   "entree=18:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": 0.102,
+     "esperance_date": 0.102,
+     "ic95": [
+      0.0285,
+      0.1756
+     ],
+     "p_unilat": 0.0044,
+     "t": 2.71,
+     "drawdown_R": -27.3,
+     "annees": {
+      "2015": 0.052,
+      "2016": 0.22,
+      "2017": 0.071,
+      "2018": 0.027,
+      "2019": 0.139
+     },
+     "part_annees_positives": 1.0
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": 0.0151,
+     "esperance_date": 0.0151,
+     "ic95": [
+      -0.0586,
+      0.0895
+     ],
+     "p_unilat": 0.3415,
+     "t": 0.4,
+     "drawdown_R": -48.7,
+     "annees": {
+      "2015": -0.029,
+      "2016": 0.149,
+      "2017": -0.025,
+      "2018": -0.073,
+      "2019": 0.054
+     },
+     "part_annees_positives": 0.4
+    },
+    "net_couts_x1_5": -0.0283,
+    "net_couts_x2": -0.0717,
+    "p_rw_brut": 0.027,
+    "p_rw_net": 0.7681,
+    "net_par_marche": {
+     "GC": 0.0151
+    },
+    "brut_par_marche": {
+     "GC": 0.102
+    },
+    "marches_effectifs": null
+   },
+   "entree=18:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": 0.0605,
+     "esperance_date": 0.0605,
+     "ic95": [
+      -0.0124,
+      0.1298
+     ],
+     "p_unilat": 0.0436,
+     "t": 1.67,
+     "drawdown_R": -33.1,
+     "annees": {
+      "2015": -0.089,
+      "2016": 0.168,
+      "2017": 0.097,
+      "2018": 0.025,
+      "2019": 0.101
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": 0.0038,
+     "esperance_date": 0.0038,
+     "ic95": [
+      -0.0689,
+      0.0732
+     ],
+     "p_unilat": 0.4523,
+     "t": 0.11,
+     "drawdown_R": -43.7,
+     "annees": {
+      "2015": -0.138,
+      "2016": 0.122,
+      "2017": 0.032,
+      "2018": -0.042,
+      "2019": 0.044
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.0245,
+    "net_couts_x2": -0.0529,
+    "p_rw_brut": 0.1629,
+    "p_rw_net": 0.8556,
+    "net_par_marche": {
+     "GC": 0.0038
+    },
+    "brut_par_marche": {
+     "GC": 0.0605
+    },
+    "marches_effectifs": null
+   },
+   "entree=00:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0499,
+     "esperance_date": -0.0499,
+     "ic95": [
+      -0.1195,
+      0.0196
+     ],
+     "p_unilat": 0.9152,
+     "t": -1.39,
+     "drawdown_R": -104.2,
+     "annees": {
+      "2015": 0.082,
+      "2016": -0.05,
+      "2017": -0.115,
+      "2018": -0.175,
+      "2019": 0.008
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.2086,
+     "esperance_date": -0.2086,
+     "ic95": [
+      -0.2809,
+      -0.1374
+     ],
+     "p_unilat": 1.0,
+     "t": -5.66,
+     "drawdown_R": -268.2,
+     "annees": {
+      "2015": -0.061,
+      "2016": -0.184,
+      "2017": -0.303,
+      "2018": -0.361,
+      "2019": -0.134
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.2879,
+    "net_couts_x2": -0.3673,
+    "p_rw_brut": 0.9765,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "GC": -0.2086
+    },
+    "brut_par_marche": {
+     "GC": -0.0499
+    },
+    "marches_effectifs": null
+   },
+   "entree=00:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0257,
+     "esperance_date": -0.0257,
+     "ic95": [
+      -0.0967,
+      0.0478
+     ],
+     "p_unilat": 0.7548,
+     "t": -0.7,
+     "drawdown_R": -83.6,
+     "annees": {
+      "2015": -0.004,
+      "2016": -0.051,
+      "2017": -0.076,
+      "2018": -0.066,
+      "2019": 0.068
+     },
+     "part_annees_positives": 0.2
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.1519,
+     "esperance_date": -0.1519,
+     "ic95": [
+      -0.2246,
+      -0.0773
+     ],
+     "p_unilat": 1.0,
+     "t": -4.05,
+     "drawdown_R": -202.9,
+     "annees": {
+      "2015": -0.115,
+      "2016": -0.156,
+      "2017": -0.227,
+      "2018": -0.21,
+      "2019": -0.051
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.215,
+    "net_couts_x2": -0.2781,
+    "p_rw_brut": 0.9435,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "GC": -0.1519
+    },
+    "brut_par_marche": {
+     "GC": -0.0257
+    },
+    "marches_effectifs": null
+   },
+   "entree=00:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0115,
+     "esperance_date": -0.0115,
+     "ic95": [
+      -0.0851,
+      0.0643
+     ],
+     "p_unilat": 0.6125,
+     "t": -0.3,
+     "drawdown_R": -56.2,
+     "annees": {
+      "2015": -0.135,
+      "2016": 0.028,
+      "2017": 0.01,
+      "2018": -0.02,
+      "2019": 0.058
+     },
+     "part_annees_positives": 0.6
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0751,
+     "esperance_date": -0.0751,
+     "ic95": [
+      -0.1484,
+      0.0005
+     ],
+     "p_unilat": 0.977,
+     "t": -1.96,
+     "drawdown_R": -116.8,
+     "annees": {
+      "2015": -0.187,
+      "2016": -0.025,
+      "2017": -0.064,
+      "2018": -0.093,
+      "2019": -0.007
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.1069,
+    "net_couts_x2": -0.1387,
+    "p_rw_brut": 0.8836,
+    "p_rw_net": 0.9995,
+    "net_par_marche": {
+     "GC": -0.0751
+    },
+    "brut_par_marche": {
+     "GC": -0.0115
+    },
+    "marches_effectifs": null
+   },
+   "entree=02:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.1391,
+     "esperance_date": -0.1391,
+     "ic95": [
+      -0.2167,
+      -0.0618
+     ],
+     "p_unilat": 1.0,
+     "t": -3.52,
+     "drawdown_R": -184.6,
+     "annees": {
+      "2015": -0.187,
+      "2016": -0.159,
+      "2017": -0.148,
+      "2018": -0.123,
+      "2019": -0.079
+     },
+     "part_annees_positives": 0.0
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.3705,
+     "esperance_date": -0.3705,
+     "ic95": [
+      -0.4505,
+      -0.2897
+     ],
+     "p_unilat": 1.0,
+     "t": -9.12,
+     "drawdown_R": -464.8,
+     "annees": {
+      "2015": -0.39,
+      "2016": -0.378,
+      "2017": -0.418,
+      "2018": -0.38,
+      "2019": -0.286
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.4861,
+    "net_couts_x2": -0.6018,
+    "p_rw_brut": 1.0,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "GC": -0.3705
+    },
+    "brut_par_marche": {
+     "GC": -0.1391
+    },
+    "marches_effectifs": null
+   },
+   "entree=02:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0713,
+     "esperance_date": -0.0713,
+     "ic95": [
+      -0.1489,
+      0.0062
+     ],
+     "p_unilat": 0.9628,
+     "t": -1.81,
+     "drawdown_R": -118.0,
+     "annees": {
+      "2015": -0.201,
+      "2016": -0.1,
+      "2017": -0.083,
+      "2018": 0.008,
+      "2019": 0.02
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.2235,
+     "esperance_date": -0.2235,
+     "ic95": [
+      -0.3016,
+      -0.1453
+     ],
+     "p_unilat": 1.0,
+     "t": -5.6,
+     "drawdown_R": -288.1,
+     "annees": {
+      "2015": -0.329,
+      "2016": -0.238,
+      "2017": -0.265,
+      "2018": -0.159,
+      "2019": -0.126
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.2996,
+    "net_couts_x2": -0.3756,
+    "p_rw_brut": 0.9835,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "GC": -0.2235
+    },
+    "brut_par_marche": {
+     "GC": -0.0713
+    },
+    "marches_effectifs": null
+   },
+   "entree=02:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0285,
+     "esperance_date": -0.0285,
+     "ic95": [
+      -0.105,
+      0.0476
+     ],
+     "p_unilat": 0.7674,
+     "t": -0.73,
+     "drawdown_R": -71.0,
+     "annees": {
+      "2015": -0.217,
+      "2016": 0.009,
+      "2017": 0.017,
+      "2018": 0.018,
+      "2019": 0.03
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 1251,
+     "dates": 1251,
+     "esperance_trade": -0.0954,
+     "esperance_date": -0.0954,
+     "ic95": [
+      -0.1713,
+      -0.0189
+     ],
+     "p_unilat": 0.992,
+     "t": -2.44,
+     "drawdown_R": -140.0,
+     "annees": {
+      "2015": -0.271,
+      "2016": -0.048,
+      "2017": -0.062,
+      "2018": -0.057,
+      "2019": -0.04
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.1288,
+    "net_couts_x2": -0.1623,
+    "p_rw_brut": 0.959,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "GC": -0.0954
+    },
+    "brut_par_marche": {
+     "GC": -0.0285
+    },
+    "marches_effectifs": null
+   }
+  },
+  "6E": {
+   "entree=18:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": 0.0892,
+     "esperance_date": 0.0892,
+     "ic95": [
+      0.0083,
+      0.1682
+     ],
+     "p_unilat": 0.0146,
+     "t": 2.2,
+     "drawdown_R": -28.2,
+     "annees": {
+      "2015": 0.087,
+      "2016": 0.007,
+      "2017": 0.113,
+      "2018": 0.149,
+      "2019": 0.09
+     },
+     "part_annees_positives": 1.0
+    },
+    "net": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.0098,
+     "esperance_date": -0.0098,
+     "ic95": [
+      -0.0914,
+      0.0694
+     ],
+     "p_unilat": 0.5939,
+     "t": -0.24,
+     "drawdown_R": -46.5,
+     "annees": {
+      "2015": 0.015,
+      "2016": -0.079,
+      "2017": 0.014,
+      "2018": 0.06,
+      "2019": -0.059
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.0594,
+    "net_couts_x2": -0.1089,
+    "p_rw_brut": 0.059,
+    "p_rw_net": 0.93,
+    "net_par_marche": {
+     "6E": -0.0098
+    },
+    "brut_par_marche": {
+     "6E": 0.0892
+    },
+    "marches_effectifs": null
+   },
+   "entree=18:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": 0.0932,
+     "esperance_date": 0.0932,
+     "ic95": [
+      0.018,
+      0.1663
+     ],
+     "p_unilat": 0.0076,
+     "t": 2.47,
+     "drawdown_R": -26.4,
+     "annees": {
+      "2015": -0.002,
+      "2016": 0.043,
+      "2017": 0.122,
+      "2018": 0.178,
+      "2019": 0.125
+     },
+     "part_annees_positives": 0.8
+    },
+    "net": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": 0.0126,
+     "esperance_date": 0.0126,
+     "ic95": [
+      -0.0619,
+      0.0862
+     ],
+     "p_unilat": 0.3607,
+     "t": 0.33,
+     "drawdown_R": -42.8,
+     "annees": {
+      "2015": -0.053,
+      "2016": -0.03,
+      "2017": 0.04,
+      "2018": 0.102,
+      "2019": 0.005
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.0277,
+    "net_couts_x2": -0.068,
+    "p_rw_brut": 0.0295,
+    "p_rw_net": 0.7856,
+    "net_par_marche": {
+     "6E": 0.0126
+    },
+    "brut_par_marche": {
+     "6E": 0.0932
+    },
+    "marches_effectifs": null
+   },
+   "entree=18:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.0253,
+     "esperance_date": -0.0253,
+     "ic95": [
+      -0.0888,
+      0.0391
+     ],
+     "p_unilat": 0.7758,
+     "t": -0.77,
+     "drawdown_R": -55.5,
+     "annees": {
+      "2015": -0.095,
+      "2016": -0.093,
+      "2017": 0.049,
+      "2018": 0.051,
+      "2019": -0.039
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.0744,
+     "esperance_date": -0.0744,
+     "ic95": [
+      -0.1378,
+      -0.0103
+     ],
+     "p_unilat": 0.9896,
+     "t": -2.27,
+     "drawdown_R": -101.3,
+     "annees": {
+      "2015": -0.125,
+      "2016": -0.139,
+      "2017": 0.0,
+      "2018": 0.006,
+      "2019": -0.115
+     },
+     "part_annees_positives": 0.4
+    },
+    "net_couts_x1_5": -0.099,
+    "net_couts_x2": -0.1235,
+    "p_rw_brut": 0.959,
+    "p_rw_net": 0.999,
+    "net_par_marche": {
+     "6E": -0.0744
+    },
+    "brut_par_marche": {
+     "6E": -0.0253
+    },
+    "marches_effectifs": null
+   },
+   "entree=00:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.0659,
+     "esperance_date": -0.0659,
+     "ic95": [
+      -0.1409,
+      0.0073
+     ],
+     "p_unilat": 0.959,
+     "t": -1.73,
+     "drawdown_R": -130.0,
+     "annees": {
+      "2015": 0.064,
+      "2016": -0.147,
+      "2017": -0.031,
+      "2018": -0.152,
+      "2019": -0.064
+     },
+     "part_annees_positives": 0.2
+    },
+    "net": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.2095,
+     "esperance_date": -0.2095,
+     "ic95": [
+      -0.2859,
+      -0.1335
+     ],
+     "p_unilat": 1.0,
+     "t": -5.36,
+     "drawdown_R": -287.8,
+     "annees": {
+      "2015": -0.039,
+      "2016": -0.282,
+      "2017": -0.169,
+      "2018": -0.267,
+      "2019": -0.289
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.2813,
+    "net_couts_x2": -0.3531,
+    "p_rw_brut": 0.9885,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "6E": -0.2095
+    },
+    "brut_par_marche": {
+     "6E": -0.0659
+    },
+    "marches_effectifs": null
+   },
+   "entree=00:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.0286,
+     "esperance_date": -0.0286,
+     "ic95": [
+      -0.1002,
+      0.0419
+     ],
+     "p_unilat": 0.7836,
+     "t": -0.79,
+     "drawdown_R": -60.6,
+     "annees": {
+      "2015": -0.03,
+      "2016": -0.079,
+      "2017": 0.007,
+      "2018": -0.055,
+      "2019": 0.013
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.1281,
+     "esperance_date": -0.1281,
+     "ic95": [
+      -0.2002,
+      -0.0572
+     ],
+     "p_unilat": 0.999,
+     "t": -3.48,
+     "drawdown_R": -174.6,
+     "annees": {
+      "2015": -0.093,
+      "2016": -0.171,
+      "2017": -0.09,
+      "2018": -0.144,
+      "2019": -0.142
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.1778,
+    "net_couts_x2": -0.2275,
+    "p_rw_brut": 0.959,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "6E": -0.1281
+    },
+    "brut_par_marche": {
+     "6E": -0.0286
+    },
+    "marches_effectifs": null
+   },
+   "entree=00:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.0971,
+     "esperance_date": -0.0971,
+     "ic95": [
+      -0.1663,
+      -0.03
+     ],
+     "p_unilat": 0.9966,
+     "t": -2.78,
+     "drawdown_R": -131.8,
+     "annees": {
+      "2015": -0.125,
+      "2016": -0.159,
+      "2017": -0.013,
+      "2018": -0.082,
+      "2019": -0.107
+     },
+     "part_annees_positives": 0.0
+    },
+    "net": {
+     "trades": 1292,
+     "dates": 1292,
+     "esperance_trade": -0.1501,
+     "esperance_date": -0.1501,
+     "ic95": [
+      -0.2195,
+      -0.0823
+     ],
+     "p_unilat": 1.0,
+     "t": -4.3,
+     "drawdown_R": -198.3,
+     "annees": {
+      "2015": -0.158,
+      "2016": -0.208,
+      "2017": -0.065,
+      "2018": -0.129,
+      "2019": -0.19
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.1766,
+    "net_couts_x2": -0.2031,
+    "p_rw_brut": 0.995,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "6E": -0.1501
+    },
+    "brut_par_marche": {
+     "6E": -0.0971
+    },
+    "marches_effectifs": null
+   },
+   "entree=02:00 sens=1 sortie=03:00": {
+    "brut": {
+     "trades": 1293,
+     "dates": 1293,
+     "esperance_trade": -0.0448,
+     "esperance_date": -0.0448,
+     "ic95": [
+      -0.1127,
+      0.0232
+     ],
+     "p_unilat": 0.9044,
+     "t": -1.3,
+     "drawdown_R": -98.6,
+     "annees": {
+      "2015": 0.061,
+      "2016": -0.042,
+      "2017": -0.057,
+      "2018": -0.118,
+      "2019": -0.066
+     },
+     "part_annees_positives": 0.2
+    },
+    "net": {
+     "trades": 1293,
+     "dates": 1293,
+     "esperance_trade": -0.2241,
+     "esperance_date": -0.2241,
+     "ic95": [
+      -0.295,
+      -0.1543
+     ],
+     "p_unilat": 1.0,
+     "t": -6.35,
+     "drawdown_R": -306.3,
+     "annees": {
+      "2015": -0.066,
+      "2016": -0.208,
+      "2017": -0.228,
+      "2018": -0.272,
+      "2019": -0.346
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.3138,
+    "net_couts_x2": -0.4035,
+    "p_rw_brut": 0.978,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "6E": -0.2241
+    },
+    "brut_par_marche": {
+     "6E": -0.0448
+    },
+    "marches_effectifs": null
+   },
+   "entree=02:00 sens=1 sortie=04:00": {
+    "brut": {
+     "trades": 1293,
+     "dates": 1293,
+     "esperance_trade": -0.0047,
+     "esperance_date": -0.0047,
+     "ic95": [
+      -0.0689,
+      0.0655
+     ],
+     "p_unilat": 0.5511,
+     "t": -0.14,
+     "drawdown_R": -35.3,
+     "annees": {
+      "2015": -0.05,
+      "2016": 0.01,
+      "2017": -0.006,
+      "2018": -0.004,
+      "2019": 0.026
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 1293,
+     "dates": 1293,
+     "esperance_trade": -0.1129,
+     "esperance_date": -0.1129,
+     "ic95": [
+      -0.1779,
+      -0.0428
+     ],
+     "p_unilat": 0.9998,
+     "t": -3.28,
+     "drawdown_R": -152.1,
+     "annees": {
+      "2015": -0.118,
+      "2016": -0.088,
+      "2017": -0.109,
+      "2018": -0.104,
+      "2019": -0.145
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.167,
+    "net_couts_x2": -0.2211,
+    "p_rw_brut": 0.8686,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "6E": -0.1129
+    },
+    "brut_par_marche": {
+     "6E": -0.0047
+    },
+    "marches_effectifs": null
+   },
+   "entree=02:00 sens=1 sortie=09:25": {
+    "brut": {
+     "trades": 1293,
+     "dates": 1293,
+     "esperance_trade": -0.0915,
+     "esperance_date": -0.0915,
+     "ic95": [
+      -0.1608,
+      -0.0201
+     ],
+     "p_unilat": 0.996,
+     "t": -2.54,
+     "drawdown_R": -123.2,
+     "annees": {
+      "2015": -0.14,
+      "2016": -0.126,
+      "2017": -0.029,
+      "2018": -0.05,
+      "2019": -0.113
+     },
+     "part_annees_positives": 0.0
+    },
+    "net": {
+     "trades": 1293,
+     "dates": 1293,
+     "esperance_trade": -0.1459,
+     "esperance_date": -0.1459,
+     "ic95": [
+      -0.2154,
+      -0.074
+     ],
+     "p_unilat": 1.0,
+     "t": -4.05,
+     "drawdown_R": -192.9,
+     "annees": {
+      "2015": -0.174,
+      "2016": -0.176,
+      "2017": -0.084,
+      "2018": -0.1,
+      "2019": -0.196
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.1731,
+    "net_couts_x2": -0.2003,
+    "p_rw_brut": 0.995,
+    "p_rw_net": 1.0,
+    "net_par_marche": {
+     "6E": -0.1459
+    },
+    "brut_par_marche": {
+     "6E": -0.0915
+    },
+    "marches_effectifs": null
+   }
+  }
+ },
+ "niveau3": "non évalué : la stratégie n'a pas passé le niveau 2"
+}
