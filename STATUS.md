@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 50 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 53 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -13,8 +13,12 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 50 verts. Registre :
 - T3 fait : firmes/lucid-flex-{25,50,100,150}k.toml (sources officielles), VERROUILLÉES par `inconnus`
   (prix ; perte max déclenchée en séance ou à la clôture ; programme choisi). 5 retraits max, plancher figé après retrait.
 
+- C0 / C1 (étalonnage du juge) : calibré sur un vrai zéro en données réelles (3 % de faux positifs par famille).
+- O1 (ORB sur RTY, YM, ZN, 6E) : pré-enregistré et figé avant les données ; code et chargeur futures prêts ;
+  devis Databento prêt (outils/databento_devis.py, n'achète rien).
+
 ## Prochaine tâche
-T4 : pré-enregistrer D2 (périodicité intrajournalière), calcul de puissance compris.
+T4 : pré-enregistrer D2 (périodicité intrajournalière) ; dès réception des données : `python -m desk.experiences.o1 construction`.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

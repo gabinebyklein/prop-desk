@@ -1,0 +1,86 @@
+# O1 — Famille ORB (cassure du range d'ouverture) sur RTY, YM, ZN, 6E (futures CME).
+# Écrit et figé le 2026-12-02, AVANT l'achat des données : aucune donnée de ces contrats n'a été lue.
+titre = "O1 : ORB à l'ouverture propre de chaque marché, grille de 9 variantes, futures 2010-2023"
+auteur = "Claude (Prop Desk), sur demande de Gabin du 2026-12-02"
+
+hypothese = """
+H1 : à l'ouverture de la séance principale d'un marché, le sens de la sortie du range des premières minutes
+se prolonge assez dans la séance pour couvrir des coûts réalistes de futures.
+H0 : l'espérance nette d'une cassure du range d'ouverture est nulle ou négative.
+Prior FAIBLE, à dire franchement : sur NQ 2010-2019, trois versions d'ORB ont été rejetées (I001, I003, I015)
+et l'ORB des jours calmes ne s'est pas répliqué (D1). Ce test demande si le phénomène existe AILLEURS.
+"""
+
+mecanisme = """
+À l'ouverture de la séance principale, l'information accumulée et les ordres en attente arrivent en même temps ;
+si le déséquilibre d'ordres persiste (exécution fractionnée des institutionnels), le prix continue dans le sens
+de la cassure. Littérature : Crabel (1990, livre de praticien), Holmberg, Lönnbark & Lundström (2013, Finance
+Research Letters : ORB sur futures pétrole), Zarattini & Aziz (2023, document de travail : QQQ). Références citées
+de mémoire, à relire avant la publication des résultats.
+"""
+
+decision = """
+Exploration 2010-2014 : DESCRIPTIF seulement (taux de cassure, prolongement moyen) ; n'entre dans aucune décision.
+Construction 2015-2019 (porte E2 de desk/portes.py, seuils du plan) :
+  pour chacune des 9 variantes, R net regroupé par date sur les 4 marchés ;
+  p Romano-Wolf sur les 9 variantes (bootstrap stationnaire des dates, B = 5000) < 0,05 pour la meilleure ;
+  espérance de la meilleure, coûts × 1,5 (4,5 ticks), ≥ 0,08 R par date ;
+  PBO (CSCV, S = 10 blocs) sur la matrice dates × 9 variantes ≤ 0,30 ;
+  au moins 2/3 des années 2015-2019 positives.
+  Une seule variante passe en validation : celle de plus petite p Romano-Wolf (égalité : la plus grande espérance).
+Validation 2020-2023 (porte E3, UNE ouverture par marché) : t regroupé par date ≥ 2 (unilatéral), même signe qu'en
+  construction, DSR ≥ 0,95 avec le nombre d'essais compté au registre à cette date.
+Test final 2024 → : seulement avec l'autorisation écrite de Gabin (labo/autorisations/O1.txt).
+Échec à une porte = famille ORB archivée pour ces marchés, sans variante de sauvetage.
+Rapporté sans effet sur la décision : chaque marché seul, chaque variante, années, régime de volatilité (terciles
+de l'ATR14 rapporté à sa médiane des 250 séances précédentes), coûts 0 / ×2, nombre effectif de marchés.
+"""
+
+[puissance]
+note = """
+Calcul fait AVANT les données (desk.stats.puissance_trades) : 5 ans × ~250 séances × 4 marchés × ~85 % de jours
+avec cassure ≈ 4 250 trades ; avec un nombre effectif de marchés ~3 (RTY et YM très liés) ≈ 3 200 trades
+indépendants ; σ ≈ 1,2 R ; 9 variantes ; puissance 80 % → espérance détectable ≈ 0,08 R. Le seuil de 0,08 R de la
+porte E2 est donc à la limite de ce que l'échantillon peut voir : un avantage plus petit passera inaperçu.
+"""
+
+[donnees]
+source = "Databento GLBX.MDP3, schéma ohlcv-1m, symbologie continue par volume (RTY.v.0, YM.v.0, ZN.v.0, 6E.v.0)"
+periode_achat = "début de l'historique (2010) → 2023-12-31 seulement ; 2024 → n'est acheté qu'après l'autorisation du test final"
+ajustement = "aucun : stratégie intrajournalière, jamais de position la nuit ; les jours de changement d'échéance sont exclus"
+horloge = "horodatage UTC converti en America/New_York ; contrôle E0 (desk.marches.horloge_profils) avant tout résultat"
+seances = "séances gardées si au moins 85 % des minutes entre l'ouverture du marché et 16:00 ET sont présentes"
+
+[regles]
+ouverture = { RTY = "09:30", YM = "09:30", ZN = "08:20", 6E = "08:20" }
+justification_ouverture = "RTY, YM : ouverture du marché actions au comptant (NYSE). ZN, 6E : ouverture historique de la séance du jour au CME/CBOT (08:20 ET), début de la concentration des échanges américains. Une seule heure par marché pour limiter les tests."
+range_minutes = [5, 15, 30]
+sorties = ["cible 1 R", "cible 2 R", "fin de séance"]
+justification_grille = "5/15/30 min : les trois durées de range les plus utilisées dans la littérature et chez les praticiens ; 1 R, 2 R ou pas de cible : du profil le plus fréquent au plus asymétrique. 3 × 3 = 9 variantes, rien d'autre."
+entree = "ordre stop au plus haut (achat) ou au plus bas (vente) du range, actif de la fin du range jusqu'à ouverture + 120 min ; rempli au niveau, ou à l'ouverture de la barre si elle s'ouvre déjà au-delà"
+deux_cotes = "si la même barre franchit les deux côtés : perte de 1 R + coût (on ne sait pas lequel est venu d'abord)"
+stop = "l'autre côté du range"
+stop_min = "range < 5 × coût de base → pas de trade (le coût dépasserait 20 % du risque)"
+sortie_forcee = "clôture de la dernière barre avant 16:00 ET (Lucid impose d'être à plat à 16:45) ; stop compté d'abord"
+filtres = "aucun"
+
+[couts]
+note = "3 ticks aller-retour (1 de glissement à l'entrée, 1 à la sortie, ~1 de commission) ; stress 6 ticks. Commissions Lucid de RTY, YM, ZN, 6E non lues à ce jour."
+base_ticks = 3
+stress_ticks = 6
+ticks = { RTY = 0.10, YM = 1.0, ZN = 0.015625, 6E = 0.00005 }
+
+[marches.RTY]
+periode = ["2010-01-01", "2023-12-31"]
+contamination_declaree = ["correle:2010-01-01"]
+[marches.YM]
+periode = ["2010-01-01", "2023-12-31"]
+contamination_declaree = ["correle:2010-01-01"]
+[marches.ZN]
+periode = ["2010-01-01", "2023-12-31"]
+contamination_declaree = ["indirect:2019-01-01"]
+note = "taux journaliers lus comme variables en 2019-2026 ; jamais de minutes"
+[marches.6E]
+periode = ["2010-01-01", "2023-12-31"]
+contamination_declaree = ["direct:2010-01-01", "indirect:2020-01-01"]
+note = "EUR/USD 2010-2019 lu par D1 (ORB des jours calmes à 09:30 : +0,17 R, 131 trades, non significatif) : preuve affaiblie pour 6E, déclarée"

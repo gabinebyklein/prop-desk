@@ -15,5 +15,13 @@
 |---|---|---|---|---|
 | D1 | 2026-12-02 | ORB jours calmes, règle figée | NQ, ES, GC, 6E 2010-2019 | **non répliquée** : −0,001 R/date, IC [−0,16 ; +0,17], p RW 0,76 |
 | D1 | 2026-12-02 | Cassure 10:00, règle figée | idem | **non répliquée** : −0,061 R/date, IC [−0,108 ; −0,013], p RW 0,995 |
+| C0 | 2026-12-02 | Étalonnage du juge : stratégies à sens aléatoire (stop 1 R, cible 2 R) | synthétique + NQ 2010-2019 | **juge déclaré « non calibré »** : synthétique nul 0 % de familles retenues (naïf 4 %), témoin +0,10 R détecté 65 % ; réel sans coût **22 %** (naïf 78 %) ; réel avec coût 0 % |
+| C1 | 2026-12-02 | Étalonnage sur un VRAI zéro réel (sens aléatoire, sortie 15:59, gain symétrique) | NQ 2010-2019 | **juge calibré** : 3 % des familles retenues (naïf 38 %), espérance mesurée +0,0007 R |
+| O1 | 2026-12-02 | Famille ORB sur RTY, YM, ZN, 6E (9 variantes) | futures Databento 2010-2023 | **pré-enregistré et figé AVANT l'achat des données** ; code prêt (desk/experiences/o1.py) ; en attente des données |
 
-Détail : labo/resultats/D1.json ; registre : labo/registre.jsonl (lignes 1-3).
+Lecture de C0 + C1 : C0 ne mesurait pas des zéros. Avec un stop à 1 R et une cible à 2 R, l'espérance d'un sens tiré
+au hasard dépend de la façon dont le marché bouge (+0,011 R brut en moyenne sur NQ 2010-2019) : le juge a retenu
+certaines de ces structures sans coût, et les a toutes rejetées une fois les coûts comptés (−0,078 R). Sur un vrai
+zéro (C1), son taux de faux positifs est de 3 %, sous les 5 % nominaux.
+
+Détail : labo/resultats/*.json ; registre : labo/registre.jsonl.

@@ -8,6 +8,8 @@ Chaque tâche a ses dépendances et un critère de sortie mesurable. ✅ = fait,
 | T1 | Laboratoire : prereg, garde, registre, portes, stats | T0 | tests test_labo / test_stats verts | ✅ |
 | T2 | D1 : réplication des 2 candidats NQ (proxies gratuits 2010-2019) | T1 | verdict des portes inscrit | ✅ non répliqués |
 | T3 | Configuration Lucid (inconnus verrouillés), `paiements_max`, plancher verrouillé après retrait | — | le simulateur refuse une firme incomplète (test) | ✅ verrouillée (3 inconnus) |
+| T3b | Étalonnage du juge (C0, C1) | T1 | faux positifs ≤ 8 % sur un vrai zéro | ✅ 3 % |
+| T3c | O1 : ORB sur RTY, YM, ZN, 6E, pré-enregistré avant les données | T3b | porte E2 | ⛔ données futures (Gabin) |
 | T4 | D2 : périodicité intrajournalière (Heston, Korajczyk, Sadka 2010) — pré-enregistrement + calcul de puissance | T1 | prereg figé | à faire |
 | T5 | D2 exécuté sur proxies 2010-2014 (exploration) puis 2015-2019 (construction) | T4 | porte E2 | à faire |
 | T6 | Dérive de nuit hors NQ (trading de nuit autorisé chez Lucid, à plat à 16:45) | T1, coûts Lucid | prereg + E2 | à faire |

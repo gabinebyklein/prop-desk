@@ -1,0 +1,43 @@
+# C0 — Test de contrôle du juge : des stratégies SANS avantage doivent être rejetées.
+# Écrit le 2026-12-02, avant tout calcul. Ce n'est pas une recherche d'avantage : c'est l'étalonnage
+# du laboratoire (bootstrap par blocs + Romano-Wolf + desk/portes.replication).
+titre = "C0 : taux de faux positifs du juge sur des stratégies au hasard"
+auteur = "Claude (Prop Desk), sur demande de Gabin du 2026-12-02"
+
+hypothese = """
+Le juge (porte « réplication » avec p Romano-Wolf < 0,05 sur une famille de K stratégies) ne doit déclarer
+qu'environ 5 % des familles « avec au moins une stratégie retenue » quand AUCUNE stratégie n'a d'avantage.
+On mesure aussi le taux sans correction pour montrer ce que la correction évite.
+"""
+
+decision = """
+Juge déclaré CALIBRÉ si, sur les familles sans avantage SANS coût (le cas le plus dur : espérance exactement nulle) :
+  taux de familles avec au moins une stratégie retenue ≤ 0,08 (5 % nominal + marge d'erreur Monte Carlo)
+  dans les deux volets (synthétique et données réelles).
+Volet témoin (doit DÉTECTER) : une famille synthétique où UNE stratégie a +0,10 R par trade doit être retenue
+dans au moins 50 % des cas (sinon le juge est trop sévère pour servir à quelque chose).
+Sinon : juge NON calibré → on corrige le juge avant toute nouvelle expérience.
+"""
+
+[volets.synthetique]
+familles = 200
+K = 10
+dates = 2500
+proba_trade = 0.6
+issue = "+2 R avec probabilité 1/3, -1 R sinon (espérance nulle), puis volatilité en grappes (échelle AR) et facteur commun corrélé à 0,5 entre stratégies"
+bootstrap = 1000
+annees = "10 blocs de 250 dates"
+temoin = "même chose, une stratégie décalée de +0,10 R par trade, 200 familles"
+
+[volets.reel]
+familles = 50
+K = 10
+marche = "NQ (NSXUSD) 2010-11-15 → 2019-12-31"
+regle = "chaque stratégie : une minute d'entrée tirée entre 09:35 et 14:55, un stop tiré dans {0,10 ; 0,20 ; 0,30} × ATR14, cible 2 R, sortie avant 16:00 ; sens tiré à pile ou face CHAQUE jour (graine fixe)"
+couts = "volet principal sans coût (nul exact) ; rapporté aussi avec 3 ticks (0,75 pt)"
+bootstrap = 1000
+
+[marches.NQ]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["direct:2010-11-15"]
+note = "la contamination est sans objet pour un étalonnage sur des sens tirés au hasard ; déclarée par règle"

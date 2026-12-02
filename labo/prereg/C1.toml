@@ -1,0 +1,31 @@
+# C1 — Étalonnage du juge sur un VRAI zéro en données réelles. Écrit le 2026-12-02 après C0, avant tout calcul de C1.
+titre = "C1 : faux positifs du juge sur des stratégies à sens aléatoire et gain symétrique (NQ 2010-2019)"
+auteur = "Claude (Prop Desk)"
+
+hypothese = """
+C0 a déclaré le juge « non calibré » : 22 % des familles de stratégies à sens aléatoire (stop 1 R, cible 2 R) avaient
+au moins une stratégie retenue sans coût. Diagnostic proposé AVANT ce test : avec un stop et une cible asymétriques,
+le gain n'est pas proportionnel au sens tiré, donc l'espérance n'est pas nulle (C0 mesure +0,011 R en moyenne) :
+ces stratégies n'étaient pas de vrais zéros. Ici, sortie à 15:59 sans stop ni cible : R = sens × (clôture - entrée) / risque,
+avec sens indépendant du marché et équiprobable → espérance exactement nulle, mais volatilité en grappes,
+queues épaisses et corrélations réelles conservées.
+"""
+
+decision = """
+Juge CALIBRÉ sur données réelles si, sur 100 familles de 10 stratégies, le taux de familles avec au moins une
+stratégie retenue (Romano-Wolf + porte « réplication », sans coût) est ≤ 0,08. Sinon : le juge est NON calibré et il faut
+le corriger (par exemple blocs de bootstrap plus longs) avant toute nouvelle expérience.
+Si C1 est calibré, la conclusion sur C0 est : le juge a retenu des stratégies à espérance brute légèrement positive
+(structure de bracket, pas d'avantage directionnel), et les a toutes rejetées une fois les coûts comptés.
+"""
+
+[volet]
+familles = 100
+K = 10
+regle = "minute d'entrée tirée entre 09:35 et 14:55 ; risque = k × ATR14 avec k tiré dans {0,10 ; 0,20 ; 0,30} (sert seulement d'unité) ; sortie à la dernière clôture avant 16:00 ; sens tiré à pile ou face chaque jour"
+bootstrap = 1000
+couts = "aucun"
+
+[marches.NQ]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["direct:2010-11-15"]

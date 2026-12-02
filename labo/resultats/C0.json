@@ -1,0 +1,75 @@
+{
+ "resultats": {
+  "synthetique_nul": {
+   "familles": 200,
+   "K": 10,
+   "taux_famille_juge": 0.0,
+   "taux_famille_naif": 0.04,
+   "retenues_par_famille_moy": 0.0
+  },
+  "temoin_plus_0_10R": {
+   "familles": 200,
+   "K": 10,
+   "taux_famille_juge": 0.65,
+   "taux_famille_naif": 0.955,
+   "retenues_par_famille_moy": 0.65
+  },
+  "reel_sans_cout": {
+   "familles": 50,
+   "K": 10,
+   "cout_pts": 0.0,
+   "esperance_moyenne_R": 0.0113,
+   "taux_famille_juge": 0.22,
+   "taux_famille_naif": 0.78
+  },
+  "reel_avec_cout": {
+   "familles": 50,
+   "K": 10,
+   "cout_pts": 0.75,
+   "esperance_moyenne_R": -0.0775,
+   "taux_famille_juge": 0.0,
+   "taux_famille_naif": 0.0
+  }
+ },
+ "verdict": {
+  "source": "desk.portes",
+  "porte": "etalonnage",
+  "passe": false,
+  "verdict": "juge NON calibré",
+  "raisons": [
+   "trop de faux positifs (> 8 % des familles nulles)"
+  ],
+  "mesures": {
+   "synthetique_nul": {
+    "familles": 200,
+    "K": 10,
+    "taux_famille_juge": 0.0,
+    "taux_famille_naif": 0.04,
+    "retenues_par_famille_moy": 0.0
+   },
+   "temoin_plus_0_10R": {
+    "familles": 200,
+    "K": 10,
+    "taux_famille_juge": 0.65,
+    "taux_famille_naif": 0.955,
+    "retenues_par_famille_moy": 0.65
+   },
+   "reel_sans_cout": {
+    "familles": 50,
+    "K": 10,
+    "cout_pts": 0.0,
+    "esperance_moyenne_R": 0.0113,
+    "taux_famille_juge": 0.22,
+    "taux_famille_naif": 0.78
+   },
+   "reel_avec_cout": {
+    "familles": 50,
+    "K": 10,
+    "cout_pts": 0.75,
+    "esperance_moyenne_R": -0.0775,
+    "taux_famille_juge": 0.0,
+    "taux_famille_naif": 0.0
+   }
+  }
+ }
+}

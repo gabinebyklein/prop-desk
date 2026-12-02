@@ -32,3 +32,8 @@
 - **Pile ou face FTMO (audit)** : 32 % / +1 455 $ du README = un seul tirage + meilleure mise choisie après coup.
   Sur 50 tirages : ~25 %, +870 $ médian ; seuil de frais ~5 pts ; sur 10 tentatives, médiane −1 821 $.
   À corriger dans le README avant toute publication.
+- **Étalonnage (C0 → C1)** : un sens aléatoire avec stop et cible asymétriques n'est PAS un zéro (espérance dépendante
+  de la dynamique du marché) ; l'étalonnage du juge se fait sur un gain symétrique (sortie à heure fixe). Juge calibré : 3 %.
+- **O1 figé avant l'achat des données** (forme la plus forte de pré-enregistrement) ; données achetées jusqu'à fin 2023
+  seulement, le test final 2024 → n'étant acheté qu'après autorisation. Pas d'ajustement des séries continues :
+  stratégie intrajournalière, jours de changement d'échéance exclus.

@@ -1,0 +1,23 @@
+{
+ "resultats": {
+  "familles": 100,
+  "K": 10,
+  "esperance_moyenne_R": 0.0007,
+  "taux_famille_juge": 0.03,
+  "taux_famille_naif": 0.38
+ },
+ "verdict": {
+  "source": "desk.portes",
+  "porte": "etalonnage",
+  "passe": true,
+  "verdict": "juge calibré",
+  "raisons": [],
+  "mesures": {
+   "familles": 100,
+   "K": 10,
+   "esperance_moyenne_R": 0.0007,
+   "taux_famille_juge": 0.03,
+   "taux_famille_naif": 0.38
+  }
+ }
+}
