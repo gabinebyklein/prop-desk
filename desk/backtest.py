@@ -77,7 +77,7 @@ def _deroule(J: Jour, i, f, sens, p_in, stop, cible):
 
 def resout(J: Jour, sig: dict) -> Trade | None:
     """Exécute un signal : entrée à l'ouverture de la barre sig["i"], stop (sig["stop_pts"] points ou niveau
-    sig["stop_niveau"]), cible (sig["cible_r"] × risque, ou niveau sig["cible_niveau"], ou aucune), sortie
+    sig["stop_niveau"], porté au moins à sig["stop_min_pts"] points de l'entrée s'il est donné), cible (sig["cible_r"] × risque, ou niveau sig["cible_niveau"], ou aucune), sortie
     forcée à la clôture de la dernière barre avant sig["fin"] (minute NY)."""
     i, sens = sig["i"], sig["sens"]
     f = J.i(sig["fin"])
@@ -85,6 +85,7 @@ def resout(J: Jour, sig: dict) -> Trade | None:
         return None
     p_in = J.o[i]
     stop_pts = sig["stop_pts"] if sig.get("stop_pts") is not None else sens * (p_in - sig["stop_niveau"])
+    stop_pts = max(stop_pts, sig.get("stop_min_pts") or 0.0)   # stop élargi au besoin (connu à l'entrée)
     if stop_pts < STOP_MIN:
         return None
     if sig.get("cible_niveau") is not None:

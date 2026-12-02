@@ -8,3 +8,6 @@ registre_seance*.log
 .DS_Store
 .vercel
 launchd/
+
+# résultats dérivés des données HistData (licence : pas de redistribution)
+labo/resultats/*_trades.csv

@@ -73,6 +73,8 @@ def _journee(f: Firme, e: Etat, t: Taille, jour, cible, stats):
 
 
 def tentative(jours, k0, f: Firme, t: Taille, horizon=63) -> dict:
+    if f.inconnus:
+        raise ValueError(f"{f.id} : règles non vérifiées ({', '.join(f.inconnus)}) — simulation refusée")
     stats = Counter()
     k = k0
     for cible in f.cibles:
@@ -108,7 +110,10 @@ def _finance(jours, k, f: Firme, t: Taille, horizon, stats):
     """Le compte financé : on trade `horizon` séances et on retire selon les règles de paiement."""
     e, p = Etat(f.finance), f.paiement
     paye, premier, depuis, gagnants, gains_cycle, meilleur = 0.0, None, 0, 0, 0.0, 0.0
+    n_paiements = 0
     for j in range(k, min(k + horizon, len(jours))):
+        if p.paiements_max is not None and n_paiements >= p.paiements_max:
+            break
         pnl, _, vivant = _journee(f, e, t, jours[j], None, stats)
         if not vivant:
             break
@@ -123,13 +128,18 @@ def _finance(jours, k, f: Firme, t: Taille, horizon, stats):
             e.solde -= retrait
             if p.plancher_apres == "depart":
                 e.plancher = max(e.plancher, e.c.taille)
+            elif p.plancher_apres == "verrou":            # Lucid : la perte max se fige au solde de verrouillage
+                e.plancher = max(e.plancher, e.c.taille + (e.c.dd_blocage or 0.0))
             paye += p.partage * retrait
+            n_paiements += 1
             premier = premier if premier is not None else j - k + 1
             depuis, gagnants, gains_cycle, meilleur = 0, 0, 0.0, 0.0
     return paye, premier
 
 
 def simule(jours, f: Firme, t: Taille, pas=1, horizon=63) -> dict:
+    if f.inconnus:
+        raise ValueError(f"{f.id} : règles non vérifiées ({', '.join(f.inconnus)}) — simulation refusée")
     res = [tentative(jours, k0, f, t, horizon) for k0 in range(0, len(jours), pas)]
     finies = [r for r in res if r["statut"] != "inachevee"]
     if not finies:

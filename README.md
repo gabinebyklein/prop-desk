@@ -1,19 +1,55 @@
 # Prop Desk
 
-**Une mini-agence d'agents IA qui cherche, teste et rejette des stratégies de trading sur 16 ans de Nasdaq à la minute, puis règle un bot sur les règles exactes des prop firms (FTMO, Topstep, Tradeify).**
+**Un laboratoire de recherche qui cherche, teste et surtout rejette des stratégies de trading intraday, puis mesure ce que vaut chaque challenge de prop firm, règles exactes comprises. Le bot reste en papier tant qu'aucune stratégie n'a passé tout le protocole.**
 
-Page du projet : https://prop-desk-drab.vercel.app
+Page du projet : https://prop-desk-drab.vercel.app (version du 1er décembre 2026, chiffres FTMO antérieurs à l'audit ci-dessous)
 
-Des agents Claude proposent et critiquent. Du code Python teste et décide. Aucun agent ne peut changer un verdict ni passer un ordre.
+Des agents Claude proposent et critiquent des hypothèses. Du code Python déterministe teste et décide. Aucun agent ne peut changer un verdict ni passer un ordre.
 
-## Le principe : les 4 étapes d'un bot, faites sérieusement
+## État au 2 décembre 2026
+
+- **18 stratégies publiques** testées sur le Nasdaq 2010-2019 : **18 rejetées** (`registre/idees.jsonl`).
+- **Les 2 seules candidates** d'une recherche séparée sur 2020-2026 (1,6 million de règles générées, puis tri) ont été rejouées, **règles figées**, sur 4 marchés et 10 ans qu'elles n'avaient jamais vus : **aucune ne se réplique** (expérience D1, ci-dessous). Leurs réglages exacts viennent d'une recherche privée et ne sont pas publiés ; leurs résultats le sont.
+- **Correction d'un résultat publié** : le « pile ou face qui passe le FTMO 2-Step 32 % du temps » (+1 455 $ par tentative) reposait sur **un seul tirage** et sur la meilleure mise choisie après coup. Sur 50 tirages : **environ 25 %** (entre 17 et 30 %), +870 $ d'espérance médiane, et l'espérance s'annule vers 5 points de frais par aller-retour. Pour un trader seul qui enchaîne 10 tentatives, la moyenne est positive mais **la médiane est de −1 821 $** : c'est une loterie, pas une stratégie.
+- Le projet passe des CFD (FTMO, MT5) aux **futures** (Lucid Trading). Les règles officielles de Lucid sont saisies mais **verrouillées** tant que le prix et le mode de déclenchement de la perte maximale ne sont pas confirmés.
+
+Aucune stratégie n'est validée. C'est le résultat attendu d'un protocole honnête sur des données publiques ; la suite est dans [ROADMAP.md](ROADMAP.md).
+
+## Le laboratoire (décembre 2026)
+
+Ce qui empêche de « trouver » une stratégie par hasard puis de se convaincre qu'elle marche :
+
+| Garde-fou | Où |
+|---|---|
+| **Pré-enregistrement** : règles, marchés, périodes et critère de décision écrits AVANT le test, puis figés par une empreinte sha256. Une retouche après coup est détectée et refusée : nouvelle version = un essai de plus. | `desk/labo.py`, `labo/prereg/` |
+| **Périodes protégées** : exploration 2010-2014, construction 2015-2019, validation 2020-2023 (ouverte une seule fois par hypothèse et par marché), test final 2024 → **verrouillé** (il faut une autorisation écrite, liée à l'empreinte du pré-enregistrement). | `labo/plan.toml`, `desk/labo.acces` |
+| **Registre de contamination** : quelles années de quels marchés ont déjà été regardées, par quoi. Une expérience qui les touche doit le déclarer. | `labo/contamination.toml` |
+| **Registre chaîné** : chaque expérience (version du code, empreinte des données, paramètres, résultats, verdict) s'ajoute avec l'empreinte de la ligne précédente ; une ligne retouchée casse la chaîne. | `labo/registre.jsonl` |
+| **Verdicts par du code** : seul `desk/portes.py` déclare une hypothèse rejetée ou retenue ; un verdict écrit à la main est refusé par le registre. | `desk/portes.py` |
+| **Statistiques adaptées** : bootstrap par blocs stationnaires (dépendance entre jours), regroupement par date (plusieurs marchés le même jour = une observation), Romano-Wolf (tests multiples corrélés), Benjamini-Yekutieli (exploration), Deflated Sharpe Ratio, PBO par CSCV. | `desk/stats.py` |
+| **Contrôle des données (E0)** : horloge vérifiée année par année (profil été contre hiver, et contre NQ ou contre le pic des chiffres de 08:30), séances incomplètes écartées selon une règle fixée avant tout résultat. | `desk/marches.py` |
+
+Journal des décisions : [DECISIONS.md](DECISIONS.md) · expériences : [EXPERIMENTS.md](EXPERIMENTS.md) · état : [STATUS.md](STATUS.md).
+
+## Expérience D1 : réplication des deux candidates
+
+Règles figées (aucun réglage), Nasdaq, S&P 500, or, euro-dollar (HistData, 2010-2019), coûts en équivalent futures (3 ticks aller-retour, stress à 6) :
+
+| Candidate | Trades | Espérance nette par date | IC 95 % (bootstrap par blocs) | p Romano-Wolf | Coûts stressés | Années positives | Verdict |
+|---|---|---|---|---|---|---|---|
+| Cassure de 10:00 | 3 223 | −0,061 R | [−0,108 ; −0,013] | 0,995 | −0,152 R | 11 % | **non répliquée** |
+| ORB des jours calmes | 891 | −0,001 R | [−0,16 ; +0,17] | 0,76 | −0,126 R | 56 % | **non répliquée** |
+
+Les 4 marchés valent environ 2 à 2,5 marchés indépendants (corrélation des résultats du même jour). Engagement pris avant le test : une candidate non répliquée est archivée, sans variante de sauvetage. Résultats complets : `labo/resultats/D1.json`.
+
+## Le principe d'origine : les 4 étapes d'un bot, faites sérieusement
 
 | Étape | Ce que dit la méthode virale | Ce qu'il a fallu ajouter |
 |---|---|---|
-| 1. Données | 16 ans de barres d'une minute | Nasdaq 100, nov. 2010 → nov. 2026, 3 721 séances. La doc annonce une heure fixe, les fichiers suivent l'heure d'été : un contrôle le vérifie **année par année** (`desk/donnees.py`). |
-| 2. Backtest | Compter les frais et le glissement | Entrée à la barre suivante, stop compté d'abord si stop et cible tombent dans la même minute, 2 points de frais par aller-retour, puis le double. Chaque trade garde son pire et son meilleur moment : les prop firms jugent le flottant. |
-| 3. Construire, puis tester à l'aveugle | Construire sur 2010-2020, tester sur 2020-2026, battre un pile ou face | Le « coffre » 2020 → aujourd'hui ne s'ouvre qu'**une fois par idée**, et le seuil se durcit à chaque ouverture (Bonferroni). Grille de réglages limitée et pénalisée. |
-| 4. Courtier, Discord, bouton d'arrêt | Ordres avec TP et SL, alertes Discord, kill switch | Papier par défaut, Tradovate (Topstep, Tradeify) et MT5 (FTMO). Le bot **refuse le réel** pour une stratégie que l'agence n'a pas validée. |
+| 1. Données | 16 ans de barres d'une minute | Nasdaq 100, nov. 2010 → nov. 2026 ; S&P 500, or, euro-dollar 2010-2019. Horloges vérifiées **année par année**. |
+| 2. Backtest | Compter les frais et le glissement | Entrée à la barre suivante, stop compté d'abord si stop et cible tombent dans la même minute, frais puis frais stressés. Chaque trade garde son pire et son meilleur moment : les prop firms jugent le flottant. |
+| 3. Construire, puis tester à l'aveugle | Construire sur 2010-2020, tester sur 2020-2026, battre un pile ou face | Le laboratoire ci-dessus : pré-enregistrement, périodes protégées, registres, tests multiples corrigés. |
+| 4. Courtier, Discord, bouton d'arrêt | Ordres avec TP et SL, alertes Discord, kill switch | Papier par défaut. Le bot **refuse le réel** pour une stratégie non validée. |
 
 ## L'agence
 
@@ -21,103 +57,73 @@ Des agents Claude proposent et critiquent. Du code Python teste et décide. Aucu
 Chercheur (IA) → Testeur (code) → Avocat du diable (IA) → Risque & prop (code) → Ingénieur (code) → Directeur (IA)
 ```
 
-- **Chercheur** : choisit une famille publique (cassure d'ouverture, Donchian, momentum intrajournalier, gap, retour à la moyenne) et écrit **avant tout test** qui achète ou vend et pourquoi. Il ne voit jamais le coffre.
-- **Testeur** : construction 2010-2019 contre un pile ou face, puis coffre. Seuils écrits d'avance dans `desk/validation.py`.
-- **Avocat du diable** : cherche l'accident. Il peut retirer sa confiance, jamais repêcher une idée.
-- **Risque & prop** : rejoue des centaines de challenges décalés, par firme et par mise, et garde la meilleure espérance par tentative.
-- **Ingénieur** : écrit `bots/<idée>/bot.toml`.
-- **Directeur** : écrit le mémo de séance et oriente la suivante.
-
-Chaque idée reste au registre (`registre/idees.jsonl`), gagnante ou non : c'est ce qui empêche d'essayer cent variantes et de montrer la meilleure.
-
-## Résultats
-
-Au 26 novembre 2026 : **12 idées** proposées par les agents (cassure d'ouverture, momentum de fin de séance, gap, Donchian, retour à la moyenne), **12 rejetées dès la construction**. Aucune ne bat un pile ou face sur 2010-2019 une fois compté le nombre de réglages essayés. Le coffre 2020 → 2026 a été ouvert 0 fois. Aucun bot n'a donc le droit de passer en réel : c'est le résultat attendu d'un protocole honnête sur des stratégies publiques.
-
-**Ce que vaut un challenge sans aucun avantage** (pile ou face : un trade par jour à 10:00, stop à 0,15 ATR, cible 2 R ; tentatives décalées de 2020 à 2026 ; puis 63 séances de compte financé et ses retraits) :
-
-| Firme | Meilleure mise | Réussite | Frais moyens | Coût d'un compte | Espérance par tentative |
-|---|---|---|---|---|---|
-| FTMO 2-Step 100K | 1,50 % | 32,0 % | 593 $ | 1 852 $ | +1 455 $ |
-| FTMO 1-Step 100K | 1,00 % | 38,3 % | 548 $ | 1 431 $ | +1 280 $ |
-| Topstep Trading Combine 50K | 1,50 % | 18,9 % | 77 $ | 409 $ | +133 $ |
-| Tradeify Select 50K | 1,00 % | 20,2 % | 174 $ | 860 $ | +47 $ |
-
-- **Un pile ou face passe le FTMO 2-Step 32 % du temps.** Toute stratégie doit être jugée contre ce chiffre, pas contre zéro.
-- **L'espérance positive ne vient pas d'un talent** mais de l'asymétrie du contrat : la firme encaisse les pertes au-delà du plancher, le trader garde 80 à 90 % des gains. C'est un modèle (retraits au plus tôt, aucun impôt), pas un conseil d'achat.
-- **Les mêmes frais pesaient 13 fois plus lourd en 2012** (0,38 R par trade, Nasdaq à 2 641) qu'en 2026 (0,03 R). Une stratégie « qui marche depuis 2020 » peut simplement profiter de frais devenus négligeables : c'est pour ça que la construction juge le sens du signal contre le pile ou face, pas le gain net.
+- **Chercheur** : choisit une famille et écrit **avant tout test** qui achète ou vend et pourquoi.
+- **Testeur** : construction contre un pile ou face, seuils écrits d'avance (`desk/validation.py`).
+- **Avocat du diable** : cherche l'accident ; il peut retirer sa confiance, jamais repêcher une idée.
+- **Risque & prop** : rejoue des centaines de challenges décalés, par firme et par mise.
+- **Ingénieur** : écrit `bots/<idée>/bot.toml`. **Directeur** : écrit le mémo de séance.
 
 ## Le moteur de règles des prop firms
 
 `desk/regles.py` simule un compte trade par trade, flottant compris :
 
-- perte maximale **fixe** (FTMO 2-Step), **qui suit la clôture** (Topstep, Tradeify, FTMO 1-Step) ou **qui suit le flottant** (intraday trailing), avec blocage éventuel ;
-- perte maximale du jour, éliminatoire (FTMO) ou non (Topstep coupe la journée) ;
-- règle de consistance (meilleur jour ≤ x % du gain), jours minimum, plafond de contrats (entiers : 1 micro = 2 $ par point) ;
-- compte financé : cycles de retrait, plafonds, part du trader, remboursement des frais (FTMO).
+- perte maximale **fixe**, **qui suit la clôture** ou **qui suit le flottant**, avec blocage éventuel (Lucid : figée à départ + 100 $) ;
+- perte maximale du jour, éliminatoire ou non ; règle de consistance ; jours minimum ; plafond de contrats en entiers ;
+- compte financé : cycles de retrait, jours gagnants minimum, plafonds, part du trader, remboursement des frais, **nombre maximal de retraits** (Lucid : 5 puis passage en live).
 
-Les règles de chaque firme sont dans `firmes/*.toml`, avec les pages officielles et la date de lecture (26/11/2026). Apex et Lucid ne sont pas simulés : pages officielles inaccessibles ou prix non publiés. Plutôt rien qu'un chiffre inventé.
+Les règles de chaque firme sont dans `firmes/*.toml`, avec les pages officielles et la date de lecture. Une firme dont une règle reste **inconnue** (champ `inconnus`) n'est pas simulée : le simulateur refuse plutôt que de supposer. C'est le cas de **LucidFlex 25K à 150K** (règles relevées le 2 décembre 2026 sur les pages officielles ; prix et déclenchement de la perte maximale à confirmer).
 
-## Mon challenge : ton compte, lu en direct
+## Archivé : « Mon challenge » et le garde-fou MT5
 
-L'onglet « Mon challenge » de la page lit un compte MT5 réel et calcule la mise qui maximise les chances de passer le challenge, avec les règles exactes de la firme ramenées à la taille du compte.
-
-1. `web/telechargements/PropDeskPont.mq5` : un programme MT5 **en lecture seule** (il ne passe aucun ordre). Il écrit toutes les 30 secondes le solde, les positions et l'historique dans `propdesk_compte.json` (fichiers communs de MT5).
-2. En direct : `python -m desk compte` sert la page sur `http://127.0.0.1:4430/#monchallenge` et lui donne le fichier ; la page se met à jour seule. Sans rien installer : déposer le fichier sur la page en ligne.
-3. La page mesure la façon de trader (réussite, R par trade, trades par jour), puis rejoue 2 000 suites de journées tirées de l'historique du trader, pour 7 mises et deux arrêts du jour : chance de réussir, de perdre le compte, durée médiane.
-
-Le calcul se fait dans le navigateur (`web/moteur.js`) : rien ne quitte l'ordinateur. `tests/test_moteur.py` vérifie que ce moteur JavaScript juge un compte exactement comme `desk/regles.py`. Le bot ne trade pas le compte tant qu'aucune stratégie n'a passé le coffre.
+Le projet a d'abord suivi un compte FTMO en direct : `web/telechargements/PropDeskPont.mq5` (lecture seule) et `PropDeskGardeFou.mq5` (ferme et bloque avant les limites, ne prend jamais de position), avec le moteur JavaScript `web/moteur.js` (vérifié contre `desk/regles.py` par `tests/test_moteur.py`). Ce volet est conservé mais n'est plus développé depuis le passage aux futures.
 
 ## Lancer
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-outils/telecharger.sh                       # données HistData (gratuites, non redistribuables)
-python -m desk agence --idees 3             # une séance de l'agence (DESK_IA = api | claude-code | demo)
-python -m desk contrat                      # ce que vaut chaque firme pour un trader sans avantage
-python -m desk bot --jours 5                # le bot d'exemple rejoue 5 séances, en papier
-python -m desk bot --direct                 # en direct, papier (flux Yahoo retardé)
-python -m desk stop                         # le bouton d'arrêt
-python -m desk site                         # met à jour la page web (web/)
-python -m desk compte                       # « Mon challenge » en direct depuis le pont MT5
-outils/seance.sh                            # une séance sans personne (pour une tâche planifiée)
-pytest                                      # 27 tests
+outils/telecharger.sh                          # Nasdaq 100 HistData (gratuit, non redistribuable)
+outils/telecharger_histdata.sh spxusd 2010 2019   # autres marchés gratuits
+python -m desk agence --idees 3                # une séance de l'agence (DESK_IA = api | claude-code | demo)
+python -m desk bot --jours 5                   # le bot d'exemple rejoue 5 séances, en papier
+python -m desk stop                            # le bouton d'arrêt
+pytest                                         # tests
 ```
-
-Variables (fichier `.env`, voir `.env.exemple`) : `ANTHROPIC_API_KEY` ou `DESK_IA=claude-code`, `DISCORD_WEBHOOK`, identifiants Tradovate.
 
 ## Tests
 
-- `test_regles.py` : chaque type de perte maximale, la perte du jour au flottant, la taille entière et le plafond ;
+- `test_labo.py` : pré-enregistrement retouché refusé, test final sans autorisation refusé, validation ouverte une seule fois, contamination non déclarée refusée, registre trafiqué détecté, verdict écrit à la main refusé ;
+- `test_stats.py` : bootstrap (élargi par la dépendance), Romano-Wolf, BY, DSR, PBO, nombre effectif de marchés, sur des cas dont on connaît la réponse ;
+- `test_regles.py` : chaque type de perte maximale, flottant, plafonds, firme verrouillée, plafond de retraits ;
 - `test_futur.py` : aucune stratégie ne lit une barre qu'elle n'aurait pas vue en direct ;
-- `test_bot.py` : le bot en papier donne **exactement** les mêmes trades que le backtest sur 30 séances ; le bouton d'arrêt solde tout ; le réel est refusé sans validation ;
-- `test_agence.py` : une séance complète sans IA ; une grille hors bibliothèque est refusée ; un veto ne peut que rejeter.
-- `test_moteur.py` : le moteur JavaScript de « Mon challenge » donne le même verdict que le moteur Python, trade par trade.
+- `test_bot.py` : le bot en papier donne exactement les mêmes trades que le backtest ; le réel est refusé sans validation ;
+- `test_agence.py`, `test_moteur.py`.
 
 ## Limites
 
-- Données gratuites d'indice (CFD), pas de contrat à terme : écart achat/vente et glissement sont des hypothèses (2 points, testé à 4).
-- Les retraits du compte financé sont modélisés sur 63 séances d'après les règles publiées ; les firmes changent leurs règles souvent.
-- Les branchements Tradovate et MT5 suivent la documentation officielle mais **n'ont pas été testés avec un vrai compte**. MT5 ne tourne que sous Windows.
+- Données gratuites d'indices et de devises (prix bid, sans volume), pas encore de contrats à terme : tout résultat positif devra être confirmé sur futures.
+- Les firmes changent leurs règles souvent ; chaque fiche porte sa date de lecture.
+- Les branchements de courtier n'ont pas été testés avec un vrai compte.
 - Rien ici n'est un conseil d'investissement.
 
 ## Structure
 
 ```
-desk/donnees.py      16 ans de barres d'une minute, horloge vérifiée
-desk/backtest.py     exécution, frais, pire/meilleur moment, test du pile ou face
-desk/strategies.py   la bibliothèque de familles (et le pile ou face de référence)
-desk/validation.py   construction, coffre, seuils
+desk/labo.py         pré-enregistrement, garde des périodes, registre chaîné
+desk/stats.py        bootstrap par blocs, Romano-Wolf, BY, DSR, PBO
+desk/portes.py       les seuls verdicts
+desk/marches.py      plusieurs marchés, contrôle E0 (horloge, séances)
+desk/donnees.py      Nasdaq 100 à la minute, horloge vérifiée
+desk/backtest.py     exécution, frais, pire/meilleur moment, pile ou face
+desk/strategies.py   la bibliothèque de familles
+desk/validation.py   construction et coffre de l'agence
 desk/regles.py       le moteur de règles des prop firms
-desk/taille.py       nombre de contrats et garde-fous (le même code dans le simulateur et le bot)
-desk/challenge.py    tentatives décalées, espérance par tentative, comparaison au hasard
-desk/compte.py       « Mon challenge » en direct : sert la page et le fichier du pont MT5
-web/moteur.js        lecture du compte, statistiques, simulation et optimisation de la mise
-desk/agence.py       les agents et le registre ; desk/prompts/ leurs consignes
-desk/ia.py           API Claude, Claude Code ou mode démo
+desk/taille.py       nombre de contrats et garde-fous
+desk/challenge.py    tentatives décalées, compte financé, retraits
+desk/agence.py       les agents et leur registre ; desk/ia.py l'accès à l'IA
 desk/bot/            le bot : flux, courtiers, Discord, bouton d'arrêt
+labo/                plan, contamination, calendriers, registre, résultats
 firmes/              une fiche de règles par firme, sources et date
-web/                 la page du projet (aucun calcul, lit web/data/desk.json)
+web/                 la page du projet
 ```
 
 Conçu avec Claude (Claude Code). Licence MIT.

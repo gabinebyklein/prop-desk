@@ -122,6 +122,7 @@
       ${panneau("Ce que fait le bot", "", `<ol class="garde">
         <li><span><b>Lire ton compte.</b> ${src.direct ? "En direct, toutes les 30 secondes, par le pont MT5." : "À partir du fichier déposé. En direct avec <code>python -m desk compte</code>."}</span><i class="voyant"></i></li>
         <li><span><b>Conseiller la mise.</b> Recalculée à chaque nouveau trade fermé.</span><i class="voyant"></i></li>
+        <li><span><b>Protéger le compte.</b> <a href="telechargements/PropDeskGardeFou.mq5" download>PropDeskGardeFou.mq5</a> ferme tes positions et bloque les nouvelles avant la perte du jour ou la perte maximale. Il ne prend jamais de position.</span><i class="voyant"></i></li>
         <li><span><b>Trader à ta place.</b> Verrouillé : ${valides} stratégie validée par l'agence. Dès qu'une idée passe le coffre, le bot pourra trader ton compte en papier, puis en réel si tu l'actives, avec la mise recommandée ici.</span><i class="voyant ${valides ? "" : "rouge"}"></i></li>
         <li><span><b>Chercher pour ton style.</b> Une séance de l'agence orientée sur ta façon de trader :</span><i class="voyant"></i></li>
       </ol><pre class="bloc-code enroule">python -m desk agence --idees 3 --consigne "${esc(consigne)}"</pre>`, "c6")}

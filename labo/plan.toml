@@ -1,0 +1,67 @@
+# Plan du laboratoire Prop Desk — figé le 2026-12-02.
+# Ce fichier fixe les périodes, l'univers et les seuils des portes AVANT toute expérience.
+# Le changer après coup se voit : son empreinte est inscrite dans chaque ligne du registre.
+version = 1
+fige_le = "2026-12-02"
+
+# Découpage commun à tous les marchés (bornes incluses).
+[periodes]
+exploration  = ["2010-01-01", "2014-12-31"]
+construction = ["2015-01-01", "2019-12-31"]
+validation   = ["2020-01-01", "2023-12-31"]
+final        = ["2024-01-01", "2026-12-31"]   # protégé : ouverture seulement avec une autorisation écrite de Gabin
+
+# Univers figé (aucun marché n'est retiré après coup). « proxy_gratuit » = donnée HistData (prix bid,
+# pas de volume) utilisable en attendant les futures ; « futures » = contrat visé chez Lucid.
+[marches.NQ]
+futures = "NQ / MNQ"
+tick = 0.25
+proxy_gratuit = "NSXUSD"
+grappe = "actions"
+[marches.ES]
+futures = "ES / MES"
+tick = 0.25
+proxy_gratuit = "SPXUSD"
+grappe = "actions"
+[marches.RTY]
+futures = "RTY / M2K"
+tick = 0.10
+grappe = "actions"
+[marches.YM]
+futures = "YM / MYM"
+tick = 1.0
+grappe = "actions"
+[marches.ZN]
+futures = "ZN"
+tick = 0.015625
+grappe = "taux"
+[marches.CL]
+futures = "CL / MCL"
+tick = 0.01
+proxy_gratuit = "WTIUSD"
+grappe = "energie"
+[marches.GC]
+futures = "GC / MGC"
+tick = 0.10
+proxy_gratuit = "XAUUSD"
+grappe = "metaux"
+[marches.6E]
+futures = "6E / M6E"
+tick = 0.00005
+proxy_gratuit = "EURUSD"
+grappe = "devises"
+
+# Seuils des portes (desk/portes.py). Un pré-enregistrement peut être PLUS strict, jamais moins.
+[portes.E2]                 # sortie de la construction
+romano_wolf_p = 0.05
+esperance_min_R = 0.08      # nette, avec les coûts × cout_stress
+cout_stress = 1.5
+pbo_max = 0.30
+part_annees_positives = 0.6667
+[portes.E3]                 # sortie de la validation (une seule ouverture)
+t_min = 2.0                 # unilatéral, erreurs groupées par date (bootstrap par blocs)
+meme_signe = true
+dsr_min = 0.95
+[portes.E4]                 # sortie du test final
+ratio_min_construction = 0.5
+esperance_cycle_mediane_min = 0.0

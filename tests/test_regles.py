@@ -73,3 +73,32 @@ def test_cout_unique():
     f = Firme(id="x", nom="x", plan="x", marche="cfd", prix=540, prix_mensuel=False, activation=0, cibles=[1],
               evaluation=Compte(1, 1), finance=Compte(1, 1), paiement=Paiement(retrait_max=math.inf))
     assert f.cout_evaluation(300) == 540
+
+
+def test_lucid_verrouillee_tant_que_des_regles_sont_inconnues():
+    import pytest
+    from desk.regles import firmes
+    from desk import challenge as C
+    from desk.taille import Taille
+    assert not any(i.startswith("lucidflex") for i in firmes())
+    f = firmes(inclure_incompletes=True)["lucidflex-50k"]
+    assert f.inconnus and f.paiement.paiements_max == 5 and f.evaluation.dd_blocage == 100
+    with pytest.raises(ValueError, match="non vérifiées"):
+        C.simule([], f, Taille())
+
+
+def test_lucid_cinq_retraits_puis_fin_et_plancher_verrouille():
+    import dataclasses
+    import numpy as np
+    from desk.regles import firmes
+    from desk import challenge as C
+    from desk.taille import Taille
+    f = dataclasses.replace(firmes(inclure_incompletes=True)["lucidflex-50k"], inconnus=[])
+    jour = [np.array([[1.0, 0.0, 1.0, 0.0, 40.0]])]          # +1 R par jour, stop de 40 points
+    jours = jour * 300
+    stats = {"trades": 0, "sautes": 0, "plafonnes": 0}
+    from collections import Counter
+    paye5, _ = C._finance(jours, 0, f, Taille(risque=0.005), 300, Counter(stats))
+    illimite = dataclasses.replace(f, paiement=dataclasses.replace(f.paiement, paiements_max=None))
+    paye_inf, _ = C._finance(jours, 0, illimite, Taille(risque=0.005), 300, Counter(stats))
+    assert 0 < paye5 <= 5 * 0.9 * 2000 < paye_inf

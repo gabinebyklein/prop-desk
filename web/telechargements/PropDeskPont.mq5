@@ -1,4 +1,4 @@
-//+------------------------------------------------------------------+
+﻿//+------------------------------------------------------------------+
 //| PropDeskPont.mq5 : le pont entre MT5 et Prop Desk                |
 //|                                                                  |
 //| LECTURE SEULE : ce programme ne passe, ne modifie et ne ferme     |
@@ -46,6 +46,8 @@ double Risque(string sym, long type_deal, double volume, double prix, double sl)
 
 void Ecrire()
   {
+   if(AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0)
+      return;                                         // pas connecté : on garde le dernier export
    if(!HistorySelect(Depuis, TimeCurrent() + 86400))
       return;
    string s = "{";

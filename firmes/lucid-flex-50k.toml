@@ -1,0 +1,52 @@
+# LucidFlex 50K (futures CME). Règles relevées le 2026-12-02 sur les pages OFFICIELLES :
+#   support.lucidtrading.com/en/articles/12945790 (évaluation), 12945815 (drawdown), 12945795 (financé),
+#   12945796 (retraits), 16558826 (passage en live), lucidtrading.com/general-faq (horaires, bots),
+#   support.lucidtrading.com/en/articles/11508978 (commissions).
+# VERROUILLÉE : tant que `inconnus` n'est pas vide, desk/challenge.py refuse de la simuler.
+id = "lucidflex-50k"
+nom = "Lucid"
+plan = "LucidFlex 50K"
+marche = "futures"
+prix = 0.0                   # INCONNU : non affiché sur les pages produit (voir inconnus)
+prix_affiche = "inconnu"
+prix_mensuel = false         # « One-time fee, no monthly rebilling »
+activation = 0               # « No activation fees to upgrade to funded account »
+cibles = [3000]
+jours_min = 0                # aucun minimum écrit ; la consistance de 40 % impose au moins 3 jours
+consistance = 0.40           # évaluation : meilleur jour ≤ 40 % du gain (50 % en option payante)
+contrats_max = 4            # minis
+unite_par_point = 2.0        # MNQ : 2 $ par point
+unites_max = 40           # micros
+verifie_le = "2026-12-02"
+sources = ["https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
+           "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown",
+           "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account",
+           "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts",
+           "https://support.lucidtrading.com/en/articles/16558826-new-live-structure",
+           "https://lucidtrading.com/general-faq/",
+           "https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions"]
+notes = "Positions fermées à 16:45 ET (pas de nuit gardée ; trading de nuit 18:00 → 16:45 permis). Bots permis ; HFT, microscalping (> 50 % des gains en ≤ 5 s) et couverture interdits. Commissions MNQ 0,50 $ / côté, NQ 1,75 $ / côté. La page des retraits dit « 50 % du solde » dans le texte et « 50 % du profit » dans son tableau : le tableau est retenu."
+inconnus = ["prix de l'évaluation", "perte max : déclenchée en séance (flottant) ou seulement à la clôture ?", "programme et taille choisis par Gabin"]
+
+[evaluation]
+taille = 50000
+perte_max = 2000
+dd = "fin_de_jour"           # suit le plus haut solde de clôture
+dd_blocage = 100             # se fige à départ + 100 $ quand le solde atteint 52100 $
+
+[finance]
+taille = 50000
+perte_max = 2000
+dd = "fin_de_jour"
+dd_blocage = 100
+
+[paiement]
+partage = 0.9
+cycle = 0                    # pas de fenêtre fixe
+jours_gagnants_min = 5
+gain_min_jour = 150
+retrait_min = 500
+retrait_max = 2000
+part_max = 0.5
+plancher_apres = "verrou"    # « Once you request a payout, your MLL automatically adjusts to the Locked MLL Balance »
+paiements_max = 5            # puis passage en live, à la discrétion de Lucid

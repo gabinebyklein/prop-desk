@@ -45,6 +45,7 @@ class Paiement:
     part_max: float = 1.0                # un retrait ≤ part_max × gain du compte (Topstep, Tradeify : 50 %)
     plancher_apres: str | None = None    # "depart" : après un retrait, le plancher remonte au solde de départ
     rembourse: bool = False              # frais d'évaluation remboursés avec le premier paiement (FTMO 2-Step)
+    paiements_max: int | None = None     # au-delà, le compte quitte la simulation (Lucid : passage en live après 5)
 
 
 @dataclass
@@ -70,6 +71,7 @@ class Firme:
     verifie_le: str = ""
     notes: str = ""
     prix_affiche: str = ""
+    inconnus: list = field(default_factory=list)   # règles non vérifiées : la firme ne se simule pas tant qu'il en reste
 
     def cout_evaluation(self, seances: int) -> float:
         if self.prix_mensuel:
@@ -88,8 +90,11 @@ def charge_firme(chemin) -> Firme:
                  paiement=Paiement(**{k: (math.inf if v == "aucun" else v) for k, v in d.pop("paiement").items()}), **d)
 
 
-def firmes() -> dict[str, Firme]:
-    return {f.id: f for f in (charge_firme(p) for p in sorted(glob.glob(os.path.join(RACINE, "firmes", "*.toml"))))}
+def firmes(inclure_incompletes: bool = False) -> dict[str, Firme]:
+    """Les firmes simulables. Une firme dont une règle reste inconnue (`inconnus`) est écartée, sauf demande
+    explicite : on ne remplace jamais une règle non vérifiée par une supposition."""
+    tout = (charge_firme(p) for p in sorted(glob.glob(os.path.join(RACINE, "firmes", "*.toml"))))
+    return {f.id: f for f in tout if inclure_incompletes or not f.inconnus}
 
 
 class Etat:

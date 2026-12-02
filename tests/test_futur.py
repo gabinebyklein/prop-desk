@@ -23,6 +23,7 @@ REGLAGES = {
     "momentum": dict(seuil=0.1, stop_atr=0.15),
     "gap": dict(seuil=0.2, stop_gap=1.0, sortie=12 * 60),
     "retour": dict(fenetre=60, z=2.5, stop_atr=0.15, cible=1.0),
+    "stdv": dict(entree="cisd", cible=2.0, stop="extreme_min"),
     "pile": dict(heure=10 * 60, stop_atr=0.15, cible=2.0),
 }
 

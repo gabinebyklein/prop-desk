@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-01",
+ "ia": "claude-code",
+ "consigne": "Quitte les familles « retour » intraday et « donchian » et cherche des idées où le stop, mesuré en ATR, est assez large pour que les frais deviennent négligeables en R, quitte à trader beaucoup moins souvent.",
+ "idees": [
+  "I013",
+  "I014",
+  "I015"
+ ],
+ "directeur": {
+  "memo": "Trois idées testées sur le Nasdaq, trois rejets : le registre compte désormais 15 idées et 0 validée. I013 (retour partiel des gaps moyens à larges, sortie à 11:00) ne bat pas le pile ou face sur 2010-2019 (p = 0,248, il fallait moins de 0,0250 pour 2 réglages essayés) : son avantage brut de +0,013 R par trade sur 445 trades est absorbé par 0,039 R de frais, soit −0,026 R net. I015 (cassure du range de la première demi-heure ou de la première heure, cible de 1 R) perd déjà avant frais (−0,011 R sur 1 167 trades, p = 0,676, il fallait moins de 0,0125 pour 4 réglages essayés) ; c'est le deuxième échec de cette famille après I001. I014 (comblement des petits gaps dès 0,2 ATR) a passé la construction (p = 0,0145) et a ouvert le coffre 2020-2026, la seule ouverture du registre à ce jour, mais n'y fait que +0,012 R par trade (t = 0,69), tombe à −0,000 R par trade avec frais doublés et subit une pire baisse de −16 R pour +11 R gagnés en 7 ans. Ce que ça apprend : à l'ouverture du Nasdaq, les écarts bruts mesurés (+0,013 R, +0,029 R, −0,011 R par trade) restent plus petits que les frais (de 0,039 à 0,085 R par trade), donc à cette fréquence ce sont les frais, et non l'idée, qui tranchent.",
+  "consigne": "Laisser de côté les familles « gap » et « cassure d'ouverture » et chercher une famille à faible fréquence, avec des positions gardées plus longtemps, où l'écart brut attendu par trade peut couvrir plusieurs fois les frais, en mesurant cet écart brut avant de toucher au moindre réglage."
+ },
+ "etat": {
+  "idees": 15,
+  "validees": 0,
+  "ouvertures_coffre": 1
+ },
+ "cout_dollars": 0.0
+}

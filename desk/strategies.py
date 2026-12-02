@@ -116,6 +116,89 @@ def pile(J: Jour, ctx, p):
     return [dict(i=k, sens=1 if graine % 2 else -1, stop_pts=p["stop_atr"] * ctx["atr"], cible_r=p["cible"], fin=FIN)]
 
 
+def _cisd(J: Jour, e, sens):
+    """Niveau CISD : ouverture de la première bougie de la dernière suite de bougies 1 min de couleur
+    opposée au trade (baissières pour un achat) qui se termine à la barre extrême e (ou juste avant)."""
+    contre = (J.c < J.o) if sens > 0 else (J.c > J.o)
+    q = e
+    while q >= 0 and not contre[q]:
+        q -= 1
+    if q < 0:
+        return None
+    while q - 1 >= 0 and contre[q - 1]:
+        q -= 1
+    return J.o[q]
+
+
+def stdv(J: Jour, ctx, p):
+    """Déviation de minuit (version mécanique) : la première jambe d'au moins 3 bougies 5 min de même
+    couleur après 00:00 (avant 07:30) est projetée à −2 / −2,5 fois son amplitude dans son sens ; on
+    trade CONTRE la jambe au premier contact de N(2) entre 07:30 et 12:00. Filtre « power of three » :
+    plage Asie (18:00 → 00:00) ≤ 0,4 × ATR et un seul bord de l'Asie dépassé entre 02:00 et 05:00.
+    Entrée `entree` = au contact ou sur CISD 1 min ; stop = extrême depuis le contact ± 0,02 × ATR
+    (`stop` = "extreme"), ou le plus éloigné de l'entrée entre ce niveau et entrée ∓ 10,5 points
+    (`stop` = "extreme_min", pour ne pas tomber sous le stop minimum du protocole)."""
+    atr = ctx["atr"]
+    if atr != atr or J.i(7 * 60 + 30) >= len(J.m):        # tout ce qui précède 07:30 doit être lu
+        return []
+    a0, a1 = J.i(-6 * 60), J.i(0)
+    b0, b1 = J.i(2 * 60), J.i(5 * 60)
+    if a1 == a0 or b1 == b0:
+        return []
+    ah, al = J.h[a0:a1].max(), J.l[a0:a1].min()
+    if ah - al > 0.4 * atr:
+        return []
+    if (J.h[b0:b1].max() > ah) == (J.l[b0:b1].min() < al):   # aucun ou les deux bords : pas de trade
+        return []
+    # bougies 5 min de 00:00 à 07:30
+    z0, z1 = J.i(0), J.i(7 * 60 + 30)
+    if z1 == z0:
+        return []
+    bk = J.m[z0:z1] // 5
+    _, st = np.unique(bk, return_index=True)
+    fi = np.r_[st[1:], len(bk)] - 1
+    seau = bk[st]
+    o5, c5 = J.o[z0:z1][st], J.c[z0:z1][fi]
+    h5, l5 = np.maximum.reduceat(J.h[z0:z1], st), np.minimum.reduceat(J.l[z0:z1], st)
+    col = np.sign(c5 - o5)
+    n5, r, jambe = len(st), 0, None
+    for j in range(1, n5 + 1):
+        suite = j < n5 and col[j] != 0 and col[j] == col[j - 1] and seau[j] == seau[j - 1] + 1
+        if not suite:
+            if col[r] != 0 and j - r >= 3:
+                jambe = (r, j - 1)
+                break
+            r = j
+    if jambe is None:
+        return []
+    r, e = jambe
+    H, L = h5[r:e + 1].max(), l5[r:e + 1].min()
+    A = H - L
+    if A < 0.05 * atr:
+        return []
+    sens = -int(col[r])                                     # contre la jambe
+    n2 = L - 2 * A if sens > 0 else H + 2 * A
+    fin_sig = min(J.i(12 * 60), len(J.c))
+    k0 = _premier((J.l <= n2) if sens > 0 else (J.h >= n2), J.i(int(seau[e]) * 5 + 5)) \
+        if fin_sig > 0 else None
+    if k0 is None or k0 >= fin_sig or J.m[k0] < 7 * 60 + 30:
+        return []
+    marge = 0.02 * atr
+    smin = 10.5 if p.get("stop", "extreme") == "extreme_min" else None
+    if p["entree"] == "touche":
+        stop = J.l[k0] - marge if sens > 0 else J.h[k0] + marge
+        return [dict(i=k0 + 1, sens=sens, stop_niveau=stop, stop_min_pts=smin, cible_r=p["cible"], fin=FIN)]
+    ext, niveau = None, None
+    for j in range(k0, fin_sig):
+        x = J.l[j] if sens > 0 else J.h[j]
+        if ext is None or (x < ext if sens > 0 else x > ext):
+            ext, niveau = x, _cisd(J, j, sens)
+        if niveau is not None and (J.c[j] > niveau if sens > 0 else J.c[j] < niveau):
+            stop = ext - marge if sens > 0 else ext + marge
+            return [dict(i=j + 1, sens=sens, stop_niveau=stop, stop_min_pts=smin, cible_r=p["cible"], fin=FIN)]
+    return []
+
+
 # nom : (fonction, valeurs permises pour chaque réglage, description pour les agents)
 FAMILLES = {
     "orb": (orb, {"minutes": [5, 15, 30, 60], "cible": [1.0, 1.5, 2.0, 3.0], "stop": ["oppose", "milieu"],
@@ -127,6 +210,8 @@ FAMILLES = {
             gap.__doc__),
     "retour": (retour, {"fenetre": [30, 60, 120], "z": [2.0, 2.5, 3.0], "stop_atr": [0.1, 0.15, 0.25],
                         "cible": [1.0, 1.5, 2.0]}, retour.__doc__),
+    "stdv": (stdv, {"entree": ["touche", "cisd"], "cible": [2.0, 3.0, 5.0], "stop": ["extreme", "extreme_min"]},
+             stdv.__doc__),
     "pile": (pile, {"heure": [10 * 60, 11 * 60], "stop_atr": [0.1, 0.15, 0.25], "cible": [1.0, 2.0]}, pile.__doc__),
 }
 

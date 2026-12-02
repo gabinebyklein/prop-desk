@@ -1,0 +1,113 @@
+# Registre de contamination : quelles données ont déjà été regardées, par quoi, et à quel degré.
+# Établi le 2026-12-02 à partir des journaux (bot-trading/quant/JOURNAL.md, HYPOTHESES.md,
+# prop-desk/registre/idees.jsonl, bot-trading/stdv/etude-dutchy) et des fichiers présents sur le disque.
+# niveau : direct   = le rendement de ce marché a servi à construire, régler ou juger une règle ;
+#          indirect = le marché a servi de VARIABLE pour prédire un autre marché ;
+#          correle  = jamais regardé, mais chocs du jour communs avec un marché « direct » (même période).
+# Une expérience qui touche une période contaminée doit la déclarer dans son pré-enregistrement,
+# sinon la garde (desk/labo.py) refuse de livrer les données.
+
+[[entree]]
+marche = "NQ"
+debut = "2010-11-15"
+fin = "2019-12-31"
+niveau = "direct"
+par = "Prop Desk I001-I018 : familles orb (I001, I003, I015), momentum (I002), gap, donchian, retour (I006-I010, I012), stdv (I016-I018) ; toutes rejetées à la construction"
+source = "registre/idees.jsonl"
+
+[[entree]]
+marche = "NQ"
+debut = "2020-01-01"
+fin = "2026-11-13"
+niveau = "direct"
+par = "quant : 1 603 560 règles (decouverte.py) + rr_eleve 1 885 464 règles, coffre ouvert 2 fois ; ORB jours calmes ; cassure 10:00 ; H1-H20 ; StDv ; étude Dutchy ; Prop Desk contrat_seul (pile ou face)"
+source = "bot-trading/quant/JOURNAL.md ; nq_1m.pkl = 2020-01-01 → 2026-10-09"
+
+[[entree]]
+marche = "ES"
+debut = "2020-01-01"
+fin = "2026-10-09"
+niveau = "direct"
+par = "quant : ORB jours calmes sur S&P (orb_instr.py), cassure 10:00 version S&P, variables es_rel30 / es_r5 (facteurs.py)"
+source = "spxusd_1m.pkl = 2020-01-01 → 2026-10-09"
+
+[[entree]]
+marche = "ES"
+debut = "1993-01-01"
+fin = "2026-11-30"
+niveau = "indirect"
+par = "SPY journalier (Yahoo) dans H5, H7, H8, étude des états de marché : niveau JOURNALIER seulement"
+source = "bot-trading/quant/JOURNAL.md, HYPOTHESES.md"
+granularite = "journalier"
+
+[[entree]]
+marche = "GC"
+debut = "2020-01-01"
+fin = "2026-10-31"
+niveau = "indirect"
+par = "XAUUSD HistData en variable pour NQ (facteurs.py, quotidien.py)"
+source = "data/hd_xauusd 2020 → 2026-10"
+
+[[entree]]
+marche = "CL"
+debut = "2020-01-01"
+fin = "2023-12-31"
+niveau = "indirect"
+par = "WTIUSD HistData en variable pour NQ (indisponible après 2023)"
+source = "data/hd_wtiusd"
+
+[[entree]]
+marche = "6E"
+debut = "2020-01-01"
+fin = "2026-10-31"
+niveau = "indirect"
+par = "indice dollar UDXUSD (≈ 58 % EUR) et USDJPY en variables pour NQ"
+source = "data/hd_udxusd, data/hd_usdjpy"
+
+[[entree]]
+marche = "ZN"
+debut = "2019-01-01"
+fin = "2026-10-14"
+niveau = "indirect"
+par = "taux ^TNX / ^FVX / ^IRX journaliers en variables (macro_daily.pkl, score macro)"
+source = "data/macro_daily.pkl"
+granularite = "journalier"
+
+[[entree]]
+marche = "RTY"
+debut = "2010-01-01"
+fin = "2026-12-31"
+niveau = "correle"
+par = "jamais regardé ; mêmes chocs journaliers que NQ et ES"
+
+[[entree]]
+marche = "YM"
+debut = "2010-01-01"
+fin = "2026-12-31"
+niveau = "correle"
+par = "jamais regardé ; mêmes chocs journaliers que NQ et ES"
+
+# ---- ajouté après D1 (2026-12-02) : ces périodes ont été lues pour les deux règles figées de D1 ----
+[[entree]]
+marche = "ES"
+debut = "2010-11-15"
+fin = "2019-12-31"
+niveau = "direct"
+par = "D1 : ORB jours calmes et cassure 10:00 (règles figées, résultats vus : non répliquées)"
+source = "labo/resultats/D1.json"
+
+[[entree]]
+marche = "GC"
+debut = "2010-01-01"
+fin = "2019-12-31"
+niveau = "direct"
+par = "D1 : ORB jours calmes et cassure 10:00 (règles figées, résultats vus : non répliquées)"
+source = "labo/resultats/D1.json"
+
+[[entree]]
+marche = "6E"
+debut = "2010-01-01"
+fin = "2019-12-31"
+niveau = "direct"
+par = "D1 : ORB jours calmes et cassure 10:00 (règles figées, résultats vus : non répliquées)"
+source = "labo/resultats/D1.json"
