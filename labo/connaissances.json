@@ -1,0 +1,349 @@
+{
+ "genere": "2026-12-02T17:04:40",
+ "registre_intact": true,
+ "essais_de_recherche": 38,
+ "experiences": [
+  {
+   "id": "D1",
+   "famille": "(avant moteur)",
+   "verdict": "non répliquée",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "D2",
+   "famille": "(avant moteur)",
+   "verdict": "rejetée en construction",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "D3",
+   "date": "2026-12-02",
+   "famille": "nuit",
+   "marches": [
+    "NQ",
+    "ES"
+   ],
+   "variantes": 9,
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1864,
+   "rejet_precoce": false
+  },
+  {
+   "id": "D4",
+   "date": "2026-12-02",
+   "famille": "retour",
+   "marches": [
+    "ES",
+    "GC",
+    "6E"
+   ],
+   "variantes": 9,
+   "niveau1": "phénomène non détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.0419,
+   "rejet_precoce": false
+  },
+  {
+   "id": "D5",
+   "date": "2026-12-02",
+   "famille": "momentum",
+   "marches": [
+    "ES",
+    "GC",
+    "6E"
+   ],
+   "variantes": 9,
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1947,
+   "rejet_precoce": false
+  }
+ ],
+ "prefiltres": [
+  {
+   "nom": "retro-D3",
+   "famille": "nuit",
+   "marches": [
+    "NQ",
+    "ES"
+   ],
+   "decision": "à lancer"
+  },
+  {
+   "nom": "retro-D4",
+   "famille": "retour",
+   "marches": [
+    "ES",
+    "GC",
+    "6E"
+   ],
+   "decision": "à lancer"
+  },
+  {
+   "nom": "retro-D5",
+   "famille": "momentum",
+   "marches": [
+    "ES",
+    "GC",
+    "6E"
+   ],
+   "decision": "ne pas lancer"
+  }
+ ],
+ "etat": {
+  "cassure_boite × 6E": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D1 cassure 10:00 ; recherche RR élevé (quant)"
+  },
+  "cassure_boite × ES": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D1 cassure 10:00 ; recherche RR élevé (quant)"
+  },
+  "cassure_boite × GC": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D1 cassure 10:00 ; recherche RR élevé (quant)"
+  },
+  "cassure_boite × NQ": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D1 cassure 10:00 ; recherche RR élevé (quant)"
+  },
+  "momentum × 6E": {
+   "experiences": [
+    "D5"
+   ],
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1947,
+   "statut": "phénomène réel, stratégie rejetée",
+   "archivee": "D5 (phénomène détecté en régime agité, stratégie rejetée : frais d'une demi-heure)"
+  },
+  "momentum × ES": {
+   "experiences": [
+    "D5"
+   ],
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1947,
+   "statut": "phénomène réel, stratégie rejetée",
+   "archivee": "D5 (phénomène détecté en régime agité, stratégie rejetée : frais d'une demi-heure)"
+  },
+  "momentum × GC": {
+   "experiences": [
+    "D5"
+   ],
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1947,
+   "statut": "phénomène réel, stratégie rejetée",
+   "archivee": "D5 (phénomène détecté en régime agité, stratégie rejetée : frais d'une demi-heure)"
+  },
+  "momentum × NQ": {
+   "experiences": [],
+   "statut": "archivée",
+   "archivee": "Prop Desk I002 (NQ 2010-2019) ; dernière demi-heure Gao 2018 négative (quant, NQ 2020-2026)"
+  },
+  "nuit × ES": {
+   "experiences": [
+    "D3"
+   ],
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1864,
+   "statut": "phénomène réel, stratégie rejetée",
+   "archivee": "D3 (stratégie rejetée ; phénomène détecté)"
+  },
+  "nuit × NQ": {
+   "experiences": [
+    "D3"
+   ],
+   "niveau1": "phénomène détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.1864,
+   "statut": "phénomène réel, stratégie rejetée",
+   "archivee": "D3 (stratégie rejetée ; phénomène détecté)"
+  },
+  "orb × 6E": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "Prop Desk I001, I003, I015 (NQ 2010-2019) ; D1 ORB jours calmes (NQ, ES, GC, 6E 2010-2019) ; quant (NQ 2020-2026)"
+  },
+  "orb × ES": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "Prop Desk I001, I003, I015 (NQ 2010-2019) ; D1 ORB jours calmes (NQ, ES, GC, 6E 2010-2019) ; quant (NQ 2020-2026)"
+  },
+  "orb × GC": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "Prop Desk I001, I003, I015 (NQ 2010-2019) ; D1 ORB jours calmes (NQ, ES, GC, 6E 2010-2019) ; quant (NQ 2020-2026)"
+  },
+  "orb × NQ": {
+   "experiences": [
+    "D1"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "Prop Desk I001, I003, I015 (NQ 2010-2019) ; D1 ORB jours calmes (NQ, ES, GC, 6E 2010-2019) ; quant (NQ 2020-2026)"
+  },
+  "periodicite × 6E": {
+   "experiences": [
+    "D2"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D2"
+  },
+  "periodicite × ES": {
+   "experiences": [
+    "D2"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D2"
+  },
+  "periodicite × GC": {
+   "experiences": [
+    "D2"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D2"
+  },
+  "periodicite × NQ": {
+   "experiences": [
+    "D2"
+   ],
+   "statut": "stratégie rejetée",
+   "niveau1": "non évalué séparément",
+   "archivee": "D2"
+  },
+  "retour × 6E": {
+   "experiences": [
+    "D4"
+   ],
+   "niveau1": "phénomène non détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.0419,
+   "statut": "phénomène non détecté",
+   "archivee": "D4 (phénomène non détecté, stratégie rejetée)"
+  },
+  "retour × ES": {
+   "experiences": [
+    "D4"
+   ],
+   "niveau1": "phénomène non détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.0419,
+   "statut": "phénomène non détecté",
+   "archivee": "D4 (phénomène non détecté, stratégie rejetée)"
+  },
+  "retour × GC": {
+   "experiences": [
+    "D4"
+   ],
+   "niveau1": "phénomène non détecté",
+   "niveau2": "rejetée en construction",
+   "meilleur_brut_R": 0.0419,
+   "statut": "phénomène non détecté",
+   "archivee": "D4 (phénomène non détecté, stratégie rejetée)"
+  },
+  "retour × NQ": {
+   "experiences": [],
+   "statut": "archivée",
+   "archivee": "Prop Desk I006-I010, I012 (NQ 2010-2019) ; bande de bruit quant (NQ 2020-2026)"
+  }
+ },
+ "questions_ouvertes": [
+  {
+   "regle": "Q1",
+   "famille": "momentum",
+   "marche": "6E",
+   "texte": "momentum sur 6E : phénomène réel (0.1947 R avant frais) tué par les coûts. Même mécanisme avec plus d'amplitude par trade (horizon plus long, autre marché) ? Une variante voisine sur le même marché est INTERDITE (archives)."
+  },
+  {
+   "regle": "Q1",
+   "famille": "momentum",
+   "marche": "ES",
+   "texte": "momentum sur ES : phénomène réel (0.1947 R avant frais) tué par les coûts. Même mécanisme avec plus d'amplitude par trade (horizon plus long, autre marché) ? Une variante voisine sur le même marché est INTERDITE (archives)."
+  },
+  {
+   "regle": "Q1",
+   "famille": "momentum",
+   "marche": "GC",
+   "texte": "momentum sur GC : phénomène réel (0.1947 R avant frais) tué par les coûts. Même mécanisme avec plus d'amplitude par trade (horizon plus long, autre marché) ? Une variante voisine sur le même marché est INTERDITE (archives)."
+  },
+  {
+   "regle": "Q1",
+   "famille": "nuit",
+   "marche": "ES",
+   "texte": "nuit sur ES : phénomène réel (0.1864 R avant frais) tué par les coûts. Même mécanisme avec plus d'amplitude par trade (horizon plus long, autre marché) ? Une variante voisine sur le même marché est INTERDITE (archives)."
+  },
+  {
+   "regle": "Q1",
+   "famille": "nuit",
+   "marche": "NQ",
+   "texte": "nuit sur NQ : phénomène réel (0.1864 R avant frais) tué par les coûts. Même mécanisme avec plus d'amplitude par trade (horizon plus long, autre marché) ? Une variante voisine sur le même marché est INTERDITE (archives)."
+  },
+  {
+   "regle": "Q3",
+   "famille": "retour",
+   "marche": "6E",
+   "texte": "retour sur 6E : close (phénomène non détecté)."
+  },
+  {
+   "regle": "Q3",
+   "famille": "retour",
+   "marche": "ES",
+   "texte": "retour sur ES : close (phénomène non détecté)."
+  },
+  {
+   "regle": "Q3",
+   "famille": "retour",
+   "marche": "GC",
+   "texte": "retour sur GC : close (phénomène non détecté)."
+  },
+  {
+   "regle": "Q2",
+   "famille": "nuit",
+   "marche": "GC",
+   "texte": "nuit jamais testée sur GC : passer d'abord le préfiltre d'amplitude (V2)."
+  },
+  {
+   "regle": "Q2",
+   "famille": "nuit",
+   "marche": "6E",
+   "texte": "nuit jamais testée sur 6E : passer d'abord le préfiltre d'amplitude (V2)."
+  },
+  {
+   "regle": "Q4",
+   "id": "O1",
+   "texte": "O1 figé mais non exécuté (données manquantes ou étape en attente)."
+  }
+ ]
+}

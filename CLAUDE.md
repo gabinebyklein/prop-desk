@@ -29,6 +29,10 @@ protégées préservées. Trois validations distinctes : (1) phénomène statist
 - Ne rien acheter, ne créer aucun compte externe.
 - Ne pas pousser sur GitHub (dépôt PUBLIC) sans accord ; ne jamais y publier les règles privées de
   ~/bot-trading (règles et seuils de la recherche personnelle) ni les données HistData (licence : pas de redistribution).
+- `labo/mode.toml` (mode d'autonomie du Research Director) ne change qu'avec l'autorisation explicite de Gabin ;
+  Claude ne le modifie jamais de lui-même et n'installe aucune tâche planifiée sans son accord.
+- Aucun achat, crédit, abonnement ni dépense, même si un critère d'achat est rempli : seule une autorisation explicite
+  de Gabin dans une conversation ultérieure le permet.
 - Vérifier l'espace disque (`df -h /System/Volumes/Data`) avant de télécharger ou de créer des caches : le Mac a été plein le 2 déc 2026.
 
 ## Commandes

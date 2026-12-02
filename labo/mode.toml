@@ -1,0 +1,10 @@
+# Mode d'autonomie du Research Director. CE FICHIER NE SE CHANGE QU'AVEC L'AUTORISATION EXPLICITE DE GABIN
+# (Claude ne le modifie jamais de lui-même). Modes :
+#   « supervise »         : la séance propose (et préfiltre) ; aucune expérience n'est exécutée sans l'accord de Gabin ;
+#   « autonome_encadre »  : une expérience par semaine, dans le cadre du code (catalogue, bornes, construction seulement) ;
+#   « audit »             : comme autonome_encadre mais quotidien, entre `debut` et `fin` ; décisions examinées ensuite.
+# Historique : la séance hebdomadaire encadrée a été autorisée par Gabin le 2026-12-02 (« l'automatisation encadrée du dimanche »).
+mode = "autonome_encadre"
+autorise_par = "Gabin, 2026-12-02"
+# debut = "AAAA-MM-JJ"   # mode audit seulement
+# fin = "AAAA-MM-JJ"

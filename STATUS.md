@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 84 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 91 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -35,9 +35,13 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 84 verts. Registre :
 - Filtre de viabilité économique intégré au moteur (desk/couts.py, labo/contrats.toml) ; rejet précoce ; 84 tests.
 - Interdiction de Gabin : aucun achat, crédit, abonnement ni dépense sans son autorisation explicite.
 
+- V2 (préfiltre d'amplitude) et RD1 (base de connaissances : labo/connaissances.md) faits ; journal des décisions,
+  indicateurs de qualité et modes d'autonomie en place (labo/mode.toml = autonome_encadre, autorisé le 2 déc).
+- Protocole du test d'autonomie de 4 semaines prêt (docs/RESEARCH-DIRECTOR.md), NON lancé.
+
 ## Prochaine tâche
-V2 (préfiltre d'amplitude), puis RD1 (base de connaissances du Research Director). Hypothèse candidate n°1 à
-pré-enregistrer ensuite : dérive pré-FOMC limitée à une séance Lucid (18:00 → 13:55 le jour de l'annonce).
+RD2 : bibliothèque d'hypothèses sourcées (labo/hypotheses.toml), en commençant par les questions Q1 de la base de
+connaissances (même mécanisme, plus d'amplitude) et la dérive pré-FOMC limitée à une séance Lucid.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

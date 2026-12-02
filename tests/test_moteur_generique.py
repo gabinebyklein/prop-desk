@@ -112,3 +112,13 @@ def test_rejet_precoce_si_les_couts_minimaux_sont_impossibles(lab, monkeypatch):
     assert c["rejet_precoce"] and c["niveau2"]["porte"] == "viabilite" and not c["niveau2"]["passe"]
     assert c["niveau1"]["passe"]                           # le phénomène existe : seul le coût le rend inexploitable
     assert "rejet précoce" in (lab / "resultats" / "T_CHER.md").read_text()
+
+
+def test_base_de_connaissances_regeneree_apres_chaque_experience(lab):
+    _ecrit(lab, "T_K", "test_vrai")
+    moteur.lance("T_K")
+    import json
+    k = json.loads((lab / "connaissances.json").read_text())
+    assert "test_vrai × GC" in k["etat"] and k["essais_de_recherche"] == 3
+    assert any(q["regle"] == "Q2" for q in k["questions_ouvertes"])       # familles du catalogue jamais testées
+    assert (lab / "connaissances.md").exists()

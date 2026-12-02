@@ -1,0 +1,112 @@
+{
+ "variantes": {
+  "regime=agite seuil=1.5": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0356,
+   "brut_requis_R": 0.1333,
+   "effet_detectable_R": 0.2472,
+   "trades_exploration": 226,
+   "dates_exploration": 191
+  },
+  "regime=agite seuil=2.0": {
+   "verdict": "indétectable",
+   "cout_min_R": 0.0354,
+   "brut_requis_R": 0.133,
+   "effet_detectable_R": 0.3337,
+   "trades_exploration": 120,
+   "dates_exploration": 105
+  },
+  "regime=agite seuil=2.5": {
+   "verdict": "indétectable",
+   "cout_min_R": 0.0347,
+   "brut_requis_R": 0.132,
+   "effet_detectable_R": 0.4116,
+   "trades_exploration": 76,
+   "dates_exploration": 69
+  },
+  "regime=calme seuil=1.5": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0484,
+   "brut_requis_R": 0.1526,
+   "effet_detectable_R": 0.2271,
+   "trades_exploration": 263,
+   "dates_exploration": 226
+  },
+  "regime=calme seuil=2.0": {
+   "verdict": "indétectable",
+   "cout_min_R": 0.0485,
+   "brut_requis_R": 0.1528,
+   "effet_detectable_R": 0.3041,
+   "trades_exploration": 142,
+   "dates_exploration": 126
+  },
+  "regime=calme seuil=2.5": {
+   "verdict": "indétectable",
+   "cout_min_R": 0.0497,
+   "brut_requis_R": 0.1546,
+   "effet_detectable_R": 0.4446,
+   "trades_exploration": 69,
+   "dates_exploration": 59
+  },
+  "regime=tous seuil=1.5": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0422,
+   "brut_requis_R": 0.1433,
+   "effet_detectable_R": 0.1446,
+   "trades_exploration": 746,
+   "dates_exploration": 557
+  },
+  "regime=tous seuil=2.0": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0427,
+   "brut_requis_R": 0.1441,
+   "effet_detectable_R": 0.1887,
+   "trades_exploration": 407,
+   "dates_exploration": 327
+  },
+  "regime=tous seuil=2.5": {
+   "verdict": "indétectable",
+   "cout_min_R": 0.0412,
+   "brut_requis_R": 0.1419,
+   "effet_detectable_R": 0.2518,
+   "trades_exploration": 222,
+   "dates_exploration": 184
+  }
+ },
+ "decision": "à lancer",
+ "variantes_a_lancer": [
+  "regime=agite seuil=1.5",
+  "regime=calme seuil=1.5",
+  "regime=tous seuil=1.5",
+  "regime=tous seuil=2.0"
+ ],
+ "parametres": {
+  "effet_plausible_max_R": 0.25,
+  "sigma_R": 1.2,
+  "projection_construction": 1.0
+ },
+ "nom": "retro-D4",
+ "famille": "retour",
+ "grille": {
+  "seuil": [
+   1.5,
+   2.0,
+   2.5
+  ],
+  "regime": [
+   "tous",
+   "agite",
+   "calme"
+  ]
+ },
+ "marches": [
+  "ES",
+  "GC",
+  "6E"
+ ],
+ "contrats": {
+  "ES": "ES",
+  "GC": "GC",
+  "6E": "6E"
+ }
+}

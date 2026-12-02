@@ -1,0 +1,9 @@
+# Préfiltre d'amplitude (V2) — paramètres fixés le 2026-12-02, AVANT toute utilisation.
+# Effet brut le plus grand jugé plausible pour une famille intrajournalière, en R : les meilleurs effets mesurés au
+# laboratoire sont +0,19 R (D3, nuit) et +0,23 R (D5, momentum en régime agité) ; la littérature citée donne des
+# ordres de grandeur comparables. Au-delà de 0,25 R, on suppose qu'un effet aussi gros aurait déjà été arbitré.
+effet_plausible_max_R = 0.25
+# Hypothèse de dispersion d'un trade, en R, pour le calcul de puissance (les familles du moteur ont |R| ~ 1 par construction).
+sigma_R = 1.2
+# Rapport années de construction / années d'exploration (5 / 5) pour projeter le nombre de trades de construction.
+projection_construction = 1.0

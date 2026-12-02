@@ -1,0 +1,115 @@
+{
+ "variantes": {
+  "entree=00:00 sens=1 sortie=03:00": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1578,
+   "brut_requis_R": 0.3166,
+   "effet_detectable_R": 0.1214,
+   "trades_exploration": 1718,
+   "dates_exploration": 967
+  },
+  "entree=00:00 sens=1 sortie=04:00": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.1063,
+   "brut_requis_R": 0.2394,
+   "effet_detectable_R": 0.1214,
+   "trades_exploration": 1721,
+   "dates_exploration": 967
+  },
+  "entree=00:00 sens=1 sortie=09:25": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0554,
+   "brut_requis_R": 0.1631,
+   "effet_detectable_R": 0.1214,
+   "trades_exploration": 1720,
+   "dates_exploration": 967
+  },
+  "entree=02:00 sens=1 sortie=03:00": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.2337,
+   "brut_requis_R": 0.4306,
+   "effet_detectable_R": 0.1213,
+   "trades_exploration": 1767,
+   "dates_exploration": 969
+  },
+  "entree=02:00 sens=1 sortie=04:00": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1216,
+   "brut_requis_R": 0.2623,
+   "effet_detectable_R": 0.1213,
+   "trades_exploration": 1770,
+   "dates_exploration": 969
+  },
+  "entree=02:00 sens=1 sortie=09:25": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0575,
+   "brut_requis_R": 0.1662,
+   "effet_detectable_R": 0.1213,
+   "trades_exploration": 1769,
+   "dates_exploration": 969
+  },
+  "entree=18:00 sens=1 sortie=03:00": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0874,
+   "brut_requis_R": 0.2111,
+   "effet_detectable_R": 0.1219,
+   "trades_exploration": 1755,
+   "dates_exploration": 960
+  },
+  "entree=18:00 sens=1 sortie=04:00": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0759,
+   "brut_requis_R": 0.1938,
+   "effet_detectable_R": 0.1219,
+   "trades_exploration": 1758,
+   "dates_exploration": 960
+  },
+  "entree=18:00 sens=1 sortie=09:25": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0482,
+   "brut_requis_R": 0.1523,
+   "effet_detectable_R": 0.1218,
+   "trades_exploration": 1758,
+   "dates_exploration": 961
+  }
+ },
+ "decision": "à lancer",
+ "variantes_a_lancer": [
+  "entree=00:00 sens=1 sortie=04:00",
+  "entree=00:00 sens=1 sortie=09:25",
+  "entree=02:00 sens=1 sortie=09:25",
+  "entree=18:00 sens=1 sortie=03:00",
+  "entree=18:00 sens=1 sortie=04:00",
+  "entree=18:00 sens=1 sortie=09:25"
+ ],
+ "parametres": {
+  "effet_plausible_max_R": 0.25,
+  "sigma_R": 1.2,
+  "projection_construction": 1.0
+ },
+ "nom": "retro-D3",
+ "famille": "nuit",
+ "grille": {
+  "entree": [
+   "18:00",
+   "00:00",
+   "02:00"
+  ],
+  "sortie": [
+   "03:00",
+   "04:00",
+   "09:25"
+  ],
+  "sens": [
+   1
+  ]
+ },
+ "marches": [
+  "NQ",
+  "ES"
+ ],
+ "contrats": {
+  "NQ": "NQ",
+  "ES": "ES"
+ }
+}

@@ -158,6 +158,11 @@ def lance(id_: str) -> dict:
     sortie.mkdir(parents=True, exist_ok=True)
     (sortie / f"{id_}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str))
     (sortie / f"{id_}.md").write_text(rapport(id_, pr, res))
+    try:                                                   # RD1 : la base de connaissances suit chaque expérience
+        from .directeur import connaissances
+        connaissances.ecrit()
+    except Exception as e:                                 # elle ne doit jamais faire échouer une expérience inscrite
+        (sortie / f"{id_}.connaissances-erreur.txt").write_text(repr(e))
     return res
 
 

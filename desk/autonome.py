@@ -27,8 +27,11 @@ MARCHES = {"NQ": ("2010-11-15", "2019-12-31"), "ES": ("2010-11-15", "2019-12-31"
 TICKS = {"NQ": 0.25, "ES": 0.25, "GC": 0.10, "6E": 0.00005}
 
 SCHEMA = {"type": "object", "additionalProperties": False,
-          "required": ["famille", "titre", "hypothese", "mecanisme", "grille", "marches", "marches_decision"],
+          "required": ["famille", "titre", "hypothese", "mecanisme", "grille", "marches", "marches_decision",
+                       "justification", "derive_de", "nouveaute"],
           "properties": {"famille": {"type": "string"}, "titre": {"type": "string"},
+                         "justification": {"type": "string"}, "nouveaute": {"type": "string"},
+                         "derive_de": {"type": "array", "items": {"type": "string"}},
                          "hypothese": {"type": "string"}, "mecanisme": {"type": "string"},
                          "grille": {"type": "object"}, "marches": {"type": "array", "items": {"type": "string"}},
                          "marches_decision": {"type": "array", "items": {"type": "string"}}}}
@@ -45,8 +48,19 @@ def consigne() -> str:
         + " ; marches_decision = les marchés où le mécanisme s'applique (les autres servent de contrôles) ; "
         "ne répète pas une expérience déjà faite ; écris l'hypothèse et le mécanisme économique AVANT de connaître "
         "le résultat ; n'essaie pas de « sauver » une famille rejetée avec une variante voisine. "
+        "Justifie ton choix (justification), cite les identifiants d'expériences dont il découle (derive_de) et explique "
+        "pourquoi il est nouveau (nouveaute). Pars des questions ouvertes de la base de connaissances. "
         "La construction (2015-2019) est jugée par un code indépendant, avec frais réalistes et correction des tests multiples.\n\n"
-        f"Catalogue : {json.dumps(cat, ensure_ascii=False)}\n\nDéjà fait : {json.dumps(deja, ensure_ascii=False)}")
+        f"Catalogue : {json.dumps(cat, ensure_ascii=False)}\n\nDéjà fait : {json.dumps(deja, ensure_ascii=False)}\n\n"
+        f"Questions ouvertes : {json.dumps(_questions(), ensure_ascii=False)}")
+
+
+def _questions():
+    try:
+        from .directeur import connaissances
+        return connaissances.construit()["questions_ouvertes"]
+    except Exception:
+        return []
 
 
 def empreinte(p: dict) -> str:
@@ -118,30 +132,71 @@ def ecrit_prereg(p: dict, id_: str) -> None:
     labo.chemin_prereg(id_).write_text("\n".join(lignes) + "\n")
 
 
+def mode() -> dict:
+    """Mode d'autonomie (labo/mode.toml, modifié seulement avec l'autorisation de Gabin). Par défaut : supervisé."""
+    import tomllib
+    p = labo.dossier() / "mode.toml"
+    m = tomllib.load(open(p, "rb")) if p.exists() else {"mode": "supervise"}
+    if m.get("mode") == "audit":
+        auj = dt.date.today()
+        if not ("debut" in m and "fin" in m and dt.date.fromisoformat(m["debut"]) <= auj <= dt.date.fromisoformat(m["fin"])):
+            return {**m, "mode": "supervise", "note": "audit hors de sa période : supervisé"}
+    if m.get("mode") not in ("supervise", "autonome_encadre", "audit"):
+        return {"mode": "supervise", "note": f"mode inconnu {m.get('mode')!r} : supervisé"}
+    return m
+
+
+def _prefiltre(id_, p):
+    from . import prefiltre
+    return prefiltre.evalue(id_, p["famille"], p["grille"], p["marches_decision"])
+
+
 def seance(force=False) -> str:
+    from .directeur import journal
     aujourd_hui = dt.date.today()
+    m = mode()
+    delai = 1 if m["mode"] == "audit" else 6
     recentes = [e for e in labo.entrees("experience") if str(e["id"]).startswith("A-")
-                and (aujourd_hui - dt.date.fromisoformat(e["t"][:10])).days < 6]
+                and (aujourd_hui - dt.date.fromisoformat(e["t"][:10])).days < delai]
     if recentes and not force:
-        return f"Séance autonome déjà faite cette semaine ({recentes[-1]['id']}) : rien à faire."
+        return f"Séance autonome déjà faite ({recentes[-1]['id']}) : rien à faire."
     p = ia.demander("chercheur_labo", consigne(), SCHEMA)
-    err = valide(p)
     hebdo = labo.dossier() / "hebdo"
     hebdo.mkdir(parents=True, exist_ok=True)
+    base = dict(mode=m["mode"], proposition=p)
+    err = valide(p)
     if err:
+        journal.enregistre(dict(base, etape_atteinte="refus_cadre", raisons_refus=err))
         txt = f"# Séance autonome du {aujourd_hui}\n\nProposition REFUSÉE par le cadre :\n" + "\n".join(f"- {e}" for e in err) + \
               f"\n\nProposition : {json.dumps(p, ensure_ascii=False)}\n"
         (hebdo / f"{aujourd_hui}.md").write_text(txt)
         return txt
     id_ = f"A-{aujourd_hui:%Y%m%d}-{empreinte(p)[:6]}"
+    pf = _prefiltre(id_, p)
+    est = {v: {k: x.get(k) for k in ("verdict", "cout_min_R", "brut_requis_R", "effet_detectable_R")} for v, x in pf["variantes"].items()}
+    if pf["decision"] != "à lancer":
+        journal.enregistre(dict(base, etape_atteinte="refus_prefiltre", estimations=est,
+                                raisons_refus=["préfiltre d'amplitude : aucune variante à la fois couvrable par les coûts et détectable"]))
+        txt = f"# Séance autonome du {aujourd_hui}\n\nProposition ARRÊTÉE par le préfiltre (avant le moteur) : {p['titre']}\n\n" + \
+              "\n".join(f"- {v} : {x['verdict']}" for v, x in pf["variantes"].items()) + "\n"
+        (hebdo / f"{aujourd_hui}.md").write_text(txt)
+        return txt
+    if m["mode"] == "supervise":
+        journal.enregistre(dict(base, etape_atteinte="propose_seulement", estimations=est))
+        txt = (f"# Séance du {aujourd_hui} (mode SUPERVISÉ)\n\nProposition en attente de l'accord de Gabin : {p['titre']}\n\n"
+               f"Justification : {p['justification']}\n\nDécoule de : {', '.join(p['derive_de'])}\n\nNouveauté : {p['nouveaute']}\n")
+        (hebdo / f"{aujourd_hui}.md").write_text(txt)
+        return txt
     ecrit_prereg(p, id_)
     res = moteur.lance(id_)
-    for m in p["marches"]:
+    for mk in p["marches"]:
         with open(labo.dossier() / "contamination.toml", "a") as f:
-            f.write(f"\n[[entree]]\nmarche = \"{m}\"\ndebut = \"{MARCHES[m][0]}\"\nfin = \"{MARCHES[m][1]}\"\n"
+            f.write(f"\n[[entree]]\nmarche = \"{mk}\"\ndebut = \"{MARCHES[mk][0]}\"\nfin = \"{MARCHES[mk][1]}\"\n"
                     f"niveau = \"direct\"\npar = \"{id_} : famille {p['famille']} (séance autonome)\"\n"
                     f"source = \"labo/resultats/{id_}.json\"\n")
     c = res["construction"]
+    journal.enregistre(dict(base, etape_atteinte="moteur", id=id_, estimations=est, rejet_precoce=c.get("rejet_precoce", False),
+                            niveau1=c["niveau1"]["verdict"], niveau2=c["niveau2"]["verdict"]))
     txt = (f"# Séance autonome du {aujourd_hui} — {id_}\n\n**Idée de l'IA :** {p['titre']}\n\n"
            f"- Phénomène (avant frais) : **{c['niveau1']['verdict']}**\n"
            f"- Stratégie (après frais) : **{c['niveau2']['verdict']}**"

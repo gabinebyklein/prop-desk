@@ -1,0 +1,107 @@
+{
+ "variantes": {
+  "regime=agite seuil=0.0": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1264,
+   "brut_requis_R": 0.2696,
+   "effet_detectable_R": 0.1483,
+   "trades_exploration": 898,
+   "dates_exploration": 530
+  },
+  "regime=agite seuil=0.5": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1275,
+   "brut_requis_R": 0.2713,
+   "effet_detectable_R": 0.1676,
+   "trades_exploration": 611,
+   "dates_exploration": 415
+  },
+  "regime=agite seuil=1.0": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1287,
+   "brut_requis_R": 0.273,
+   "effet_detectable_R": 0.2,
+   "trades_exploration": 383,
+   "dates_exploration": 291
+  },
+  "regime=calme seuil=0.0": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1818,
+   "brut_requis_R": 0.3527,
+   "effet_detectable_R": 0.1248,
+   "trades_exploration": 1258,
+   "dates_exploration": 748
+  },
+  "regime=calme seuil=0.5": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1875,
+   "brut_requis_R": 0.3613,
+   "effet_detectable_R": 0.1429,
+   "trades_exploration": 793,
+   "dates_exploration": 570
+  },
+  "regime=calme seuil=1.0": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1906,
+   "brut_requis_R": 0.3659,
+   "effet_detectable_R": 0.1704,
+   "trades_exploration": 507,
+   "dates_exploration": 401
+  },
+  "regime=tous seuil=0.0": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1566,
+   "brut_requis_R": 0.3149,
+   "effet_detectable_R": 0.0968,
+   "trades_exploration": 3248,
+   "dates_exploration": 1242
+  },
+  "regime=tous seuil=0.5": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1581,
+   "brut_requis_R": 0.3171,
+   "effet_detectable_R": 0.1024,
+   "trades_exploration": 2144,
+   "dates_exploration": 1111
+  },
+  "regime=tous seuil=1.0": {
+   "verdict": "irréaliste",
+   "cout_min_R": 0.1607,
+   "brut_requis_R": 0.321,
+   "effet_detectable_R": 0.1166,
+   "trades_exploration": 1342,
+   "dates_exploration": 857
+  }
+ },
+ "decision": "ne pas lancer",
+ "variantes_a_lancer": [],
+ "parametres": {
+  "effet_plausible_max_R": 0.25,
+  "sigma_R": 1.2,
+  "projection_construction": 1.0
+ },
+ "nom": "retro-D5",
+ "famille": "momentum",
+ "grille": {
+  "seuil": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "regime": [
+   "tous",
+   "agite",
+   "calme"
+  ]
+ },
+ "marches": [
+  "ES",
+  "GC",
+  "6E"
+ ],
+ "contrats": {
+  "ES": "ES",
+  "GC": "GC",
+  "6E": "6E"
+ }
+}

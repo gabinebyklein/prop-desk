@@ -82,3 +82,9 @@
   à la porte E2 au coût minimal (< 0,08) → conclusion inchangée. Si aucune variante n'est viable, rejet immédiat
   (porte « viabilite »), sans calculer les statistiques du niveau 2. Commission inconnue (ZN, M6E) → pas de rejet
   par ce filtre, verdict « plancher inconnu ».
+- **V2 préfiltre d'amplitude** : n'utilise que la TAILLE des mouvements (jamais leur sens) sur l'exploration, accès
+  journalisé (labo.acces_amplitude) ; effet plausible maximal fixé à 0,25 R avant usage (labo/prefiltre.toml). Rétro-test :
+  D5 aurait été écartée (9/9 irréalistes), D4 signalée en partie sous-puissante, D3 laissée passer (c'est voulu : le
+  préfiltre écarte l'impossible, pas l'incertain).
+- **Research Director évalué sur la qualité de ses décisions** (journal + indicateurs, docs/RESEARCH-DIRECTOR.md) ; le nombre
+  de stratégies validées n'est pas un indicateur. Modes d'autonomie dans labo/mode.toml, changés seulement par Gabin.
