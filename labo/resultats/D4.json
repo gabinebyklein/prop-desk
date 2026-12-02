@@ -1,0 +1,817 @@
+{
+ "famille": "retour",
+ "variantes": [
+  "regime=tous seuil=1.5",
+  "regime=tous seuil=2.0",
+  "regime=tous seuil=2.5",
+  "regime=agite seuil=1.5",
+  "regime=agite seuil=2.0",
+  "regime=agite seuil=2.5",
+  "regime=calme seuil=1.5",
+  "regime=calme seuil=2.0",
+  "regime=calme seuil=2.5"
+ ],
+ "marches_decision": [
+  "ES",
+  "GC",
+  "6E"
+ ],
+ "exploration": {
+  "regime=agite seuil=1.5": {
+   "trades": 226,
+   "dates": 191,
+   "esperance_trade": 0.0401,
+   "esperance_date": 0.0963,
+   "ic95": [
+    -0.1071,
+    0.3153
+   ],
+   "p_unilat": 0.1909,
+   "t": 0.88,
+   "drawdown_R": -17.9,
+   "annees": {
+    "2010": 0.171,
+    "2011": 0.095,
+    "2012": 0.065,
+    "2013": 0.285,
+    "2014": -0.102
+   },
+   "part_annees_positives": 0.8
+  },
+  "regime=agite seuil=2.0": {
+   "trades": 120,
+   "dates": 105,
+   "esperance_trade": -0.0753,
+   "esperance_date": -0.0896,
+   "ic95": [
+    -0.3851,
+    0.2099
+   ],
+   "p_unilat": 0.7191,
+   "t": -0.57,
+   "drawdown_R": -30.0,
+   "annees": {
+    "2010": 0.246,
+    "2011": -0.459,
+    "2012": 0.373,
+    "2013": -0.193,
+    "2014": 0.157
+   },
+   "part_annees_positives": 0.6
+  },
+  "regime=agite seuil=2.5": {
+   "trades": 76,
+   "dates": 69,
+   "esperance_trade": -0.2546,
+   "esperance_date": -0.2477,
+   "ic95": [
+    -0.5677,
+    0.0828
+   ],
+   "p_unilat": 0.937,
+   "t": -1.5,
+   "drawdown_R": -31.0,
+   "annees": {
+    "2010": 0.3,
+    "2011": -0.346,
+    "2012": -0.794,
+    "2013": -0.321,
+    "2014": -0.252
+   },
+   "part_annees_positives": 0.2
+  },
+  "regime=calme seuil=1.5": {
+   "trades": 263,
+   "dates": 226,
+   "esperance_trade": 0.0562,
+   "esperance_date": 0.0316,
+   "ic95": [
+    -0.1339,
+    0.2024
+   ],
+   "p_unilat": 0.3848,
+   "t": 0.37,
+   "drawdown_R": -15.8,
+   "annees": {
+    "2010": -0.173,
+    "2011": -0.283,
+    "2012": 0.209,
+    "2013": -0.168,
+    "2014": 0.035
+   },
+   "part_annees_positives": 0.4
+  },
+  "regime=calme seuil=2.0": {
+   "trades": 142,
+   "dates": 126,
+   "esperance_trade": 0.121,
+   "esperance_date": 0.1103,
+   "ic95": [
+    -0.1027,
+    0.3279
+   ],
+   "p_unilat": 0.1659,
+   "t": 1.0,
+   "drawdown_R": -15.0,
+   "annees": {
+    "2010": -0.354,
+    "2011": 0.025,
+    "2012": 0.138,
+    "2013": 0.17,
+    "2014": 0.131
+   },
+   "part_annees_positives": 0.8
+  },
+  "regime=calme seuil=2.5": {
+   "trades": 69,
+   "dates": 59,
+   "esperance_trade": -0.0398,
+   "esperance_date": 0.021,
+   "ic95": [
+    -0.398,
+    0.4532
+   ],
+   "p_unilat": 0.4603,
+   "t": 0.1,
+   "drawdown_R": -15.9,
+   "annees": {
+    "2010": -0.354,
+    "2011": -0.499,
+    "2012": -0.022,
+    "2013": 0.676,
+    "2014": -0.177
+   },
+   "part_annees_positives": 0.2
+  },
+  "regime=tous seuil=1.5": {
+   "trades": 746,
+   "dates": 557,
+   "esperance_trade": -0.0297,
+   "esperance_date": -0.0373,
+   "ic95": [
+    -0.154,
+    0.0822
+   ],
+   "p_unilat": 0.7446,
+   "t": -0.63,
+   "drawdown_R": -40.9,
+   "annees": {
+    "2010": -0.169,
+    "2011": -0.075,
+    "2012": 0.128,
+    "2013": -0.031,
+    "2014": -0.068
+   },
+   "part_annees_positives": 0.2
+  },
+  "regime=tous seuil=2.0": {
+   "trades": 407,
+   "dates": 327,
+   "esperance_trade": -0.1113,
+   "esperance_date": -0.1395,
+   "ic95": [
+    -0.3204,
+    0.025
+   ],
+   "p_unilat": 0.9385,
+   "t": -1.59,
+   "drawdown_R": -53.9,
+   "annees": {
+    "2010": -0.244,
+    "2011": -0.325,
+    "2012": 0.078,
+    "2013": -0.311,
+    "2014": 0.071
+   },
+   "part_annees_positives": 0.4
+  },
+  "regime=tous seuil=2.5": {
+   "trades": 222,
+   "dates": 184,
+   "esperance_trade": -0.2646,
+   "esperance_date": -0.2782,
+   "ic95": [
+    -0.4915,
+    -0.0619
+   ],
+   "p_unilat": 0.994,
+   "t": -2.54,
+   "drawdown_R": -65.3,
+   "annees": {
+    "2010": -0.354,
+    "2011": -0.291,
+    "2012": -0.071,
+    "2013": -0.293,
+    "2014": -0.332
+   },
+   "part_annees_positives": 0.0
+  }
+ },
+ "construction": {
+  "par_variante": {
+   "regime=tous seuil=1.5": {
+    "brut": {
+     "trades": 796,
+     "dates": 576,
+     "esperance_trade": -0.0352,
+     "esperance_date": -0.0466,
+     "ic95": [
+      -0.1892,
+      0.0953
+     ],
+     "p_unilat": 0.7413,
+     "t": -0.63,
+     "drawdown_R": -79.7,
+     "annees": {
+      "2015": 0.086,
+      "2016": -0.036,
+      "2017": -0.145,
+      "2018": -0.033,
+      "2019": -0.114
+     },
+     "part_annees_positives": 0.2
+    },
+    "net": {
+     "trades": 796,
+     "dates": 576,
+     "esperance_trade": -0.1306,
+     "esperance_date": -0.1419,
+     "ic95": [
+      -0.2851,
+      0.0008
+     ],
+     "p_unilat": 0.9736,
+     "t": -1.92,
+     "drawdown_R": -127.5,
+     "annees": {
+      "2015": 0.0,
+      "2016": -0.122,
+      "2017": -0.255,
+      "2018": -0.125,
+      "2019": -0.216
+     },
+     "part_annees_positives": 0.2
+    },
+    "net_couts_x1_5": -0.1895,
+    "net_couts_x2": -0.2372,
+    "p_rw_brut": 0.9498,
+    "p_rw_net": 0.999,
+    "net_par_marche": {
+     "6E": -0.1262,
+     "ES": -0.0355,
+     "GC": -0.2307
+    },
+    "brut_par_marche": {
+     "6E": -0.0385,
+     "ES": 0.0666,
+     "GC": -0.1334
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": 0.178,
+     "K_eff": 2.21
+    }
+   },
+   "regime=tous seuil=2.0": {
+    "brut": {
+     "trades": 470,
+     "dates": 367,
+     "esperance_trade": -0.09,
+     "esperance_date": -0.1254,
+     "ic95": [
+      -0.3109,
+      0.0584
+     ],
+     "p_unilat": 0.9038,
+     "t": -1.32,
+     "drawdown_R": -66.6,
+     "annees": {
+      "2015": 0.079,
+      "2016": -0.143,
+      "2017": -0.381,
+      "2018": -0.027,
+      "2019": -0.221
+     },
+     "part_annees_positives": 0.2
+    },
+    "net": {
+     "trades": 470,
+     "dates": 367,
+     "esperance_trade": -0.1859,
+     "esperance_date": -0.2219,
+     "ic95": [
+      -0.4092,
+      -0.0382
+     ],
+     "p_unilat": 0.9902,
+     "t": -2.32,
+     "drawdown_R": -100.8,
+     "annees": {
+      "2015": -0.01,
+      "2016": -0.23,
+      "2017": -0.495,
+      "2018": -0.121,
+      "2019": -0.324
+     },
+     "part_annees_positives": 0.0
+    },
+    "net_couts_x1_5": -0.2701,
+    "net_couts_x2": -0.3183,
+    "p_rw_brut": 0.9658,
+    "p_rw_net": 0.999,
+    "net_par_marche": {
+     "6E": -0.2664,
+     "ES": 0.0582,
+     "GC": -0.3524
+    },
+    "brut_par_marche": {
+     "6E": -0.1787,
+     "ES": 0.159,
+     "GC": -0.2537
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": 0.186,
+     "K_eff": 2.19
+    }
+   },
+   "regime=tous seuil=2.5": {
+    "brut": {
+     "trades": 277,
+     "dates": 219,
+     "esperance_trade": -0.0473,
+     "esperance_date": -0.0422,
+     "ic95": [
+      -0.3246,
+      0.2445
+     ],
+     "p_unilat": 0.6061,
+     "t": -0.29,
+     "drawdown_R": -46.6,
+     "annees": {
+      "2015": 0.334,
+      "2016": -0.363,
+      "2017": -0.195,
+      "2018": 0.008,
+      "2019": -0.064
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 277,
+     "dates": 219,
+     "esperance_trade": -0.1414,
+     "esperance_date": -0.1364,
+     "ic95": [
+      -0.4189,
+      0.1495
+     ],
+     "p_unilat": 0.8236,
+     "t": -0.93,
+     "drawdown_R": -63.6,
+     "annees": {
+      "2015": 0.246,
+      "2016": -0.452,
+      "2017": -0.301,
+      "2018": -0.086,
+      "2019": -0.16
+     },
+     "part_annees_positives": 0.2
+    },
+    "net_couts_x1_5": -0.1835,
+    "net_couts_x2": -0.2306,
+    "p_rw_brut": 0.8952,
+    "p_rw_net": 0.9794,
+    "net_par_marche": {
+     "6E": -0.3178,
+     "ES": 0.2546,
+     "GC": -0.3513
+    },
+    "brut_par_marche": {
+     "6E": -0.2302,
+     "ES": 0.3523,
+     "GC": -0.2545
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   },
+   "regime=agite seuil=1.5": {
+    "brut": {
+     "trades": 311,
+     "dates": 267,
+     "esperance_trade": -0.0065,
+     "esperance_date": 0.0419,
+     "ic95": [
+      -0.2033,
+      0.2858
+     ],
+     "p_unilat": 0.3649,
+     "t": 0.33,
+     "drawdown_R": -34.5,
+     "annees": {
+      "2015": 0.251,
+      "2016": 0.038,
+      "2017": -0.44,
+      "2018": 0.218,
+      "2019": -0.213
+     },
+     "part_annees_positives": 0.6
+    },
+    "net": {
+     "trades": 311,
+     "dates": 267,
+     "esperance_trade": -0.0877,
+     "esperance_date": -0.0389,
+     "ic95": [
+      -0.2847,
+      0.2053
+     ],
+     "p_unilat": 0.6227,
+     "t": -0.31,
+     "drawdown_R": -53.3,
+     "annees": {
+      "2015": 0.178,
+      "2016": -0.039,
+      "2017": -0.555,
+      "2018": 0.137,
+      "2019": -0.29
+     },
+     "part_annees_positives": 0.4
+    },
+    "net_couts_x1_5": -0.0793,
+    "net_couts_x2": -0.1197,
+    "p_rw_brut": 0.8136,
+    "p_rw_net": 0.9496,
+    "net_par_marche": {
+     "6E": -0.0205,
+     "ES": 0.1098,
+     "GC": -0.4276
+    },
+    "brut_par_marche": {
+     "6E": 0.0591,
+     "ES": 0.1929,
+     "GC": -0.3475
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   },
+   "regime=agite seuil=2.0": {
+    "brut": {
+     "trades": 196,
+     "dates": 176,
+     "esperance_trade": -0.0671,
+     "esperance_date": 0.0111,
+     "ic95": [
+      -0.3075,
+      0.331
+     ],
+     "p_unilat": 0.4631,
+     "t": 0.07,
+     "drawdown_R": -37.0,
+     "annees": {
+      "2015": 0.157,
+      "2016": 0.076,
+      "2017": -0.478,
+      "2018": 0.109,
+      "2019": -0.126
+     },
+     "part_annees_positives": 0.6
+    },
+    "net": {
+     "trades": 196,
+     "dates": 176,
+     "esperance_trade": -0.1481,
+     "esperance_date": -0.0698,
+     "ic95": [
+      -0.389,
+      0.2493
+     ],
+     "p_unilat": 0.6507,
+     "t": -0.43,
+     "drawdown_R": -48.3,
+     "annees": {
+      "2015": 0.082,
+      "2016": -0.003,
+      "2017": -0.596,
+      "2018": 0.029,
+      "2019": -0.201
+     },
+     "part_annees_positives": 0.4
+    },
+    "net_couts_x1_5": -0.1103,
+    "net_couts_x2": -0.1508,
+    "p_rw_brut": 0.8448,
+    "p_rw_net": 0.9602,
+    "net_par_marche": {
+     "6E": -0.2164,
+     "ES": 0.1743,
+     "GC": -0.5572
+    },
+    "brut_par_marche": {
+     "6E": -0.1376,
+     "ES": 0.2574,
+     "GC": -0.4774
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   },
+   "regime=agite seuil=2.5": {
+    "brut": {
+     "trades": 118,
+     "dates": 107,
+     "esperance_trade": -0.0309,
+     "esperance_date": 0.0636,
+     "ic95": [
+      -0.3409,
+      0.4878
+     ],
+     "p_unilat": 0.3697,
+     "t": 0.3,
+     "drawdown_R": -25.0,
+     "annees": {
+      "2015": 0.133,
+      "2016": -0.164,
+      "2017": -0.613,
+      "2018": 0.278,
+      "2019": 0.15
+     },
+     "part_annees_positives": 0.6
+    },
+    "net": {
+     "trades": 118,
+     "dates": 107,
+     "esperance_trade": -0.1106,
+     "esperance_date": -0.016,
+     "ic95": [
+      -0.4198,
+      0.4071
+     ],
+     "p_unilat": 0.5133,
+     "t": -0.08,
+     "drawdown_R": -29.6,
+     "annees": {
+      "2015": 0.057,
+      "2016": -0.246,
+      "2017": -0.73,
+      "2018": 0.197,
+      "2019": 0.08
+     },
+     "part_annees_positives": 0.6
+    },
+    "net_couts_x1_5": -0.0558,
+    "net_couts_x2": -0.0956,
+    "p_rw_brut": 0.8344,
+    "p_rw_net": 0.919,
+    "net_par_marche": {
+     "6E": -0.5061,
+     "ES": 0.5001,
+     "GC": -0.5792
+    },
+    "brut_par_marche": {
+     "6E": -0.431,
+     "ES": 0.5827,
+     "GC": -0.4992
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   },
+   "regime=calme seuil=1.5": {
+    "brut": {
+     "trades": 253,
+     "dates": 216,
+     "esperance_trade": -0.0007,
+     "esperance_date": 0.0142,
+     "ic95": [
+      -0.1912,
+      0.2168
+     ],
+     "p_unilat": 0.4481,
+     "t": 0.13,
+     "drawdown_R": -36.4,
+     "annees": {
+      "2015": -0.409,
+      "2016": -0.122,
+      "2017": 0.103,
+      "2018": 0.395,
+      "2019": 0.075
+     },
+     "part_annees_positives": 0.6
+    },
+    "net": {
+     "trades": 253,
+     "dates": 216,
+     "esperance_trade": -0.1075,
+     "esperance_date": -0.0926,
+     "ic95": [
+      -0.2991,
+      0.1081
+     ],
+     "p_unilat": 0.8058,
+     "t": -0.88,
+     "drawdown_R": -43.5,
+     "annees": {
+      "2015": -0.502,
+      "2016": -0.216,
+      "2017": -0.012,
+      "2018": 0.288,
+      "2019": -0.043
+     },
+     "part_annees_positives": 0.2
+    },
+    "net_couts_x1_5": -0.146,
+    "net_couts_x2": -0.1994,
+    "p_rw_brut": 0.8388,
+    "p_rw_net": 0.9794,
+    "net_par_marche": {
+     "6E": -0.1824,
+     "ES": -0.1376,
+     "GC": 0.0333
+    },
+    "brut_par_marche": {
+     "6E": -0.0866,
+     "ES": -0.0163,
+     "GC": 0.1392
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   },
+   "regime=calme seuil=2.0": {
+    "brut": {
+     "trades": 135,
+     "dates": 122,
+     "esperance_trade": -0.1423,
+     "esperance_date": -0.1517,
+     "ic95": [
+      -0.4131,
+      0.1174
+     ],
+     "p_unilat": 0.8654,
+     "t": -1.12,
+     "drawdown_R": -30.7,
+     "annees": {
+      "2015": -0.37,
+      "2016": -0.479,
+      "2017": -0.115,
+      "2018": 0.745,
+      "2019": -0.13
+     },
+     "part_annees_positives": 0.2
+    },
+    "net": {
+     "trades": 135,
+     "dates": 122,
+     "esperance_trade": -0.2521,
+     "esperance_date": -0.2608,
+     "ic95": [
+      -0.5192,
+      0.007
+     ],
+     "p_unilat": 0.9754,
+     "t": -1.96,
+     "drawdown_R": -37.8,
+     "annees": {
+      "2015": -0.468,
+      "2016": -0.574,
+      "2017": -0.23,
+      "2018": 0.631,
+      "2019": -0.254
+     },
+     "part_annees_positives": 0.2
+    },
+    "net_couts_x1_5": -0.3153,
+    "net_couts_x2": -0.3699,
+    "p_rw_brut": 0.9658,
+    "p_rw_net": 0.999,
+    "net_par_marche": {
+     "6E": -0.4804,
+     "ES": -0.2024,
+     "GC": -0.0908
+    },
+    "brut_par_marche": {
+     "6E": -0.3815,
+     "ES": -0.0834,
+     "GC": 0.0201
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   },
+   "regime=calme seuil=2.5": {
+    "brut": {
+     "trades": 77,
+     "dates": 70,
+     "esperance_trade": -0.1961,
+     "esperance_date": -0.1389,
+     "ic95": [
+      -0.5126,
+      0.2123
+     ],
+     "p_unilat": 0.7758,
+     "t": -0.77,
+     "drawdown_R": -24.4,
+     "annees": {
+      "2015": -0.014,
+      "2016": -0.688,
+      "2017": 0.134,
+      "2018": 0.464,
+      "2019": -0.008
+     },
+     "part_annees_positives": 0.4
+    },
+    "net": {
+     "trades": 77,
+     "dates": 70,
+     "esperance_trade": -0.3017,
+     "esperance_date": -0.2434,
+     "ic95": [
+      -0.6134,
+      0.1041
+     ],
+     "p_unilat": 0.9104,
+     "t": -1.35,
+     "drawdown_R": -27.7,
+     "annees": {
+      "2015": -0.117,
+      "2016": -0.78,
+      "2017": 0.024,
+      "2018": 0.353,
+      "2019": -0.124
+     },
+     "part_annees_positives": 0.4
+    },
+    "net_couts_x1_5": -0.2957,
+    "net_couts_x2": -0.3479,
+    "p_rw_brut": 0.9498,
+    "p_rw_net": 0.9894,
+    "net_par_marche": {
+     "6E": -0.2848,
+     "ES": -0.285,
+     "GC": -0.3367
+    },
+    "brut_par_marche": {
+     "6E": -0.1872,
+     "ES": -0.1714,
+     "GC": -0.2309
+    },
+    "marches_effectifs": {
+     "K": 3,
+     "rho": NaN,
+     "K_eff": NaN
+    }
+   }
+  },
+  "pbo": 0.7380952380952381,
+  "niveau1": {
+   "variante": "regime=agite seuil=1.5",
+   "source": "desk.portes",
+   "porte": "phenomene",
+   "passe": false,
+   "verdict": "phénomène non détecté",
+   "raisons": [
+    "p Romano-Wolf avant frais 0.814 ≥ 0.05"
+   ],
+   "mesures": {
+    "p_rw": 0.8136,
+    "esperance_brut_R": 0.0419
+   }
+  },
+  "niveau2": {
+   "variante": "regime=agite seuil=2.5",
+   "source": "desk.portes",
+   "porte": "E2",
+   "passe": false,
+   "verdict": "rejetée en construction",
+   "raisons": [
+    "p Romano-Wolf 0.919 ≥ 0.05",
+    "espérance (coûts ×1.5) -0.056 R < 0.08",
+    "PBO 0.74 > 0.3",
+    "années positives 60% < 67%"
+   ],
+   "mesures": {
+    "p_rw": 0.919,
+    "esperance_R_stress": -0.0558,
+    "pbo": 0.7380952380952381,
+    "part_annees_positives": 0.6
+   }
+  }
+ },
+ "controles": {},
+ "niveau3": "non évalué : la stratégie n'a pas passé le niveau 2"
+}

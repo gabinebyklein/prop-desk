@@ -9,16 +9,19 @@ Une famille ne lit jamais une barre qu'elle n'aurait pas vue en direct (tests/te
 """
 from __future__ import annotations
 
-from . import nuit
-
-CATALOGUE = {nuit.NOM: nuit}
-
 
 def minute_seance(hhmm: str) -> int:
     """« 18:00 » → -360 (la soirée de la veille est négative dans une séance 18:00 → 17:00), « 02:00 » → 120."""
     h, m = (int(x) for x in hhmm.split(":"))
     v = h * 60 + m
     return v - 1440 if h >= 17 else v
+
+
+from . import momentum, nuit, orb, retour  # noqa: E402  (après minute_seance, utilisé par les familles)
+
+CATALOGUE = {f.NOM: f for f in (nuit, retour, momentum, orb)}
+
+
 
 
 def verifie_grille(famille, grille: dict) -> None:

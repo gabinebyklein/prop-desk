@@ -96,3 +96,17 @@ def test_porte_rejette_un_negatif(lab):
     v = portes.replication(dict(esperance_R=-0.02, p_rw=0.4, esperance_R_stress=-0.1, part_annees_positives=0.3),
                            dict(p_max=0.05, part_annees_min=0.6))
     assert not v["passe"] and len(v["raisons"]) == 4
+
+
+def test_registres_du_laboratoire_bien_formes():
+    """Le vrai registre de contamination et les archives : chaque entrée nomme un marché du plan et des dates
+    valides, sinon la garde l'ignorerait en silence (bug du 2 déc 2026 : 7 entrées « ES 2010-11-15 » / debut vide)."""
+    import datetime as dt
+    import tomllib
+    plan = tomllib.load(open(RACINE / "labo" / "plan.toml", "rb"))
+    for c in tomllib.load(open(RACINE / "labo" / "contamination.toml", "rb"))["entree"]:
+        assert c["marche"] in plan["marches"], c
+        assert dt.date.fromisoformat(c["debut"]) <= dt.date.fromisoformat(c["fin"]), c
+        assert c["niveau"] in ("direct", "indirect", "correle"), c
+    for a in tomllib.load(open(RACINE / "labo" / "archives.toml", "rb"))["archive"]:
+        assert set(a["marches"]) <= set(plan["marches"]), a

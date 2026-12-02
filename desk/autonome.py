@@ -75,6 +75,13 @@ def valide(p: dict) -> list[str]:
         err.append("marches_decision doit être un sous-ensemble non vide des marchés")
     if any(e.get("parametres", {}).get("empreinte_proposition") == empreinte(p) for e in labo.entrees("experience")):
         err.append("expérience déjà faite (même famille, même grille, mêmes marchés)")
+    import tomllib
+    arch = labo.dossier() / "archives.toml"
+    if arch.exists():
+        for a in tomllib.load(open(arch, "rb")).get("archive", []):
+            if a["famille"] == p["famille"] and set(a["marches"]) & set(p["marches_decision"]):
+                err.append(f"famille {p['famille']} archivée sur {sorted(set(a['marches']) & set(p['marches_decision']))} "
+                           f"({a['par']}) : refusée")
     for e in labo.entrees("experience"):                  # pas de variante de sauvetage d'une famille archivée
         q = e.get("parametres", {})
         if (q.get("famille") == p["famille"] and e.get("verdict", {}).get("passe") is False

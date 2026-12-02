@@ -15,6 +15,8 @@ Chaque tâche a ses dépendances et un critère de sortie mesurable. ✅ = fait,
 | T5b | Moteur d'expérience générique (cœur) : familles en plugins, juge à 3 niveaux | T1 | tests de bout en bout | ✅ |
 | T6 | Dérive de nuit (D3, moteur) | T5b | niveaux 1 et 2 | ✅ phénomène oui, stratégie non |
 | T6b | Séance autonome encadrée du dimanche | T5b | doublons et sauvetages refusés (tests) | ✅ |
+| T6c | Catalogue élargi : retour (D4), momentum (D5), orb ; archives par le code | T5b | niveaux 1 et 2 | ✅ D4 rejetée ; D5 phénomène oui, stratégie non |
+| T6d | Mesurer les vrais frais (cotations bbo-1m) puis rejuger TOUT avec un modèle de coûts figé d'avance | critère B (DECISIONS) + accord | rejugement compté | ⛔ accord + devis |
 | T7 | Volatilité conditionnelle pour la mise (levier prop, pas un avantage) | T3 | espérance du cycle Lucid au bootstrap par blocs vs mise fixe | à faire |
 | T8 | Données futures (RTY, YM, ZN + 6E, GC, CL, ES, NQ) | accord + achat | contrôle E0 passé | ⛔ compte Databento / achat (Gabin) |
 | T9 | Validation (2020-2023) des familles passées en E2, sur futures non vus | T5-T8 | porte E3 | ⛔ T8 |

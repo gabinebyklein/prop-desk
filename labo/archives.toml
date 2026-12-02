@@ -1,0 +1,36 @@
+# Familles REJETÉES par marché, y compris avant le moteur générique. Une proposition (autonome ou non) d'une
+# famille archivée sur un de ces marchés est refusée : ce serait un « sauvetage » par variante voisine.
+# Établi le 2026-12-02 d'après registre/idees.jsonl, ~/bot-trading/quant/JOURNAL.md et labo/registre.jsonl.
+[[archive]]
+famille = "orb"
+marches = ["NQ", "ES", "GC", "6E"]
+par = "Prop Desk I001, I003, I015 (NQ 2010-2019) ; D1 ORB jours calmes (NQ, ES, GC, 6E 2010-2019) ; quant (NQ 2020-2026)"
+exception = "O1 (RTY, YM, ZN, 6E en FUTURES, pré-enregistré avant les données) reste permis tel quel"
+[[archive]]
+famille = "retour"
+marches = ["NQ"]
+par = "Prop Desk I006-I010, I012 (NQ 2010-2019) ; bande de bruit quant (NQ 2020-2026)"
+[[archive]]
+famille = "momentum"
+marches = ["NQ"]
+par = "Prop Desk I002 (NQ 2010-2019) ; dernière demi-heure Gao 2018 négative (quant, NQ 2020-2026)"
+[[archive]]
+famille = "periodicite"
+marches = ["NQ", "ES", "GC", "6E"]
+par = "D2"
+[[archive]]
+famille = "nuit"
+marches = ["NQ", "ES"]
+par = "D3 (stratégie rejetée ; phénomène détecté)"
+[[archive]]
+famille = "cassure_boite"
+marches = ["NQ", "ES", "GC", "6E"]
+par = "D1 cassure 10:00 ; recherche RR élevé (quant)"
+[[archive]]
+famille = "retour"
+marches = ["ES", "GC", "6E"]
+par = "D4 (phénomène non détecté, stratégie rejetée)"
+[[archive]]
+famille = "momentum"
+marches = ["ES", "GC", "6E"]
+par = "D5 (phénomène détecté en régime agité, stratégie rejetée : frais d'une demi-heure)"

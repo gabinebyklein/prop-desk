@@ -6,6 +6,7 @@ N'achète rien : seule l'API `metadata.get_cost` est appelée. La clé se met da
 (jamais dans un fichier du Bureau, synchronisé sur iCloud).
 """
 import base64
+import sys
 import json
 import os
 import urllib.error
@@ -34,6 +35,20 @@ def cout(symboles, debut="2010-06-06", fin="2024-01-01", schema="ohlcv-1m"):
         if e.code == 401:
             raise SystemExit("Clé refusée par Databento (401) : vérifier la clé copiée depuis databento.com › API Keys.")
         raise SystemExit(f"Databento a répondu {e.code} : {detail}")
+
+
+# Mesure des VRAIS frais : meilleure offre et meilleure demande chaque minute (schéma bbo-1m), années de
+# construction seulement, sur les marchés où un phénomène a été détecté (D3 nuit, D5 momentum).
+COUTS = {"cotations ES, NQ (bbo-1m, 2015-2019)": ["ES.v.0", "NQ.v.0"],
+         "cotations GC, 6E (bbo-1m, 2015-2019)": ["GC.v.0", "6E.v.0"]}
+
+
+if __name__ == "__main__" and "--couts" in sys.argv:
+    if not CLE:
+        raise SystemExit("Mettre la clé : DATABENTO_API_KEY=db-...")
+    for nom, sy in COUTS.items():
+        print(f"{nom} : {cout(sy, '2015-01-01', '2020-01-01', schema='bbo-1m')} $")
+    raise SystemExit(0)
 
 
 if __name__ == "__main__":

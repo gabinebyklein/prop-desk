@@ -1,0 +1,56 @@
+# D4 — Retour après excès (fourniture de liquidité), conditionné au régime de volatilité.
+# Écrit le 2026-12-02 avant toute lecture de ce phénomène sur ces marchés.
+titre = "D4 : contre-tendance après une matinée excessive, selon le régime de volatilité (ES, or, euro, 2010-2019)"
+auteur = "Claude (Prop Desk), moteur générique"
+
+hypothese = """
+H1 niveau 1 : quand le mouvement de 09:30 à 11:00 dépasse nettement son ampleur habituelle, la suite de la séance
+(11:00 → 15:55) se retourne en moyenne. H1 niveau 2 : prendre le sens contraire à 11:00 rapporte après frais.
+Prédiction écrite d'avance : l'effet est plus fort en régime « agite » qu'en régime « calme ».
+H0 : pas de retour (espérance ≤ 0), avant puis après frais.
+"""
+
+mecanisme = """
+Fourniture de liquidité : un mouvement brutal causé par une demande de liquidité, et non par une information, se
+retourne en partie, car ceux qui l'absorbent exigent une prime (Grossman & Miller 1988). Cette prime augmente
+quand la volatilité est haute et que le capital des teneurs de marché se raréfie (Nagel 2012, Review of Financial
+Studies). Références citées de mémoire.
+Prior : FAIBLE à modéré. La même famille est rejetée 6 fois sur NQ 2010-2019 (I006-I010, I012) : NQ est exclu
+(labo/archives.toml) ; ES, l'or et l'euro n'ont jamais été testés pour cette famille.
+"""
+
+decision = """
+Moteur générique, construction 2015-2019 (2010-2014 descriptif). Décision sur ES, or, euro regroupés par date.
+Niveau 1 : porte « phenomene » (p Romano-Wolf avant frais < 0,05 sur 9 variantes). Niveau 2 : porte E2 du plan.
+Échec au niveau 2 : famille « retour » archivée aussi sur ES, or, euro ; pas de variante de sauvetage.
+La prédiction « agite > calme » est rapportée variante par variante, sans effet sur le verdict.
+"""
+
+[puissance]
+note = "Seuls les jours d'excès tradent (~15-25 % des jours) : ~750 trades de construction sur 3 marchés ; effet détectable ≈ 0,15-0,2 R. Un retour plus petit passera inaperçu."
+
+[experience]
+famille = "retour"
+etape = "construction"
+source_donnees = "proxies"
+marches_decision = ["ES", "GC", "6E"]
+justification_grille = "1,5 / 2 / 2,5 fois le mouvement habituel : du net au très excessif ; trois régimes pour tester la prédiction de Nagel. 9 variantes."
+
+[grille]
+seuil = [1.5, 2.0, 2.5]
+regime = ["tous", "agite", "calme"]
+
+[couts]
+base_ticks = 3
+stress_ticks = 6
+ticks = { ES = 0.25, GC = 0.10, 6E = 0.00005 }
+
+[marches.ES]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["indirect:1993-01-01", "direct:2010-11-15"]
+[marches.GC]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]
+[marches.6E]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]

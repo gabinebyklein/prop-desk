@@ -49,3 +49,23 @@
   le niveau 3 n'a de sens qu'après une stratégie validée aux niveaux 1 et 2.
 - **Séance du dimanche** : desk/autonome.py remplace l'ancienne agence (qui contournait le laboratoire). Une expérience par
   semaine, famille du catalogue, grille dans les bornes, construction seulement, doublons et sauvetages refusés par le code.
+- **Démo papier arrêtée** (2 déc) : launchd com.gabin.orbpapier déplacé dans ~/bot-trading/quant/archives/ ;
+  ORB et cassure 10:00 rejetées (D1), F1-F4 et boîte 12:00 jamais validées. Aucune n'est candidate.
+- **Archives des familles** (labo/archives.toml) : une famille rejetée sur un marché, y compris avant le moteur
+  (I001-I018, quant), est refusée sur ce marché, par le code, pour toute proposition.
+- **Régime de volatilité** : traité comme une condition commune aux familles, avec une prédiction écrite d'avance
+  (agité > calme), pas comme une famille de plus : moins de tests, plus d'information.
+- **Critères OBJECTIFS d'achat de données** (fixés le 2 déc, après D3-D5, avant tout achat) :
+  A. Données futures OHLCV (57 $, RTY/YM/ZN/6E) : achat justifié si une famille passe le niveau 2 sur les proxies
+     (il faut alors des marchés jamais vus pour la valider), OU si une famille passe le niveau 1 avec un effet
+     avant frais ≥ 2 × le coût aller-retour MESURÉ, et que son mécanisme s'applique à ces marchés. Aujourd'hui : NON rempli.
+  B. Cotations (bbo-1m, meilleure offre / demande chaque minute) : achat justifié si au moins 2 familles passent le
+     niveau 1 et n'échouent au niveau 2 QUE par les frais (net avant frais > 0, net après frais < 0). Aujourd'hui :
+     REMPLI (D3 nuit, D5 momentum). Devis gratuit : `outils/databento_devis.py --couts`.
+  C. Après mesure des frais : le modèle de coûts mesuré est écrit et figé AVANT de rejuger quoi que ce soit, il
+     s'applique à TOUTES les expériences passées et futures à l'identique, et le rejugement est un nouvel essai
+     compté. Ce n'est pas un sauvetage tant que le modèle de coûts est fixé sans regarder les résultats rejugés ;
+     il ne se fera qu'avec l'accord de Gabin.
+- **Bug trouvé et corrigé (2 déc)** : 7 entrées de contamination (D2, D3) écrites par une boucle zsh avaient un champ
+  « marche » illisible (« ES 2010-11-15 ») : la garde les ignorait. Aucune décision faussée (les pré-enregistrements
+  déclaraient ces contaminations), mais un test vérifie désormais que les registres du laboratoire sont bien formés.

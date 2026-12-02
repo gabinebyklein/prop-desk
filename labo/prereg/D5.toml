@@ -1,0 +1,55 @@
+# D5 — Momentum de fin de séance, conditionné au régime de volatilité.
+# Écrit le 2026-12-02 avant toute lecture de ce phénomène sur ces marchés.
+titre = "D5 : la dernière demi-heure prolonge la journée, selon le régime de volatilité (ES, or, euro, 2010-2019)"
+auteur = "Claude (Prop Desk), moteur générique"
+
+hypothese = """
+H1 niveau 1 : le sens du mouvement depuis la clôture de la veille jusqu'à 15:29 prédit le sens de 15:30 → 16:00.
+H1 niveau 2 : le trader dans ce sens à 15:30 rapporte après frais.
+Prédiction écrite d'avance : plus fort en régime « agite » ; plus fort quand le mouvement de la journée est grand.
+H0 : la dernière demi-heure ne prolonge rien (espérance ≤ 0).
+"""
+
+mecanisme = """
+Couverture en fin de séance des teneurs de marché vendeurs d'options (gamma négatif) et des fonds à levier, qui
+achètent après une hausse et vendent après une baisse (Gao, Han, Li & Zhou 2018 ; Baltussen, Da, Lammers & Martens
+2021, Journal of Financial Economics : effet sur plus de 60 contrats à terme). Références citées de mémoire.
+Prior : modéré au niveau 1, FAIBLE au niveau 2 : la version Gao est négative sur NQ 2020-2026 et I002 est rejetée
+sur NQ 2010-2019 (NQ exclu, labo/archives.toml) ; une détention de 30 min paie ~0,2-0,3 R de frais (leçon de D2).
+"""
+
+decision = """
+Moteur générique, construction 2015-2019 (2010-2014 descriptif). Décision sur ES, or, euro regroupés par date
+(Baltussen et al. trouvent l'effet dans toutes les classes d'actifs).
+Niveau 1 : porte « phenomene ». Niveau 2 : porte E2 du plan. Échec au niveau 2 : famille « momentum » archivée sur
+ES, or, euro ; pas de variante de sauvetage. Prédictions de régime et de taille rapportées sans effet sur le verdict.
+"""
+
+[puissance]
+note = "Seuil 0 : ~1 250 dates × 3 marchés ; effet détectable ≈ 0,08-0,1 R ; mais les frais d'une demi-heure (~0,2-0,3 R) exigent un effet bien plus grand pour le niveau 2."
+
+[experience]
+famille = "momentum"
+etape = "construction"
+source_donnees = "proxies"
+marches_decision = ["ES", "GC", "6E"]
+justification_grille = "seuil 0 = tous les jours (Gao) ; 0,5 et 1 fois le mouvement habituel = jours de vrai mouvement ; trois régimes pour la prédiction. 9 variantes."
+
+[grille]
+seuil = [0.0, 0.5, 1.0]
+regime = ["tous", "agite", "calme"]
+
+[couts]
+base_ticks = 3
+stress_ticks = 6
+ticks = { ES = 0.25, GC = 0.10, 6E = 0.00005 }
+
+[marches.ES]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["indirect:1993-01-01", "direct:2010-11-15"]
+[marches.GC]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]
+[marches.6E]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]

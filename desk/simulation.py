@@ -46,3 +46,28 @@ def resume(t: pd.DataFrame, col="R", B=5000) -> dict:
                 drawdown_R=round(float((cum - cum.cummax()).min()), 1) if len(cum) else float("nan"),
                 annees={int(a): round(float(v), 3) for a, v in ans.items()},
                 part_annees_positives=round(float((ans > 0).mean()), 3) if len(ans) else float("nan"))
+
+
+def regime_vol(s) -> np.ndarray:
+    """Régime de volatilité connu AVANT la séance : ATR14 (14 séances précédentes) rapporté à sa médiane des
+    250 séances précédentes (au moins 120) ; « agite » > 1,1, « calme » < 0,9, sinon « normal » ; « inconnu » au début."""
+    a = pd.Series(atr14(s))
+    rel = (a / a.rolling(250, min_periods=120).median().shift(1)).to_numpy()
+    return np.where(~np.isfinite(rel), "inconnu", np.where(rel > 1.1, "agite", np.where(rel < 0.9, "calme", "normal")))
+
+
+def px_debut(J, minute, tol=10):
+    """Ouverture de la première barre dans [minute, minute + tol), sinon None."""
+    i = np.nonzero((J.m >= minute) & (J.m < minute + tol))[0]
+    return J.o[i[0]] if len(i) else None
+
+
+def px_fin(J, minute, tol=10):
+    """Clôture de la dernière barre dans [minute - tol, minute), sinon None."""
+    i = np.nonzero((J.m >= minute - tol) & (J.m < minute))[0]
+    return J.c[i[-1]] if len(i) else None
+
+
+def moyenne_passee_abs(x, n=60, mini=40) -> np.ndarray:
+    """Moyenne des |x| des n séances PRÉCÉDENTES (au moins `mini` valides) : sert d'unité R ou de seuil."""
+    return pd.Series(np.abs(np.asarray(x, float))).rolling(n, min_periods=mini).mean().shift(1).to_numpy()

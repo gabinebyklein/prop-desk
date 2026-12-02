@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 61 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 69 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -27,10 +27,14 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 61 verts. Registre :
 - Séance du dimanche branchée sur le laboratoire (desk/autonome.py via outils/seance.sh) ; prochaine : dimanche 6 déc, 9 h.
 - Essais de recherche comptés : 20.
 
+- Catalogue : nuit, retour, momentum, orb ; archives des familles rejetées appliquées par le code.
+- D4 (retour) rejetée ; D5 (momentum) : phénomène détecté en régime agité, stratégie rejetée par les frais.
+- Démo papier des règles rejetées arrêtée et archivée.
+- Tests : 69 verts, dont un test qui prouve que le contrôle anti-futur attrape une famille tricheuse.
+
 ## Prochaine tâche
-Enrichir le catalogue de familles (chaque nouvelle famille = un module + un test « pas de regard vers le futur ») pour
-donner de la matière à la séance autonome ; O1 attend l'achat des données ; D3 (nuit) : confirmation sur futures
-seulement avec accord.
+Si Gabin accepte le critère B : devis puis achat des cotations bbo-1m, modèle de coûts mesuré et figé, puis
+rejugement compté de toutes les expériences. Sinon : nouvelles familles (une par semaine via la séance autonome).
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

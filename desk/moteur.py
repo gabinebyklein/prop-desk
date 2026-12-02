@@ -98,6 +98,11 @@ def lance(id_: str) -> dict:
         raise labo.AccesRefuse(f"{len(vs)} variantes > {MAX_VARIANTES} : réduire la grille")
     if ex.get("etape", "construction") != "construction":
         raise labo.AccesRefuse("le moteur ne gère pour l'instant que l'étape construction (validation : étape manuelle encadrée)")
+    fin_construction = pd.Timestamp(labo.plan()["periodes"]["construction"][1])
+    for code, m in pr["marches"].items():
+        if pd.Timestamp(m["periode"][1]) > fin_construction:
+            raise labo.AccesRefuse(f"{code} : période jusqu'au {m['periode'][1]}, au-delà de la construction "
+                                   f"({fin_construction.date()}) : le moteur n'ouvre jamais la validation ni le test final")
     noms = [nom_variante(p) for p in vs]
     lignes, fiches = [], {}
     for code, m in pr["marches"].items():
