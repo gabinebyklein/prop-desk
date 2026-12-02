@@ -23,3 +23,12 @@ dates = [
   "2025-01-29", "2025-03-19", "2025-05-07", "2025-06-18", "2025-07-30", "2025-09-17", "2025-10-29", "2025-12-10",
   "2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09",
 ]
+
+# Réunions NON programmées (conférences exceptionnelles avec communiqué) : exclues du cycle FOMC de Cieslak et al.,
+# qui ne retient que les réunions PROGRAMMÉES. 2010-05-09 : dimanche, lignes de swap ; 2019-10-11 : communiqué de la
+# conférence du 4 octobre 2019 ; 2020-03-03 et 2020-03-15 : baisses d'urgence (Covid).
+non_programmees = ["2010-05-09", "2019-10-11", "2020-03-03", "2020-03-15"]
+# Disponibilité (pas de regard vers le futur) : le calendrier d'une année Y est réputé connu au 1er janvier de Y.
+# Hypothèse PRUDENTE (en pratique, la Fed le publie plus tôt, l'année précédente) : elle ne peut que retirer de
+# l'information, jamais en ajouter.
+publication = "1er janvier de l'année de la réunion"

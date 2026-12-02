@@ -1,4 +1,4 @@
-# État des connaissances du laboratoire — 2026-12-02T17:11
+# État des connaissances du laboratoire — 2026-12-02T17:26
 
 Registre intact : True · essais de recherche comptés : 38
 
@@ -41,4 +41,8 @@ Registre intact : True · essais de recherche comptés : 38
 - **Q3** retour sur 6E : close (phénomène non détecté).
 - **Q3** retour sur ES : close (phénomène non détecté).
 - **Q3** retour sur GC : close (phénomène non détecté).
+- **Q2** cycle_fomc jamais testée sur NQ : passer d'abord le préfiltre d'amplitude (V2).
+- **Q2** cycle_fomc jamais testée sur ES : passer d'abord le préfiltre d'amplitude (V2).
+- **Q2** cycle_fomc jamais testée sur GC : passer d'abord le préfiltre d'amplitude (V2).
+- **Q2** cycle_fomc jamais testée sur 6E : passer d'abord le préfiltre d'amplitude (V2).
 - **Q4** O1 figé mais non exécuté (données manquantes ou étape en attente).

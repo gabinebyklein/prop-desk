@@ -28,3 +28,5 @@
 {"t": "2026-12-02T17:00:05", "id": "amplitude:retro-D5", "marche": "ES", "debut": "2010-11-15", "fin": "2014-12-31", "etapes": ["exploration"], "granularite": "amplitude seulement"}
 {"t": "2026-12-02T17:00:05", "id": "amplitude:retro-D5", "marche": "GC", "debut": "2010-01-01", "fin": "2014-12-31", "etapes": ["exploration"], "granularite": "amplitude seulement"}
 {"t": "2026-12-02T17:00:05", "id": "amplitude:retro-D5", "marche": "6E", "debut": "2010-01-01", "fin": "2014-12-31", "etapes": ["exploration"], "granularite": "amplitude seulement"}
+{"t": "2026-12-02T17:25:54", "id": "amplitude:HYP-002", "marche": "ES", "debut": "2010-11-15", "fin": "2014-12-31", "etapes": ["exploration"], "granularite": "amplitude seulement"}
+{"t": "2026-12-02T17:25:54", "id": "amplitude:HYP-002", "marche": "NQ", "debut": "2010-11-15", "fin": "2014-12-31", "etapes": ["exploration"], "granularite": "amplitude seulement"}

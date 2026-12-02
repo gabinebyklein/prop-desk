@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-02T17:11:01",
+ "genere": "2026-12-02T17:26:53",
  "registre_intact": true,
  "essais_de_recherche": 38,
  "experiences": [
@@ -61,6 +61,15 @@
   }
  ],
  "prefiltres": [
+  {
+   "nom": "HYP-002",
+   "famille": "cycle_fomc",
+   "marches": [
+    "ES",
+    "NQ"
+   ],
+   "decision": "à lancer"
+  },
   {
    "nom": "retro-D3",
    "famille": "nuit",
@@ -339,6 +348,30 @@
    "famille": "retour",
    "marche": "GC",
    "texte": "retour sur GC : close (phénomène non détecté)."
+  },
+  {
+   "regle": "Q2",
+   "famille": "cycle_fomc",
+   "marche": "NQ",
+   "texte": "cycle_fomc jamais testée sur NQ : passer d'abord le préfiltre d'amplitude (V2)."
+  },
+  {
+   "regle": "Q2",
+   "famille": "cycle_fomc",
+   "marche": "ES",
+   "texte": "cycle_fomc jamais testée sur ES : passer d'abord le préfiltre d'amplitude (V2)."
+  },
+  {
+   "regle": "Q2",
+   "famille": "cycle_fomc",
+   "marche": "GC",
+   "texte": "cycle_fomc jamais testée sur GC : passer d'abord le préfiltre d'amplitude (V2)."
+  },
+  {
+   "regle": "Q2",
+   "famille": "cycle_fomc",
+   "marche": "6E",
+   "texte": "cycle_fomc jamais testée sur 6E : passer d'abord le préfiltre d'amplitude (V2)."
   },
   {
    "regle": "Q4",

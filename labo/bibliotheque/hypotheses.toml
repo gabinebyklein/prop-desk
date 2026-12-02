@@ -57,8 +57,8 @@ observations = { exploration = 600, construction = 600 }
 variantes_prevues = 2
 donnees = "gratuites (NQ, ES proxies) + calendrier FOMC"
 statut = "candidate"
-raison_statut = "Mécanisme distinct, données disponibles, beaucoup d'observations ; à coder (famille cycle_fomc) puis V2."
-v2 = "V2 obligatoire : à faire après codage de la famille"
+raison_statut = "Famille codée et testée (desk/familles/cycle_fomc.py) ; V2 passé ; pré-enregistrement D6 prêt, non figé : effet attendu (~0,08 R d'après l'article) sous l'effet requis (0,118 R) et détectable (~0,11-0,13 R) → décision de Gabin."
+v2 = "V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R)"
 
 [[hypothese]]
 id = "HYP-003"

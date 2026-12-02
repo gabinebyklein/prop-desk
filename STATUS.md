@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 96 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 113 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -43,9 +43,12 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 96 verts. Registre :
   expérience : pré-FOMC, 4 testées, 5 exclues). Limite : pour les 3 candidates, l'effet attendu est sous l'effet détectable
   avec 5 ans de données gratuites.
 
+- RD2b : famille cycle_fomc codée et testée (113 tests) ; V2 « à lancer » ; pré-enregistrement D6 prêt, NON figé, NON
+  lancé : le quota d'une expérience par semaine est déjà consommé cette semaine, et la puissance attendue est faible.
+
 ## Prochaine tâche
-RD2b : coder la famille cycle_fomc (HYP-002, priorité 1) avec son test anti-futur, puis la passer par V2.
-Aucune expérience sans V2 et sans le mode autorisé.
+Attendre la décision de Gabin sur D6 (lancer / différer / abandonner). En attendant : RD2c (familles jours_annonces,
+tournant_mois) sans aucune expérience.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

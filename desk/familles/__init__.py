@@ -17,9 +17,9 @@ def minute_seance(hhmm: str) -> int:
     return v - 1440 if h >= 17 else v
 
 
-from . import momentum, nuit, orb, retour  # noqa: E402  (après minute_seance, utilisé par les familles)
+from . import cycle_fomc, momentum, nuit, orb, retour  # noqa: E402  (après minute_seance, utilisé par les familles)
 
-CATALOGUE = {f.NOM: f for f in (nuit, retour, momentum, orb)}
+CATALOGUE = {f.NOM: f for f in (nuit, retour, momentum, orb, cycle_fomc)}
 
 
 

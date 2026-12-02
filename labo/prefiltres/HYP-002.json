@@ -1,0 +1,49 @@
+{
+ "variantes": {
+  "regle=pairs_longs_impairs_vendus semaine0=exclue": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0255,
+   "brut_requis_R": 0.1183,
+   "effet_detectable_R": 0.1205,
+   "trades_exploration": 1280,
+   "dates_exploration": 702
+  },
+  "regle=pairs_longs_impairs_vendus semaine0=incluse": {
+   "verdict": "à lancer",
+   "cout_min_R": 0.0255,
+   "brut_requis_R": 0.1183,
+   "effet_detectable_R": 0.1105,
+   "trades_exploration": 1529,
+   "dates_exploration": 834
+  }
+ },
+ "decision": "à lancer",
+ "variantes_a_lancer": [
+  "regle=pairs_longs_impairs_vendus semaine0=exclue",
+  "regle=pairs_longs_impairs_vendus semaine0=incluse"
+ ],
+ "parametres": {
+  "effet_plausible_max_R": 0.25,
+  "sigma_R": 1.2,
+  "projection_construction": 1.0
+ },
+ "nom": "HYP-002",
+ "famille": "cycle_fomc",
+ "grille": {
+  "regle": [
+   "pairs_longs_impairs_vendus"
+  ],
+  "semaine0": [
+   "incluse",
+   "exclue"
+  ]
+ },
+ "marches": [
+  "ES",
+  "NQ"
+ ],
+ "contrats": {
+  "ES": "ES",
+  "NQ": "NQ"
+ }
+}

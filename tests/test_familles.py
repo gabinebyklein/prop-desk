@@ -31,8 +31,9 @@ def _copie(s):
 
 
 PARAMS = {"nuit": dict(entree="00:00", sortie="03:00", sens=1), "retour": dict(seuil=1.0, regime="tous"),
-          "momentum": dict(seuil=0.0, regime="tous"), "orb": dict(ouverture="09:30", minutes=15, sortie="2R")}
-FIN = {"nuit": 180, "retour": 955, "momentum": 960, "orb": 960}
+          "momentum": dict(seuil=0.0, regime="tous"), "orb": dict(ouverture="09:30", minutes=15, sortie="2R"),
+          "cycle_fomc": dict(regle="pairs_longs_impairs_vendus", semaine0="incluse")}
+FIN = {"nuit": 180, "retour": 955, "momentum": 960, "orb": 960, "cycle_fomc": 1000}
 
 
 @pytest.mark.parametrize("nom", sorted(FAM.CATALOGUE))

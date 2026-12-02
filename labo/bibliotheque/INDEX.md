@@ -18,7 +18,7 @@
 
 ## Candidates, par priorité (barème fixe, voir desk/directeur/bibliotheque.py)
 
-+4 — **HYP-002 Prime des semaines paires du cycle FOMC** : +1 effet attendu ≥ moitié de l'effet détectable; +1 source à comité de lecture; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles → V2 obligatoire : à faire après codage de la famille
++4 — **HYP-002 Prime des semaines paires du cycle FOMC** : +1 effet attendu ≥ moitié de l'effet détectable; +1 source à comité de lecture; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles → V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R)
 +3 — **HYP-003 Prime des jours d'annonces macro programmées** : +1 source à comité de lecture; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles → V2 obligatoire : à faire après codage de la famille et du calendrier
 +3 — **HYP-004 Tournant du mois (besoins de liquidité de fin de mois)** : +1 source à comité de lecture; +1 plusieurs sources concordantes; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles; -1 voisin connu rejeté ⚠ voisin connu : quant H5 : rééquilibrage de fin de mois (QQQ/TLT journalier), rejetée → V2 obligatoire : à faire après codage de la famille
 

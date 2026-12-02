@@ -92,3 +92,8 @@
   étaient faux). Pré-FOMC (HYP-001) rejetée AVANT expérience : ≈ 40 réunions en construction (puissance) et disparition
   documentée après 2015 (Kurov et al. 2021 ; Ben Dor & Rosa 2019). Candidates classées par un barème fixé d'avance ;
   constat honnête : leurs effets attendus sont sous l'effet détectable avec 5 ans de données gratuites.
+- **RD2b / HYP-002 (2 déc)** : définitions reprises du TEXTE de Cieslak et al. (document de travail oct. 2015, extrait
+  localement) et non de mémoire. Différences avec l'article documentées (séance de futures, contraste séance par séance,
+  achat/vente). Calendrier : réunions programmées seulement, règle de publication prudente (1er janvier de l'année).
+  V2 « à lancer » sans changer de seuil. Mais l'effet attendu d'après l'article (~0,08 R) est sous l'effet requis
+  (0,118 R) et sous l'effet détectable : D6 préparé, non figé, non lancé ; quota hebdomadaire déjà consommé → décision de Gabin.
