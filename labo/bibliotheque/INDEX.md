@@ -3,7 +3,7 @@
 | Id | Titre | Catégorie | Statut | Sources (contraires) | Lucid | Effet attendu / détectable (R) |
 |---|---|---|---|---|---|---|
 | HYP-001 | Dérive avant les annonces du FOMC | annonces | rejetee_avant_experience | S01 (S03, S04) | oui | 0.05 / 0.537 |
-| HYP-002 | Prime des semaines paires du cycle FOMC | annonces | candidate | S02 | oui | 0.08 / 0.155 |
+| HYP-002 | Prime des semaines paires du cycle FOMC | annonces | rejetee_avant_experience | S02 | oui | 0.08 / 0.155 |
 | HYP-003 | Prime des jours d'annonces macro programmées | annonces | candidate | S13 | oui | 0.1 / 0.277 |
 | HYP-004 | Tournant du mois (besoins de liquidité de fin de mois) | calendrier | candidate | S16, S17, S11 | oui | 0.08 / 0.245 |
 | HYP-005 | Mise ajustée à la volatilité | volatilite | exclue | S12 | oui | 0.0 / None |
@@ -18,7 +18,6 @@
 
 ## Candidates, par priorité (barème fixe, voir desk/directeur/bibliotheque.py)
 
-+4 — **HYP-002 Prime des semaines paires du cycle FOMC** : +1 effet attendu ≥ moitié de l'effet détectable; +1 source à comité de lecture; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles → V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R)
 +3 — **HYP-003 Prime des jours d'annonces macro programmées** : +1 source à comité de lecture; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles → V2 obligatoire : à faire après codage de la famille et du calendrier
 +3 — **HYP-004 Tournant du mois (besoins de liquidité de fin de mois)** : +1 source à comité de lecture; +1 plusieurs sources concordantes; +1 tenue longue (coûts faibles en R); +1 données gratuites disponibles; -1 voisin connu rejeté ⚠ voisin connu : quant H5 : rééquilibrage de fin de mois (QQQ/TLT journalier), rejetée → V2 obligatoire : à faire après codage de la famille
 

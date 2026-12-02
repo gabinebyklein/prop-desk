@@ -56,9 +56,9 @@ lucid_note = "Une séance à la fois, à plat avant 16:45."
 observations = { exploration = 600, construction = 600 }
 variantes_prevues = 2
 donnees = "gratuites (NQ, ES proxies) + calendrier FOMC"
-statut = "candidate"
-raison_statut = "Famille codée et testée (desk/familles/cycle_fomc.py) ; V2 passé ; pré-enregistrement D6 prêt, non figé : effet attendu (~0,08 R d'après l'article) sous l'effet requis (0,118 R) et détectable (~0,11-0,13 R) → décision de Gabin."
-v2 = "V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R)"
+statut = "rejetee_avant_experience"
+raison_statut = "Abandonnée DÉFINITIVEMENT par Gabin le 2026-12-02, sans expérience : effet attendu (~0,08 R) sous l'effet requis au niveau 2 (0,118 R) ; niveau 1 sous-puissant même avec DAX, FTSE et Nikkei (58 % au mieux). Famille cycle_fomc archivée sur ES et NQ (labo/archives.toml). docs/D6-INTERNATIONAL.md."
+v2 = "V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R) ; extension internationale (DAX, FTSE, Nikkei, niveau 1) étudiée le 2026-12-02 : détectable corrigé 0,126 R (ES+NQ, K eff. 1,04) → 0,101 R avec les 5 marchés, puissance 39 % → 58 % au mieux ; niveau 2 inchangé ; recommandation : abandon (docs/D6-INTERNATIONAL.md)"
 
 [[hypothese]]
 id = "HYP-003"

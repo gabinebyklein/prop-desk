@@ -1,0 +1,1283 @@
+{
+ "e0": {
+  "DAX": {
+   "code": "DAX",
+   "dossier": "grxeur",
+   "fuseau": {
+    "candidats": {
+     "New York (heure d'été)": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 08:30": 1.76,
+       "hiver · ouverture US 09:30 → 09:30": 1.61,
+       "hiver · ouverture locale → 03:00": 2.41,
+       "ete · annonces US 08:30 → 08:30": 1.92,
+       "ete · ouverture US 09:30 → 09:30": 1.62,
+       "ete · ouverture locale → 03:00": 2.35
+      },
+      "score": 1.61
+     },
+     "Est fixe UTC-5": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 08:30": 1.76,
+       "hiver · ouverture US 09:30 → 09:30": 1.61,
+       "hiver · ouverture locale → 03:00": 2.41,
+       "ete · annonces US 08:30 → 07:30": 1.02,
+       "ete · ouverture US 09:30 → 08:30": 1.92,
+       "ete · ouverture locale → 02:00": NaN
+      },
+      "score": 1.02
+     },
+     "UTC": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 13:30": 1.05,
+       "hiver · ouverture US 09:30 → 14:30": 1.03,
+       "hiver · ouverture locale → 08:00": 1.11,
+       "ete · annonces US 08:30 → 12:30": 1.06,
+       "ete · ouverture US 09:30 → 13:30": 1.06,
+       "ete · ouverture locale → 07:00": 1.19
+      },
+      "score": 1.03
+     },
+     "Europe centrale": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 14:30": 1.03,
+       "hiver · ouverture US 09:30 → 15:30": 1.11,
+       "hiver · ouverture locale → 09:00": 1.1,
+       "ete · annonces US 08:30 → 14:30": 1.04,
+       "ete · ouverture US 09:30 → 15:30": 1.1,
+       "ete · ouverture locale → 09:00": 1.13
+      },
+      "score": 1.03
+     }
+    },
+    "retenu": "New York (heure d'été)",
+    "tz": "America/New_York",
+    "net": true
+   },
+   "premiere_barre": "2010-11-15 02:00:00",
+   "derniere_barre": "2019-12-31 13:11:00",
+   "doublons": 55,
+   "barres_week_end": 16612,
+   "par_an": {
+    "2010": {
+     "jours_ouvres": 35,
+     "sans_cotation": 2,
+     "incomplets": 0,
+     "complets": 33
+    },
+    "2011": {
+     "jours_ouvres": 260,
+     "sans_cotation": 3,
+     "incomplets": 0,
+     "complets": 257
+    },
+    "2012": {
+     "jours_ouvres": 261,
+     "sans_cotation": 7,
+     "incomplets": 0,
+     "complets": 254
+    },
+    "2013": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 0,
+     "complets": 253
+    },
+    "2014": {
+     "jours_ouvres": 261,
+     "sans_cotation": 10,
+     "incomplets": 0,
+     "complets": 251
+    },
+    "2015": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 0,
+     "complets": 253
+    },
+    "2016": {
+     "jours_ouvres": 261,
+     "sans_cotation": 6,
+     "incomplets": 0,
+     "complets": 255
+    },
+    "2017": {
+     "jours_ouvres": 260,
+     "sans_cotation": 13,
+     "incomplets": 0,
+     "complets": 247
+    },
+    "2018": {
+     "jours_ouvres": 261,
+     "sans_cotation": 10,
+     "incomplets": 0,
+     "complets": 251
+    },
+    "2019": {
+     "jours_ouvres": 261,
+     "sans_cotation": 3,
+     "incomplets": 1,
+     "complets": 257
+    }
+   },
+   "exploration": {
+    "jours_valides": 1045,
+    "jours_figes": 0,
+    "rendements": 1044,
+    "abs_moyen_pct": 0.894,
+    "plus_gros": [
+     [
+      "2011-08-18",
+      6.05
+     ],
+     [
+      "2011-08-10",
+      5.51
+     ],
+     [
+      "2011-10-27",
+      5.27
+     ],
+     [
+      "2011-11-01",
+      5.26
+     ],
+     [
+      "2011-09-05",
+      5.14
+     ]
+    ],
+    "echeances_sur_autres": 0.65
+   }
+  },
+  "FTSE": {
+   "code": "FTSE",
+   "dossier": "ukxgbp",
+   "fuseau": {
+    "candidats": {
+     "New York (heure d'été)": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 08:30": 1.69,
+       "hiver · ouverture US 09:30 → 09:30": 1.72,
+       "hiver · ouverture locale → 03:00": NaN,
+       "ete · annonces US 08:30 → 08:30": 1.81,
+       "ete · ouverture US 09:30 → 09:30": 1.69,
+       "ete · ouverture locale → 03:00": NaN
+      },
+      "score": 1.69
+     },
+     "Est fixe UTC-5": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 08:30": 1.69,
+       "hiver · ouverture US 09:30 → 09:30": 1.72,
+       "hiver · ouverture locale → 03:00": NaN,
+       "ete · annonces US 08:30 → 07:30": 0.99,
+       "ete · ouverture US 09:30 → 08:30": 1.81,
+       "ete · ouverture locale → 02:00": NaN
+      },
+      "score": 0.99
+     },
+     "UTC": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 13:30": 1.02,
+       "hiver · ouverture US 09:30 → 14:30": 0.97,
+       "hiver · ouverture locale → 08:00": 1.14,
+       "ete · annonces US 08:30 → 12:30": 1.0,
+       "ete · ouverture US 09:30 → 13:30": 1.12,
+       "ete · ouverture locale → 07:00": 1.15
+      },
+      "score": 0.97
+     },
+     "Europe centrale": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 14:30": 0.97,
+       "hiver · ouverture US 09:30 → 15:30": 1.13,
+       "hiver · ouverture locale → 09:00": 1.08,
+       "ete · annonces US 08:30 → 14:30": 1.05,
+       "ete · ouverture US 09:30 → 15:30": 1.11,
+       "ete · ouverture locale → 09:00": 1.16
+      },
+      "score": 0.97
+     }
+    },
+    "retenu": "New York (heure d'été)",
+    "tz": "America/New_York",
+    "net": true
+   },
+   "premiere_barre": "2010-11-15 03:03:00",
+   "derniere_barre": "2019-12-31 13:11:00",
+   "doublons": 57,
+   "barres_week_end": 17431,
+   "par_an": {
+    "2010": {
+     "jours_ouvres": 35,
+     "sans_cotation": 2,
+     "incomplets": 1,
+     "complets": 32
+    },
+    "2011": {
+     "jours_ouvres": 260,
+     "sans_cotation": 9,
+     "incomplets": 0,
+     "complets": 251
+    },
+    "2012": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 3,
+     "complets": 250
+    },
+    "2013": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 1,
+     "complets": 252
+    },
+    "2014": {
+     "jours_ouvres": 261,
+     "sans_cotation": 9,
+     "incomplets": 0,
+     "complets": 252
+    },
+    "2015": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 0,
+     "complets": 253
+    },
+    "2016": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 0,
+     "complets": 253
+    },
+    "2017": {
+     "jours_ouvres": 260,
+     "sans_cotation": 13,
+     "incomplets": 0,
+     "complets": 247
+    },
+    "2018": {
+     "jours_ouvres": 261,
+     "sans_cotation": 8,
+     "incomplets": 0,
+     "complets": 253
+    },
+    "2019": {
+     "jours_ouvres": 261,
+     "sans_cotation": 4,
+     "incomplets": 1,
+     "complets": 256
+    }
+   },
+   "exploration": {
+    "jours_valides": 1029,
+    "jours_figes": 0,
+    "rendements": 1028,
+    "abs_moyen_pct": 0.694,
+    "plus_gros": [
+     [
+      "2011-08-05",
+      6.1
+     ],
+     [
+      "2011-08-18",
+      4.68
+     ],
+     [
+      "2011-09-22",
+      4.38
+     ],
+     [
+      "2011-09-27",
+      3.83
+     ],
+     [
+      "2011-10-06",
+      3.57
+     ]
+    ],
+    "echeances_sur_autres": 0.92
+   }
+  },
+  "NKY": {
+   "code": "NKY",
+   "dossier": "jpxjpy",
+   "fuseau": {
+    "candidats": {
+     "New York (heure d'été)": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 08:30": 1.79,
+       "hiver · ouverture US 09:30 → 09:30": 1.36,
+       "hiver · ouverture locale → 19:00": 1.51,
+       "ete · annonces US 08:30 → 08:30": 1.88,
+       "ete · ouverture US 09:30 → 09:30": 1.28,
+       "ete · ouverture locale → 20:00": 1.38
+      },
+      "score": 1.28
+     },
+     "Est fixe UTC-5": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 08:30": 1.79,
+       "hiver · ouverture US 09:30 → 09:30": 1.36,
+       "hiver · ouverture locale → 19:00": 1.51,
+       "ete · annonces US 08:30 → 07:30": 0.99,
+       "ete · ouverture US 09:30 → 08:30": 1.88,
+       "ete · ouverture locale → 19:00": 1.08
+      },
+      "score": 0.99
+     },
+     "UTC": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 13:30": 1.03,
+       "hiver · ouverture US 09:30 → 14:30": 0.96,
+       "hiver · ouverture locale → 00:00": 1.08,
+       "ete · annonces US 08:30 → 12:30": 1.06,
+       "ete · ouverture US 09:30 → 13:30": 1.17,
+       "ete · ouverture locale → 00:00": 0.92
+      },
+      "score": 0.92
+     },
+     "Europe centrale": {
+      "sauts": {
+       "hiver · annonces US 08:30 → 14:30": 0.96,
+       "hiver · ouverture US 09:30 → 15:30": 1.12,
+       "hiver · ouverture locale → 01:00": 1.03,
+       "ete · annonces US 08:30 → 14:30": 0.9,
+       "ete · ouverture US 09:30 → 15:30": 1.05,
+       "ete · ouverture locale → 02:00": 0.98
+      },
+      "score": 0.9
+     }
+    },
+    "retenu": "New York (heure d'été)",
+    "tz": "America/New_York",
+    "net": true
+   },
+   "premiere_barre": "2010-11-14 18:01:00",
+   "derniere_barre": "2019-12-31 15:56:00",
+   "doublons": 56,
+   "barres_week_end": 118800,
+   "par_an": {
+    "2010": {
+     "jours_ouvres": 35,
+     "sans_cotation": 1,
+     "incomplets": 18,
+     "complets": 16
+    },
+    "2011": {
+     "jours_ouvres": 260,
+     "sans_cotation": 2,
+     "incomplets": 72,
+     "complets": 186
+    },
+    "2012": {
+     "jours_ouvres": 261,
+     "sans_cotation": 4,
+     "incomplets": 40,
+     "complets": 217
+    },
+    "2013": {
+     "jours_ouvres": 261,
+     "sans_cotation": 5,
+     "incomplets": 9,
+     "complets": 247
+    },
+    "2014": {
+     "jours_ouvres": 261,
+     "sans_cotation": 5,
+     "incomplets": 15,
+     "complets": 241
+    },
+    "2015": {
+     "jours_ouvres": 261,
+     "sans_cotation": 2,
+     "incomplets": 8,
+     "complets": 251
+    },
+    "2016": {
+     "jours_ouvres": 261,
+     "sans_cotation": 3,
+     "incomplets": 5,
+     "complets": 253
+    },
+    "2017": {
+     "jours_ouvres": 260,
+     "sans_cotation": 8,
+     "incomplets": 19,
+     "complets": 233
+    },
+    "2018": {
+     "jours_ouvres": 261,
+     "sans_cotation": 3,
+     "incomplets": 0,
+     "complets": 258
+    },
+    "2019": {
+     "jours_ouvres": 261,
+     "sans_cotation": 3,
+     "incomplets": 4,
+     "complets": 254
+    }
+   },
+   "exploration": {
+    "jours_valides": 907,
+    "jours_figes": 0,
+    "rendements": 906,
+    "abs_moyen_pct": 1.058,
+    "plus_gros": [
+     [
+      "2011-03-15",
+      10.17
+     ],
+     [
+      "2013-05-23",
+      6.54
+     ],
+     [
+      "2013-06-13",
+      6.36
+     ],
+     [
+      "2011-03-14",
+      6.11
+     ],
+     [
+      "2011-03-16",
+      5.02
+     ]
+    ],
+    "echeances_sur_autres": 0.95
+   }
+  }
+ },
+ "v2": {
+  "cout_min_R": 0.0255,
+  "brut_requis_R": 0.1183,
+  "effet_attendu_US_R": 0.08,
+  "scenarios_etrangers_R": {
+   "étrangers nuls": 0.0,
+   "étrangers à moitié": 0.04,
+   "étrangers = US": 0.08
+  },
+  "parametres": {
+   "effet_plausible_max_R": 0.25,
+   "sigma_R": 1.2,
+   "n_variantes": 2,
+   "puissance": 0.8,
+   "alpha": 0.05
+  },
+  "correlations": {
+   "ES": {
+    "ES": 1.0,
+    "NQ": 0.916,
+    "DAX": 0.25,
+    "FTSE": 0.272,
+    "NKY": 0.536
+   },
+   "NQ": {
+    "ES": 0.916,
+    "NQ": 1.0,
+    "DAX": 0.191,
+    "FTSE": 0.214,
+    "NKY": 0.479
+   },
+   "DAX": {
+    "ES": 0.25,
+    "NQ": 0.191,
+    "DAX": 1.0,
+    "FTSE": 0.818,
+    "NKY": 0.234
+   },
+   "FTSE": {
+    "ES": 0.272,
+    "NQ": 0.214,
+    "DAX": 0.818,
+    "FTSE": 1.0,
+    "NKY": 0.252
+   },
+   "NKY": {
+    "ES": 0.536,
+    "NQ": 0.479,
+    "DAX": 0.234,
+    "FTSE": 0.252,
+    "NKY": 1.0
+   }
+  },
+  "dates_par_marche": {
+   "ES": 706,
+   "NQ": 823,
+   "DAX": 1004,
+   "FTSE": 988,
+   "NKY": 857
+  },
+  "variantes": {
+   "incluse": {
+    "ES+NQ (avant)": {
+     "groupe": [
+      "ES",
+      "NQ"
+     ],
+     "n_dates": 834,
+     "k_eff_moyen": 1.036,
+     "rho_moyen": 0.916,
+     "rho1": -0.032,
+     "meme_signe": 0.804,
+     "vif": 1.0,
+     "n_independants": 864.3,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1258,
+       "mu_R": 0.08,
+       "puissance": 0.389
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1258,
+       "mu_R": 0.08,
+       "puissance": 0.389
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1258,
+       "mu_R": 0.08,
+       "puissance": 0.389
+      }
+     },
+     "verdict_v2": "à lancer"
+    },
+    "+DAX": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "DAX"
+     ],
+     "n_dates": 1022,
+     "k_eff_moyen": 1.423,
+     "rho_moyen": 0.452,
+     "rho1": 0.189,
+     "meme_signe": 0.813,
+     "vif": 1.237,
+     "n_independants": 1175.6,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1079,
+       "mu_R": 0.0533,
+       "puissance": 0.237
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1079,
+       "mu_R": 0.0667,
+       "puissance": 0.368
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1079,
+       "mu_R": 0.08,
+       "puissance": 0.518
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "+FTSE": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "FTSE"
+     ],
+     "n_dates": 1012,
+     "k_eff_moyen": 1.408,
+     "rho_moyen": 0.467,
+     "rho1": 0.188,
+     "meme_signe": 0.813,
+     "vif": 1.235,
+     "n_independants": 1153.4,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1089,
+       "mu_R": 0.0533,
+       "puissance": 0.232
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1089,
+       "mu_R": 0.0667,
+       "puissance": 0.361
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1089,
+       "mu_R": 0.08,
+       "puissance": 0.509
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "+NKY": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "NKY"
+     ],
+     "n_dates": 952,
+     "k_eff_moyen": 1.235,
+     "rho_moyen": 0.644,
+     "rho1": 0.039,
+     "meme_signe": 0.81,
+     "vif": 1.048,
+     "n_independants": 1121.4,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1105,
+       "mu_R": 0.0533,
+       "puissance": 0.226
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1105,
+       "mu_R": 0.0667,
+       "puissance": 0.352
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1105,
+       "mu_R": 0.08,
+       "puissance": 0.496
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "+DAX+FTSE": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "DAX",
+      "FTSE"
+     ],
+     "n_dates": 1022,
+     "k_eff_moyen": 1.533,
+     "rho_moyen": 0.443,
+     "rho1": 0.248,
+     "meme_signe": 0.813,
+     "vif": 1.311,
+     "n_independants": 1195.3,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.107,
+       "mu_R": 0.04,
+       "puissance": 0.138
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.107,
+       "mu_R": 0.06,
+       "puissance": 0.304
+      },
+      "étrangers = US": {
+       "detectable_R": 0.107,
+       "mu_R": 0.08,
+       "puissance": 0.525
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "les 5 (après)": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "DAX",
+      "FTSE",
+      "NKY"
+     ],
+     "n_dates": 1027,
+     "k_eff_moyen": 1.718,
+     "rho_moyen": 0.416,
+     "rho1": 0.255,
+     "meme_signe": 0.814,
+     "vif": 1.32,
+     "n_independants": 1336.7,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1012,
+       "mu_R": 0.032,
+       "puissance": 0.103
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1012,
+       "mu_R": 0.056,
+       "puissance": 0.296
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1012,
+       "mu_R": 0.08,
+       "puissance": 0.578
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "ES": {
+     "groupe": [
+      "ES"
+     ],
+     "n_dates": 706,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": -0.053,
+     "meme_signe": 0.815,
+     "vif": 1.0,
+     "n_independants": 706.0,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1392,
+       "mu_R": 0.08,
+       "puissance": 0.319
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1392,
+       "mu_R": 0.08,
+       "puissance": 0.319
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1392,
+       "mu_R": 0.08,
+       "puissance": 0.319
+      }
+     },
+     "verdict_v2": "à lancer"
+    },
+    "NQ": {
+     "groupe": [
+      "NQ"
+     ],
+     "n_dates": 823,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": -0.015,
+     "meme_signe": 0.803,
+     "vif": 1.0,
+     "n_independants": 823.0,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.129,
+       "mu_R": 0.08,
+       "puissance": 0.371
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.129,
+       "mu_R": 0.08,
+       "puissance": 0.371
+      },
+      "étrangers = US": {
+       "detectable_R": 0.129,
+       "mu_R": 0.08,
+       "puissance": 0.371
+      }
+     },
+     "verdict_v2": "à lancer"
+    },
+    "DAX": {
+     "groupe": [
+      "DAX"
+     ],
+     "n_dates": 1004,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": 0.067,
+     "meme_signe": 0.814,
+     "vif": 1.084,
+     "n_independants": 926.2,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1216,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1216,
+       "mu_R": 0.04,
+       "puissance": 0.11
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1216,
+       "mu_R": 0.08,
+       "puissance": 0.416
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "FTSE": {
+     "groupe": [
+      "FTSE"
+     ],
+     "n_dates": 988,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": 0.017,
+     "meme_signe": 0.811,
+     "vif": 1.021,
+     "n_independants": 967.6,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1189,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1189,
+       "mu_R": 0.04,
+       "puissance": 0.114
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1189,
+       "mu_R": 0.08,
+       "puissance": 0.433
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "NKY": {
+     "groupe": [
+      "NKY"
+     ],
+     "n_dates": 857,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": 0.002,
+     "meme_signe": 0.808,
+     "vif": 1.002,
+     "n_independants": 854.9,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1265,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1265,
+       "mu_R": 0.04,
+       "puissance": 0.103
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1265,
+       "mu_R": 0.08,
+       "puissance": 0.385
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "3 étrangers": {
+     "groupe": [
+      "DAX",
+      "FTSE",
+      "NKY"
+     ],
+     "n_dates": 1018,
+     "k_eff_moyen": 1.487,
+     "rho_moyen": 0.434,
+     "rho1": 0.162,
+     "meme_signe": 0.812,
+     "vif": 1.202,
+     "n_independants": 1259.5,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1042,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1042,
+       "mu_R": 0.04,
+       "puissance": 0.145
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1042,
+       "mu_R": 0.08,
+       "puissance": 0.55
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    }
+   },
+   "exclue": {
+    "ES+NQ (avant)": {
+     "groupe": [
+      "ES",
+      "NQ"
+     ],
+     "n_dates": 702,
+     "k_eff_moyen": 1.036,
+     "rho_moyen": 0.916,
+     "rho1": -0.032,
+     "meme_signe": 0.845,
+     "vif": 1.0,
+     "n_independants": 727.2,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1372,
+       "mu_R": 0.08,
+       "puissance": 0.329
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1372,
+       "mu_R": 0.08,
+       "puissance": 0.329
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1372,
+       "mu_R": 0.08,
+       "puissance": 0.329
+      }
+     },
+     "verdict_v2": "à lancer"
+    },
+    "+DAX": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "DAX"
+     ],
+     "n_dates": 862,
+     "k_eff_moyen": 1.423,
+     "rho_moyen": 0.452,
+     "rho1": 0.189,
+     "meme_signe": 0.847,
+     "vif": 1.262,
+     "n_independants": 972.2,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1187,
+       "mu_R": 0.0533,
+       "puissance": 0.196
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1187,
+       "mu_R": 0.0667,
+       "puissance": 0.305
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1187,
+       "mu_R": 0.08,
+       "puissance": 0.435
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "+FTSE": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "FTSE"
+     ],
+     "n_dates": 853,
+     "k_eff_moyen": 1.408,
+     "rho_moyen": 0.467,
+     "rho1": 0.188,
+     "meme_signe": 0.847,
+     "vif": 1.261,
+     "n_independants": 952.4,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1199,
+       "mu_R": 0.0533,
+       "puissance": 0.192
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1199,
+       "mu_R": 0.0667,
+       "puissance": 0.299
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1199,
+       "mu_R": 0.08,
+       "puissance": 0.427
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "+NKY": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "NKY"
+     ],
+     "n_dates": 804,
+     "k_eff_moyen": 1.233,
+     "rho_moyen": 0.644,
+     "rho1": 0.039,
+     "meme_signe": 0.844,
+     "vif": 1.054,
+     "n_independants": 941.3,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1206,
+       "mu_R": 0.0533,
+       "puissance": 0.19
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1206,
+       "mu_R": 0.0667,
+       "puissance": 0.296
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1206,
+       "mu_R": 0.08,
+       "puissance": 0.422
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "+DAX+FTSE": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "DAX",
+      "FTSE"
+     ],
+     "n_dates": 862,
+     "k_eff_moyen": 1.531,
+     "rho_moyen": 0.443,
+     "rho1": 0.248,
+     "meme_signe": 0.847,
+     "vif": 1.344,
+     "n_independants": 981.8,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1181,
+       "mu_R": 0.04,
+       "puissance": 0.116
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1181,
+       "mu_R": 0.06,
+       "puissance": 0.25
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1181,
+       "mu_R": 0.08,
+       "puissance": 0.439
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "les 5 (après)": {
+     "groupe": [
+      "ES",
+      "NQ",
+      "DAX",
+      "FTSE",
+      "NKY"
+     ],
+     "n_dates": 867,
+     "k_eff_moyen": 1.716,
+     "rho_moyen": 0.416,
+     "rho1": 0.255,
+     "meme_signe": 0.847,
+     "vif": 1.354,
+     "n_independants": 1098.8,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1116,
+       "mu_R": 0.032,
+       "puissance": 0.087
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1116,
+       "mu_R": 0.056,
+       "puissance": 0.244
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1116,
+       "mu_R": 0.08,
+       "puissance": 0.487
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "ES": {
+     "groupe": [
+      "ES"
+     ],
+     "n_dates": 587,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": -0.053,
+     "meme_signe": 0.85,
+     "vif": 1.0,
+     "n_independants": 587.0,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1527,
+       "mu_R": 0.08,
+       "puissance": 0.266
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1527,
+       "mu_R": 0.08,
+       "puissance": 0.266
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1527,
+       "mu_R": 0.08,
+       "puissance": 0.266
+      }
+     },
+     "verdict_v2": "à lancer"
+    },
+    "NQ": {
+     "groupe": [
+      "NQ"
+     ],
+     "n_dates": 693,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": -0.015,
+     "meme_signe": 0.843,
+     "vif": 1.0,
+     "n_independants": 693.0,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1405,
+       "mu_R": 0.08,
+       "puissance": 0.313
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1405,
+       "mu_R": 0.08,
+       "puissance": 0.313
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1405,
+       "mu_R": 0.08,
+       "puissance": 0.313
+      }
+     },
+     "verdict_v2": "à lancer"
+    },
+    "DAX": {
+     "groupe": [
+      "DAX"
+     ],
+     "n_dates": 848,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": 0.067,
+     "meme_signe": 0.846,
+     "vif": 1.093,
+     "n_independants": 776.1,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1328,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1328,
+       "mu_R": 0.04,
+       "puissance": 0.095
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1328,
+       "mu_R": 0.08,
+       "puissance": 0.35
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "FTSE": {
+     "groupe": [
+      "FTSE"
+     ],
+     "n_dates": 833,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": 0.017,
+     "meme_signe": 0.846,
+     "vif": 1.024,
+     "n_independants": 813.9,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1297,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1297,
+       "mu_R": 0.04,
+       "puissance": 0.098
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1297,
+       "mu_R": 0.08,
+       "puissance": 0.367
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "NKY": {
+     "groupe": [
+      "NKY"
+     ],
+     "n_dates": 723,
+     "k_eff_moyen": 1.0,
+     "rho_moyen": null,
+     "rho1": 0.002,
+     "meme_signe": 0.84,
+     "vif": 1.003,
+     "n_independants": 721.0,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1378,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1378,
+       "mu_R": 0.04,
+       "puissance": 0.089
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1378,
+       "mu_R": 0.08,
+       "puissance": 0.326
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    },
+    "3 étrangers": {
+     "groupe": [
+      "DAX",
+      "FTSE",
+      "NKY"
+     ],
+     "n_dates": 858,
+     "k_eff_moyen": 1.488,
+     "rho_moyen": 0.434,
+     "rho1": 0.162,
+     "meme_signe": 0.845,
+     "vif": 1.224,
+     "n_independants": 1043.2,
+     "scenarios": {
+      "étrangers nuls": {
+       "detectable_R": 0.1145,
+       "mu_R": 0.0,
+       "puissance": 0.012
+      },
+      "étrangers à moitié": {
+       "detectable_R": 0.1145,
+       "mu_R": 0.04,
+       "puissance": 0.122
+      },
+      "étrangers = US": {
+       "detectable_R": 0.1145,
+       "mu_R": 0.08,
+       "puissance": 0.465
+      }
+     },
+     "verdict_v2": "niveau 1 seulement (jamais tradé)"
+    }
+   }
+  }
+ },
+ "v2_enregistree_avant": {
+  "regle=pairs_longs_impairs_vendus semaine0=exclue": {
+   "effet_detectable_R": 0.1205,
+   "dates": 702
+  },
+  "regle=pairs_longs_impairs_vendus semaine0=incluse": {
+   "effet_detectable_R": 0.1105,
+   "dates": 834
+  }
+ }
+}

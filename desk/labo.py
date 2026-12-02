@@ -240,14 +240,14 @@ def essais_total() -> int:
     return n
 
 
-def acces_amplitude(marche: str, debut, fin, motif: str) -> dict:
+def acces_amplitude(marche: str, debut, fin, motif: str, granularite: str = "amplitude seulement") -> dict:
     """Accès DESCRIPTIF pour le préfiltre d'amplitude (desk/prefiltre.py) : uniquement dans la période d'exploration,
     sans pré-enregistrement, pour mesurer la TAILLE habituelle des mouvements (jamais leur sens). Journalisé."""
     P = plan()["periodes"]["exploration"]
     if not (_d(P[0]) <= _d(debut) and _d(fin) <= _d(P[1])):
         raise AccesRefuse(f"préfiltre d'amplitude : seulement dans l'exploration {P[0]} → {P[1]} (demandé {debut} → {fin})")
     o = dict(t=dt.datetime.now().isoformat(timespec="seconds"), id=f"amplitude:{motif}", marche=marche,
-             debut=str(debut)[:10], fin=str(fin)[:10], etapes=["exploration"], granularite="amplitude seulement")
+             debut=str(debut)[:10], fin=str(fin)[:10], etapes=["exploration"], granularite=granularite)
     with open(_ouvertures(), "a") as f:
         f.write(json.dumps(o, ensure_ascii=False) + "\n")
     return o

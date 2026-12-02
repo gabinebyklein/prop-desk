@@ -97,3 +97,17 @@
   achat/vente). Calendrier : réunions programmées seulement, règle de publication prudente (1er janvier de l'année).
   V2 « à lancer » sans changer de seuil. Mais l'effet attendu d'après l'article (~0,08 R) est sous l'effet requis
   (0,118 R) et sous l'effet détectable : D6 préparé, non figé, non lancé ; quota hebdomadaire déjà consommé → décision de Gabin.
+- **RD2d / D6 international (2 déc)** : étude de l'extension DAX/FTSE/Nikkei de Cieslak et al. sans aucune expérience,
+  exploration seulement (accès journalisés, granularité « rendements non conditionnés »). Horloge des fichiers testée
+  sur des ancres (08:30 et 09:30 New York, ouverture locale) : New York avec heure d'été pour les trois. Le Nikkei a
+  échoué de peu à mon premier critère d'horloge (1,28 < 1,3, autres fuseaux ≤ 0,99) : critère remplacé par un critère
+  d'écart (≥ 1,2, autres ≤ 1,1). Contrôle d'horloge, pas un seuil statistique ; signalé ici parce qu'il a été changé
+  APRÈS avoir vu le résultat. Règles fixées avant tout rendement : jour valide (clôture, séance ≥ 50 %, prix non figé),
+  rendement écarté s'il enjambe > 4 jours ouvrés (trou HistData 20-24 fév 2017).
+  Constat : V2 surestimait la puissance de D6 (√2 marchés pour ES+NQ corrélés à 0,92 ; K effectif mesuré 1,04 ;
+  détectable 0,126 R et non 0,111). Avec les 5 marchés : 0,101 R, puissance 58 % au mieux, 10 % si l'effet étranger est
+  nul (dilution) ; niveau 2 inchangé. Recommandation : abandonner D6, pas de pré-enregistrement révisé, pas de
+  variante. Décision laissée à Gabin. V2 elle-même NON modifiée (proposition V2b dans ROADMAP).
+- **D6 abandonnée définitivement (Gabin, 2 déc)** : décision de Gabin sur la recommandation RD2d. D6 n'a jamais été
+  figée ni lancée (aucun essai compté, registre inchangé). HYP-002 passe « rejetée avant expérience » ; cycle_fomc
+  archivée sur ES et NQ pour qu'aucune session (autonome ou non) ne la repropose sous une autre forme.

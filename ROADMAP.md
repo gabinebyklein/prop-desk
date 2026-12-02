@@ -23,7 +23,9 @@ Chaque tâche a ses dépendances et un critère de sortie mesurable. ✅ = fait,
 | RD1b | Journal des décisions + indicateurs de qualité + modes (supervisé / autonome encadré / audit) ; préfiltre branché devant le moteur | RD1, V2 | refus et modes testés | ✅ |
 | RDT | Test d'autonomie de 4 semaines (protocole : docs/RESEARCH-DIRECTOR.md §4) | RD2-RD5 + autorisation | évaluation sur la qualité des décisions | protocole prêt, NON lancé |
 | RD2 | Bibliothèque d'hypothèses (labo/bibliotheque/) : 20 sources vérifiées par API, 13 fiches standard, doublons, puissance, priorités, index, rapport | RD1 | contrôles testés | ✅ |
-| RD2b | Famille cycle_fomc (HYP-002) : audit de l'article, module, 16 tests dont fuite de calendrier, V2 | RD2 | V2 rendu | ✅ V2 « à lancer » ; D6 prêt, non lancé (décision de Gabin) |
+| RD2b | Famille cycle_fomc (HYP-002) : audit de l'article, module, 16 tests dont fuite de calendrier, V2 | RD2 | V2 rendu | ✅ V2 « à lancer » ; D6 jamais lancée, abandonnée (voir RD2d) |
+| RD2d | Extension internationale de D6 (DAX, FTSE, Nikkei) : E0, protocole t+1, corrélations, puissance avant/après, V2 étendue | RD2b | rapport docs/D6-INTERNATIONAL.md | ✅ gain modeste (39 → 58 % au mieux) ; ⛔ D6 abandonnée définitivement par Gabin (2 déc) |
+| V2b | V2 : remplacer le √K des marchés liés par le K effectif mesuré (ES+NQ : 1,04, pas 1,41) ; correction d'estimateur, pas de seuil | RD2d | rétro-test sur les préfiltres existants | à faire (accord de Gabin) |
 | RD2c | Familles jours_annonces (HYP-003), tournant_mois (HYP-004) | RD2b | V2 rendu | à faire |
 | RD3 | Évaluation déterministe avant moteur : distinction (archives, voisins), viabilité (V2), puissance, compatibilité Lucid, budget d'essais | RD1, RD2, V2 | classement reproductible (test) | à faire |
 | RD4 | Séance autonome branchée sur RD3 : l'IA choisit dans le classement ou ajoute une hypothèse « à coder » (jamais exécutée sans famille testée) | RD3 | refus testés | à faire |

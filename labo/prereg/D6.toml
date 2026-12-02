@@ -1,5 +1,5 @@
-# D6 — Prime des semaines paires du cycle FOMC (HYP-002). BROUILLON PRÊT, NON FIGÉ, NON LANCÉ (2026-12-02) :
-# le mode actuel (une expérience par semaine) est déjà consommé cette semaine ; décision de Gabin requise.
+# D6 — Prime des semaines paires du cycle FOMC (HYP-002). ⛔ ABANDONNÉ DÉFINITIVEMENT par Gabin le 2026-12-02,
+# jamais figé, jamais lancé, aucun essai compté. Conservé pour trace (docs/D6-INTERNATIONAL.md). Ne pas figer, ne pas lancer.
 titre = "D6 : semaines paires contre impaires du cycle FOMC (ES, NQ, 2010-2019)"
 auteur = "Claude (Prop Desk), RD2b"
 
@@ -48,6 +48,9 @@ V2 (2026-12-02) : coût minimal 0,026 R ; effet requis 0,118 R ; effet détectab
 (sans semaine 0) ; V2 compte ES et NQ comme √2 marchés alors qu'ils sont corrélés à ~0,96 : la vraie détectabilité
 est plutôt ~0,13 R. Effet attendu si l'article se maintenait (estimation Claude, chiffres publiés 1994-2013) :
 ~0,06 %/séance ≈ 0,08 R → SOUS l'effet requis et sous l'effet détectable. Puissance estimée faible (≈ 30-40 %).
+Mesure du 2026-12-02 (docs/D6-INTERNATIONAL.md) : K effectif ES+NQ 1,04 → détectable 0,126 R, puissance 39 %.
+Extension DAX/FTSE/Nikkei (niveau 1) : 0,101 R, 58 % au mieux ; niveau 2 inchangé. Recommandation : abandon,
+ce brouillon n'est PAS révisé.
 """
 
 [experience]

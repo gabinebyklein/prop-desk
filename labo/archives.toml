@@ -34,3 +34,7 @@ par = "D4 (phénomène non détecté, stratégie rejetée)"
 famille = "momentum"
 marches = ["ES", "GC", "6E"]
 par = "D5 (phénomène détecté en régime agité, stratégie rejetée : frais d'une demi-heure)"
+[[archive]]
+famille = "cycle_fomc"
+marches = ["ES", "NQ"]
+par = "D6 (HYP-002) abandonnée DÉFINITIVEMENT par Gabin le 2026-12-02, AVANT expérience : niveau 2 hors d'atteinte (0,08 R attendu < 0,118 R requis), niveau 1 sous-puissant même avec DAX/FTSE/Nikkei (docs/D6-INTERNATIONAL.md). Aucune autre définition des semaines, sous-période ni sous-ensemble de marchés."

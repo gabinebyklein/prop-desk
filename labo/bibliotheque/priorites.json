@@ -1,20 +1,5 @@
 [
  {
-  "id": "HYP-002",
-  "titre": "Prime des semaines paires du cycle FOMC",
-  "score": 4,
-  "detail": [
-   "+1 effet attendu ≥ moitié de l'effet détectable",
-   "+1 source à comité de lecture",
-   "+1 tenue longue (coûts faibles en R)",
-   "+1 données gratuites disponibles"
-  ],
-  "effet_attendu_R": 0.08,
-  "effet_detectable_R": 0.155,
-  "doublons": [],
-  "etape_suivante": "V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R)"
- },
- {
   "id": "HYP-003",
   "titre": "Prime des jours d'annonces macro programmées",
   "score": 3,

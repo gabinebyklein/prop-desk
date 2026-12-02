@@ -46,8 +46,15 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 113 verts. Registre 
 - RD2b : famille cycle_fomc codée et testée (113 tests) ; V2 « à lancer » ; pré-enregistrement D6 prêt, NON figé, NON
   lancé : le quota d'une expérience par semaine est déjà consommé cette semaine, et la puissance attendue est faible.
 
+- Extension internationale de D6 étudiée (2 déc, docs/D6-INTERNATIONAL.md, 131 tests) : DAX, FTSE, Nikkei gratuits,
+  horloge New York testée, protocole t+1 codé (desk/international.py). Puissance au niveau 1 : 39 % → 58 % au mieux
+  (effet détectable 0,126 → 0,101 R), jamais 80 % ; niveau 2 inchangé (0,08 R attendu < 0,118 R requis).
+  **D6 ABANDONNÉE DÉFINITIVEMENT par Gabin (2 déc)** : jamais figée ni lancée ; cycle_fomc archivée sur ES et NQ ;
+  HYP-002 « rejetée avant expérience ».
+
 ## Prochaine tâche
-Attendre la décision de Gabin sur D6 (lancer / différer / abandonner). En attendant : RD2c (familles jours_annonces,
+Prochaine session : RD2c (familles jours_annonces HYP-003, tournant_mois HYP-004), sans aucune expérience.
+Meme Desk : projet SÉPARÉ, à ouvrir dans une session dédiée (rien ici). En attendant : RD2c (familles jours_annonces,
 tournant_mois) sans aucune expérience.
 
 ## En attente de Gabin
