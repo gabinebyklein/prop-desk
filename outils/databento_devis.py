@@ -8,6 +8,7 @@ N'achète rien : seule l'API `metadata.get_cost` est appelée. La clé se met da
 import base64
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -25,8 +26,14 @@ def cout(symboles, debut="2010-06-06", fin="2024-01-01", schema="ohlcv-1m"):
                                     start=debut, end=fin, stype_in="continuous", mode="historical-streaming"))
     req = urllib.request.Request(f"{BASE}?{q}")
     req.add_header("Authorization", "Basic " + base64.b64encode(f"{CLE}:".encode()).decode())
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")[:300]
+        if e.code == 401:
+            raise SystemExit("Clé refusée par Databento (401) : vérifier la clé copiée depuis databento.com › API Keys.")
+        raise SystemExit(f"Databento a répondu {e.code} : {detail}")
 
 
 if __name__ == "__main__":

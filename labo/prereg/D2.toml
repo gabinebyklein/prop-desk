@@ -1,0 +1,85 @@
+# D2 — Périodicité intrajournalière : une même demi-heure se répète-t-elle d'un jour à l'autre ?
+# Écrit le 2026-12-02, avant toute lecture des rendements par demi-heure sur ces marchés.
+titre = "D2 : le sens passé d'une demi-heure prédit-il la même demi-heure aujourd'hui ? (4 marchés, 2010-2019)"
+auteur = "Claude (Prop Desk), sur accord de Gabin du 2026-12-02"
+
+hypothese = """
+H1 : le rendement d'une tranche de 30 minutes (par exemple 10:00-10:30) a, en moyenne, le même signe que les mêmes
+tranches des jours précédents ; trader chaque tranche dans le sens de sa moyenne passée a une espérance nette positive.
+H0 : le sens passé d'une tranche ne dit rien sur son sens aujourd'hui (espérance nette ≤ 0).
+Jamais testé dans Prop Desk ni dans la recherche quant (aucune famille « même heure, jours précédents »).
+"""
+
+mecanisme = """
+Des flux récurrents à heure fixe (rééquilibrages, fixings, couvertures programmées, exécution fractionnée sur
+plusieurs jours) poussent le prix dans le même sens à la même heure plusieurs jours de suite. Littérature :
+Heston, Korajczyk & Sadka (2010, Journal of Finance) sur les actions américaines ; Keloharju, Linnainmaa & Nyberg
+(2016, Journal of Finance) sur la saisonnalité des rendements. Références citées de mémoire. Prior : modéré sur le
+phénomène statistique, FAIBLE sur sa rentabilité après coûts (effets de quelques points de base, 30 min de détention).
+"""
+
+decision = """
+Exploration 2010-2014 : DESCRIPTIF seulement (corrélation entre le rendement d'une tranche et la moyenne des mêmes
+tranches sur 20 jours, par marché) ; n'entre dans aucune décision.
+Construction 2015-2019 : porte E2 de desk/portes.py avec les seuils du plan, appliquée à la meilleure des 9 variantes :
+  valeur d'une date = moyenne des R nets de tous les trades du jour (toutes tranches, tous marchés) ;
+  p Romano-Wolf sur les 9 variantes (bootstrap stationnaire des dates, B = 5000) < 0,05 ;
+  espérance à coûts × 1,5 ≥ 0,08 R par trade ;
+  PBO (CSCV, S = 10) ≤ 0,30 ; au moins 2/3 des années 2015-2019 positives.
+  Meilleure variante = plus petite p Romano-Wolf (égalité : plus grande espérance).
+Si E2 passe : la seule suite est la validation sur futures jamais vus (RTY, YM, ZN, 6E 2020-2023), après achat
+et accord de Gabin. Si E2 échoue : famille archivée sur ces marchés, sans variante de sauvetage.
+Rapporté sans effet sur la décision : l'effet SANS coût (le phénomène statistique existe-t-il ?), chaque marché,
+chaque tranche horaire, coûts × 2, années, nombre effectif de marchés.
+"""
+
+[puissance]
+note = """
+Calcul avant les données : 5 ans ≈ 1 250 dates de construction, chacune moyenne d'environ 50 trades (13 à 16 tranches
+× 4 marchés) ; même avec une forte corrélation entre trades du jour, l'écart-type d'une date reste bien sous 0,5 R,
+donc l'espérance détectable (9 variantes, puissance 80 %) est de l'ordre de 0,03-0,05 R : le seuil de 0,08 R est
+au-dessus de ce que l'échantillon peut voir. Si le phénomène existe mais trop petit pour payer les coûts, D2 le
+montrera dans l'analyse « sans coût », et la porte le rejettera quand même.
+"""
+
+[donnees]
+note = "Proxies HistData (prix bid, sans volume), contrôle E0 passé le 2 déc (desk/marches.py). Un résultat positif devra être confirmé sur futures."
+NQ = "NSXUSD, desk/donnees.py (≥ 370 barres)"
+ES = "SPXUSD, desk/marches.py (≥ 330 barres)"
+GC = "XAUUSD, desk/marches.py (≥ 330 barres)"
+6E = "EURUSD, desk/marches.py (≥ 330 barres)"
+
+[regles]
+tranches = { NQ = "09:30-16:00", ES = "09:30-16:00", GC = "08:00-16:00", 6E = "08:00-16:00" }
+justification_tranches = "indices : séance au comptant (13 tranches) ; or et euro : de 08:00 (avant les chiffres de 08:30) à 16:00 NY (16 tranches). Tranches de 30 min alignées sur l'heure ronde, comme Heston et al."
+rendement_tranche = "clôture de la dernière barre de la tranche - ouverture de la première barre ; tranche ignorée s'il manque plus de 20 % de ses barres"
+unite_R = "1 R = moyenne des |rendements| de la même tranche sur les 60 séances précédentes (au moins 40 valides) : sert d'unité de risque"
+signal = "sens = signe de la moyenne des rendements de la même tranche sur les L séances précédentes (au moins 80 % valides) ; t = moyenne / (écart-type / racine du nombre)"
+L_jours = [20, 60, 250]
+filtres = ["toutes les tranches", "seulement si |t| ≥ 1", "seulement si |t| ≥ 2"]
+justification_grille = "20 / 60 / 250 séances : un mois, un trimestre, un an (Heston et al. trouvent l'effet sur plusieurs semaines à plusieurs mois) ; |t| ≥ 1 ou 2 : ne trader que les tranches au sens passé net. 3 × 3 = 9 variantes."
+trade = "entrée à l'ouverture de la tranche, sortie à sa clôture (30 min), dans le sens du signal ; pas de stop (la tranche est courte et l'unité R est la taille habituelle du mouvement)"
+R_net = "sens × rendement / unité - coût / unité"
+
+[couts]
+note = "3 ticks aller-retour par trade de tranche (glissement d'entrée, de sortie, commission) ; stress 6 ticks. C'est lourd pour des trades de 30 min, et c'est voulu : c'est le coût réel."
+base_ticks = 3
+stress_ticks = 6
+ticks = { NQ = 0.25, ES = 0.25, GC = 0.10, 6E = 0.00005 }
+
+[marches.NQ]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["direct:2010-11-15"]
+note = "lu par les familles Prop Desk I001-I018 et par D1 ; aucune n'étudie la même tranche d'un jour à l'autre"
+[marches.ES]
+periode = ["2010-11-15", "2019-12-31"]
+contamination_declaree = ["indirect:1993-01-01", "direct:2010-11-15"]
+note = "lu par D1 (ORB, cassure 10:00)"
+[marches.GC]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]
+note = "lu par D1"
+[marches.6E]
+periode = ["2010-01-01", "2019-12-31"]
+contamination_declaree = ["direct:2010-01-01"]
+note = "lu par D1"

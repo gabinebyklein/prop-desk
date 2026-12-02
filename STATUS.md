@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 53 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 55 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -17,8 +17,11 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 53 verts. Registre :
 - O1 (ORB sur RTY, YM, ZN, 6E) : pré-enregistré et figé avant les données ; code et chargeur futures prêts ;
   devis Databento prêt (outils/databento_devis.py, n'achète rien).
 
+- D2 (périodicité intrajournalière) : rejetée en construction ; effet quasi nul même sans coût.
+- Devis Databento : O1 57,09 $, reste du plan 68,14 $ ; achat NON fait (Gabin préfère tester le gratuit d'abord).
+
 ## Prochaine tâche
-T4 : pré-enregistrer D2 (périodicité intrajournalière) ; dès réception des données : `python -m desk.experiences.o1 construction`.
+T6 : pré-enregistrer D3 (dérive de nuit hors NQ sur proxies gratuits, détention de plusieurs heures) ; O1 attend l'achat.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

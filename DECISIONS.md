@@ -37,3 +37,6 @@
 - **O1 figé avant l'achat des données** (forme la plus forte de pré-enregistrement) ; données achetées jusqu'à fin 2023
   seulement, le test final 2024 → n'étant acheté qu'après autorisation. Pas d'ajustement des séries continues :
   stratégie intrajournalière, jours de changement d'échéance exclus.
+- **Après D2** : les coûts d'un trade de 30 min (3 ticks) valent ~0,24 R quand R = mouvement habituel de la tranche.
+  Les prochaines familles privilégient des détentions plus longues (heures), où le coût pèse moins par rapport au mouvement :
+  dérive de nuit (Lucid autorise le trading de nuit tant qu'on est à plat à 16:45), mise ajustée à la volatilité.

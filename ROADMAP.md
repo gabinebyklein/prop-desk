@@ -10,8 +10,8 @@ Chaque tâche a ses dépendances et un critère de sortie mesurable. ✅ = fait,
 | T3 | Configuration Lucid (inconnus verrouillés), `paiements_max`, plancher verrouillé après retrait | — | le simulateur refuse une firme incomplète (test) | ✅ verrouillée (3 inconnus) |
 | T3b | Étalonnage du juge (C0, C1) | T1 | faux positifs ≤ 8 % sur un vrai zéro | ✅ 3 % |
 | T3c | O1 : ORB sur RTY, YM, ZN, 6E, pré-enregistré avant les données | T3b | porte E2 | ⛔ données futures (Gabin) |
-| T4 | D2 : périodicité intrajournalière (Heston, Korajczyk, Sadka 2010) — pré-enregistrement + calcul de puissance | T1 | prereg figé | à faire |
-| T5 | D2 exécuté sur proxies 2010-2014 (exploration) puis 2015-2019 (construction) | T4 | porte E2 | à faire |
+| T4 | D2 : périodicité intrajournalière (Heston, Korajczyk, Sadka 2010) — pré-enregistrement + calcul de puissance | T1 | prereg figé | ✅ |
+| T5 | D2 exécuté sur proxies 2010-2014 (exploration) puis 2015-2019 (construction) | T4 | porte E2 | ✅ rejetée |
 | T6 | Dérive de nuit hors NQ (trading de nuit autorisé chez Lucid, à plat à 16:45) | T1, coûts Lucid | prereg + E2 | à faire |
 | T7 | Volatilité conditionnelle pour la mise (levier prop, pas un avantage) | T3 | espérance du cycle Lucid au bootstrap par blocs vs mise fixe | à faire |
 | T8 | Données futures (RTY, YM, ZN + 6E, GC, CL, ES, NQ) | accord + achat | contrôle E0 passé | ⛔ compte Databento / achat (Gabin) |

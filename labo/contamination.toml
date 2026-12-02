@@ -111,3 +111,36 @@ fin = "2019-12-31"
 niveau = "direct"
 par = "D1 : ORB jours calmes et cassure 10:00 (règles figées, résultats vus : non répliquées)"
 source = "labo/resultats/D1.json"
+
+# ---- ajouté après D2 (2026-12-02) : rendements par demi-heure lus sur NQ, ES, GC, 6E 2010-2019 ----
+[[entree]]
+marche = "NQ"
+debut = "2010-11-15"
+fin = "2019-12-31"
+niveau = "direct"
+par = "D2 : périodicité des tranches de 30 min (rejetée)"
+source = "labo/resultats/D2.json"
+
+[[entree]]
+marche = "ES 2010-11-15"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D2 : périodicité des tranches de 30 min (rejetée)"
+source = "labo/resultats/D2.json"
+
+[[entree]]
+marche = "GC 2010-01-01"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D2 : périodicité des tranches de 30 min (rejetée)"
+source = "labo/resultats/D2.json"
+
+[[entree]]
+marche = "6E 2010-01-01"
+debut = ""
+fin = "2019-12-31"
+niveau = "direct"
+par = "D2 : périodicité des tranches de 30 min (rejetée)"
+source = "labo/resultats/D2.json"
