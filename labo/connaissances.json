@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-02T17:04:40",
+ "genere": "2026-12-02T17:11:01",
  "registre_intact": true,
  "essais_de_recherche": 38,
  "experiences": [
@@ -159,6 +159,12 @@
    "statut": "archivée",
    "archivee": "Prop Desk I002 (NQ 2010-2019) ; dernière demi-heure Gao 2018 négative (quant, NQ 2020-2026)"
   },
+  "nuit × 6E": {
+   "experiences": [
+    "D3"
+   ],
+   "statut": "regardé seulement comme CONTRÔLE (hors décision)"
+  },
   "nuit × ES": {
    "experiences": [
     "D3"
@@ -168,6 +174,12 @@
    "meilleur_brut_R": 0.1864,
    "statut": "phénomène réel, stratégie rejetée",
    "archivee": "D3 (stratégie rejetée ; phénomène détecté)"
+  },
+  "nuit × GC": {
+   "experiences": [
+    "D3"
+   ],
+   "statut": "regardé seulement comme CONTRÔLE (hors décision)"
   },
   "nuit × NQ": {
    "experiences": [
@@ -327,18 +339,6 @@
    "famille": "retour",
    "marche": "GC",
    "texte": "retour sur GC : close (phénomène non détecté)."
-  },
-  {
-   "regle": "Q2",
-   "famille": "nuit",
-   "marche": "GC",
-   "texte": "nuit jamais testée sur GC : passer d'abord le préfiltre d'amplitude (V2)."
-  },
-  {
-   "regle": "Q2",
-   "famille": "nuit",
-   "marche": "6E",
-   "texte": "nuit jamais testée sur 6E : passer d'abord le préfiltre d'amplitude (V2)."
   },
   {
    "regle": "Q4",

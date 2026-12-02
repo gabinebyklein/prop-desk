@@ -1,4 +1,4 @@
-# État des connaissances du laboratoire — 2026-12-02T17:04
+# État des connaissances du laboratoire — 2026-12-02T17:11
 
 Registre intact : True · essais de recherche comptés : 38
 
@@ -14,7 +14,9 @@ Registre intact : True · essais de recherche comptés : 38
 | momentum × ES | phénomène réel, stratégie rejetée (archivée) | D5 | 0.1947 |
 | momentum × GC | phénomène réel, stratégie rejetée (archivée) | D5 | 0.1947 |
 | momentum × NQ | archivée | — | — |
+| nuit × 6E | regardé seulement comme CONTRÔLE (hors décision) | D3 | — |
 | nuit × ES | phénomène réel, stratégie rejetée (archivée) | D3 | 0.1864 |
+| nuit × GC | regardé seulement comme CONTRÔLE (hors décision) | D3 | — |
 | nuit × NQ | phénomène réel, stratégie rejetée (archivée) | D3 | 0.1864 |
 | orb × 6E | stratégie rejetée (archivée) | D1 | — |
 | orb × ES | stratégie rejetée (archivée) | D1 | — |
@@ -39,6 +41,4 @@ Registre intact : True · essais de recherche comptés : 38
 - **Q3** retour sur 6E : close (phénomène non détecté).
 - **Q3** retour sur ES : close (phénomène non détecté).
 - **Q3** retour sur GC : close (phénomène non détecté).
-- **Q2** nuit jamais testée sur GC : passer d'abord le préfiltre d'amplitude (V2).
-- **Q2** nuit jamais testée sur 6E : passer d'abord le préfiltre d'amplitude (V2).
 - **Q4** O1 figé mais non exécuté (données manquantes ou étape en attente).

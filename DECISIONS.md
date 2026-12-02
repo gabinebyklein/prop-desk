@@ -88,3 +88,7 @@
   préfiltre écarte l'impossible, pas l'incertain).
 - **Research Director évalué sur la qualité de ses décisions** (journal + indicateurs, docs/RESEARCH-DIRECTOR.md) ; le nombre
   de stratégies validées n'est pas un indicateur. Modes d'autonomie dans labo/mode.toml, changés seulement par Gabin.
+- **RD2 (2 déc)** : aucune référence de mémoire ; vérification par Crossref / OpenAlex / Semantic Scholar (deux DOI de mémoire
+  étaient faux). Pré-FOMC (HYP-001) rejetée AVANT expérience : ≈ 40 réunions en construction (puissance) et disparition
+  documentée après 2015 (Kurov et al. 2021 ; Ben Dor & Rosa 2019). Candidates classées par un barème fixé d'avance ;
+  constat honnête : leurs effets attendus sont sous l'effet détectable avec 5 ans de données gratuites.

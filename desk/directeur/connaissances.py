@@ -79,6 +79,16 @@ def construit() -> dict:
                                         "Une variante voisine sur le même marché est INTERDITE (archives)."))
         elif x.get("statut") == "phénomène non détecté":
             questions.append(dict(regle="Q3", famille=fam, marche=m, texte=f"{fam} sur {m} : close (phénomène non détecté)."))
+    controles = {}
+    for e in labo.entrees("experience"):
+        q = e.get("parametres", {})
+        if q.get("famille"):
+            r = _resultat(e["id"]) or {}
+            for m in (r.get("controles") or {}):
+                controles.setdefault((q["famille"], m), []).append(e["id"])
+    for (fam, m), ids in controles.items():
+        if (fam, m) not in etat:
+            etat[(fam, m)] = dict(experiences=ids, statut="regardé seulement comme CONTRÔLE (hors décision)")
     for fam in FAM.CATALOGUE:
         for m in MARCHES_DISPONIBLES:
             if (fam, m) not in etat:

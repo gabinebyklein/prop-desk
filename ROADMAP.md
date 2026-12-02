@@ -22,7 +22,8 @@ Chaque tâche a ses dépendances et un critère de sortie mesurable. ✅ = fait,
 | RD1 | Research Director — base de connaissances automatique (labo/connaissances.json + .md) : statut famille × marché, effets, plafonds de coût, questions ouvertes déduites par règles | V1 | régénérée après chaque expérience (test) | ✅ |
 | RD1b | Journal des décisions + indicateurs de qualité + modes (supervisé / autonome encadré / audit) ; préfiltre branché devant le moteur | RD1, V2 | refus et modes testés | ✅ |
 | RDT | Test d'autonomie de 4 semaines (protocole : docs/RESEARCH-DIRECTOR.md §4) | RD2-RD5 + autorisation | évaluation sur la qualité des décisions | protocole prêt, NON lancé |
-| RD2 | Bibliothèque d'hypothèses (labo/hypotheses.toml) : mécanisme, source, effet attendu, horizon, compatibilité Lucid (à plat à 16:45), famille requise | RD1 | chaque entrée sourcée | à faire |
+| RD2 | Bibliothèque d'hypothèses (labo/bibliotheque/) : 20 sources vérifiées par API, 13 fiches standard, doublons, puissance, priorités, index, rapport | RD1 | contrôles testés | ✅ |
+| RD2b | Coder les familles des candidates (cycle_fomc, jours_annonces, tournant_mois) + test anti-futur, puis V2 | RD2 | V2 rendu | à faire |
 | RD3 | Évaluation déterministe avant moteur : distinction (archives, voisins), viabilité (V2), puissance, compatibilité Lucid, budget d'essais | RD1, RD2, V2 | classement reproductible (test) | à faire |
 | RD4 | Séance autonome branchée sur RD3 : l'IA choisit dans le classement ou ajoute une hypothèse « à coder » (jamais exécutée sans famille testée) | RD3 | refus testés | à faire |
 | RD5 | Budget global de tests multiples (plafond d'essais par trimestre, DSR à jour) | RD3 | compteur testé | à faire |

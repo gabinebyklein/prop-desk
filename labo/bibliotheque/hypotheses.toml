@@ -1,0 +1,370 @@
+# Bibliothèque d'hypothèses (RD2), 2026-12-02. Format standard ; contrôle par desk/directeur/bibliotheque.py.
+# `effet_attendu_R` et `effet_attendu` sont des ESTIMATIONS DE CLAUDE (ordre de grandeur), pas des résultats publiés ;
+# les résultats publiés sont dans sources.toml. Aucune hypothèse n'est lancée parce qu'une publication existe :
+# toute candidate passe d'abord par V2 (préfiltre), puis par un pré-enregistrement, dans le mode autorisé.
+# statut : candidate | rejetee_avant_experience | testee | exclue
+
+[[hypothese]]
+id = "HYP-001"
+titre = "Dérive avant les annonces du FOMC"
+famille = "annonce_fomc"
+mecanisme_cle = "prime de risque avant une nouvelle de politique monétaire"
+categorie = "annonces"
+sources = ["S01"]
+sources_contraires = ["S03", "S04"]
+mecanisme = "Prime exigée pour porter le risque d'une annonce monétaire imminente (Lucca & Moench)."
+limites_etude = "Échantillon 1994-2011 ; deux études indépendantes (S03, S04) montrent l'affaiblissement après 2011 puis la disparition après 2015."
+transposabilite = "S&P (ES) et Nasdaq (NQ) en futures ; mais la fenêtre originale de 24 h traverse la pause 16:45-18:00 interdite chez Lucid."
+marches_candidats = ["ES", "NQ"]
+horizon = "une séance"
+fenetre = "18:00 la veille → 13:55 le jour de l'annonce (seule partie compatible avec une séance Lucid)"
+effet_attendu = "Avant 2011 ~0,5 % par réunion (S04) ; après 2015 proche de zéro (S03). En unité « mouvement habituel de la fenêtre » : ~0,5 R avant, ~0 après."
+effet_attendu_R = 0.05
+justification = "Mécanisme publié dans une grande revue ; mais la période de construction (2015-2019) est précisément celle où l'effet a disparu."
+contre_hypothese = "La dérive était une rémunération d'incertitude qui a disparu avec la communication de la Fed (S03) : aucun effet en 2015-2019."
+invalidation = "Espérance ≤ 0 sur la fenêtre compatible Lucid ; ou effet détectable minimal > effet plausible."
+lucid_compatible = true
+lucid_note = "Seulement la sous-fenêtre 18:00 → 13:55 ; la fenêtre publiée de 24 h ne l'est pas."
+observations = { exploration = 40, construction = 40 }
+variantes_prevues = 1
+donnees = "gratuites (NQ, ES proxies) + calendrier FOMC (labo/calendriers/fomc.toml)"
+statut = "rejetee_avant_experience"
+raison_statut = "Puissance insuffisante (≈ 40 réunions en construction : effet détectable ≈ 0,4 R, bien au-dessus de l'effet plausible) ET disparition documentée après 2015 (S03) exactement sur notre période de construction."
+v2 = "non lancé : rejet avant V2 par la puissance (40 observations)"
+
+[[hypothese]]
+id = "HYP-002"
+titre = "Prime des semaines paires du cycle FOMC"
+famille = "cycle_fomc"
+mecanisme_cle = "prime pour les nouvelles de la Fed selon le cycle FOMC"
+categorie = "annonces"
+sources = ["S02"]
+sources_contraires = []
+mecanisme = "Les nouvelles de la Fed (discours, minutes, réunions informelles) arrivent surtout les semaines paires du cycle ; la prime des actions y est concentrée (Cieslak, Morse & Vissing-Jorgensen)."
+limites_etude = "Échantillon depuis 1994 jusqu'à la fin de la période étudiée ; pas de réplication indépendante récupérée ici ; on ne sait pas si l'effet survit après 2015 (comme le pré-FOMC, il pourrait s'être affaibli)."
+transposabilite = "ES et NQ ; tenue d'une séance à la fois (18:00 → 16:40) les jours des semaines paires, comparée aux semaines impaires : la comparaison paires - impaires neutralise la hausse générale des actions."
+marches_candidats = ["ES", "NQ"]
+horizon = "une séance"
+fenetre = "séance entière 18:00 → 16:40, jours des semaines 0, 2, 4, 6 du cycle (contrôle : semaines impaires)"
+effet_attendu = "Estimation Claude : quelques points de base par jour d'écart paires - impaires, soit ~0,05-0,1 R par séance."
+effet_attendu_R = 0.08
+justification = "Mécanisme différent de toutes les familles testées (calendrier monétaire, pas de prix passés) ; beaucoup d'observations ; tenue longue = coûts faibles en R."
+contre_hypothese = "Effet propre à 1994-2016, affaibli comme le pré-FOMC ; ou simple reflet de la hausse des marchés les semaines paires d'une période haussière."
+invalidation = "Écart paires - impaires ≤ 0 avant frais (niveau 1) ; ou non rentable après frais (niveau 2)."
+lucid_compatible = true
+lucid_note = "Une séance à la fois, à plat avant 16:45."
+observations = { exploration = 600, construction = 600 }
+variantes_prevues = 2
+donnees = "gratuites (NQ, ES proxies) + calendrier FOMC"
+statut = "candidate"
+raison_statut = "Mécanisme distinct, données disponibles, beaucoup d'observations ; à coder (famille cycle_fomc) puis V2."
+v2 = "V2 obligatoire : à faire après codage de la famille"
+
+[[hypothese]]
+id = "HYP-003"
+titre = "Prime des jours d'annonces macro programmées"
+famille = "jours_annonces"
+mecanisme_cle = "prime de risque macroéconomique les jours d'annonce"
+categorie = "annonces"
+sources = ["S13"]
+sources_contraires = []
+mecanisme = "Les investisseurs exigent une prime pour porter le risque macroéconomique les jours où des chiffres importants sont publiés (Savor & Wilson)."
+limites_etude = "Rendements journaliers 1958-2009 ; effet moyen modeste par jour (~10 pb d'écart) ; récence non vérifiée."
+transposabilite = "ES, NQ en futures, séance entière les jours d'annonce (CPI, emploi, FOMC) contre les autres jours."
+marches_candidats = ["ES", "NQ"]
+horizon = "une séance"
+fenetre = "séance 18:00 → 16:40 les jours d'annonce programmée"
+effet_attendu = "Publié : ~10 pb d'écart par jour (S13) ; estimation Claude : ~0,1 R."
+effet_attendu_R = 0.10
+justification = "Mécanisme macro distinct ; tenue longue."
+contre_hypothese = "Écart trop faible pour être mesuré en 5 ans ; ou disparu."
+invalidation = "Écart jours d'annonce - autres jours ≤ 0 avant frais."
+lucid_compatible = true
+lucid_note = "Une séance à la fois ; les annonces sont autorisées chez Lucid (FAQ)."
+observations = { exploration = 150, construction = 150 }
+variantes_prevues = 1
+donnees = "gratuites + calendrier des publications (BLS, FOMC) à constituer depuis des sources officielles"
+statut = "candidate"
+raison_statut = "Pertinente mais puissance probablement faible (~150 jours) : V2 tranchera."
+v2 = "V2 obligatoire : à faire après codage de la famille et du calendrier"
+
+[[hypothese]]
+id = "HYP-004"
+titre = "Tournant du mois (besoins de liquidité de fin de mois)"
+famille = "tournant_mois"
+mecanisme_cle = "besoins de liquidité et flux autour de la fin de mois"
+categorie = "calendrier"
+sources = ["S16", "S17", "S11"]
+sources_contraires = []
+mecanisme = "Les besoins de liquidité institutionnels de fin de mois pèsent sur les prix avant les dates de paiement, puis se relâchent (Etula et al.) ; rendements concentrés au tournant du mois (Lakonishok & Smidt ; McConnell & Xu)."
+limites_etude = "Études sur données journalières ; amplitude récente non vérifiée ; la recherche quant H5 (rééquilibrage de fin de mois, QQQ/TLT) a été rejetée : mécanisme voisin, test différent."
+transposabilite = "ES, NQ (et l'or, l'euro en contrôle) : séances du dernier jour ouvré et des 3 premiers du mois, contre les autres séances."
+marches_candidats = ["ES", "NQ"]
+horizon = "une séance"
+fenetre = "séance 18:00 → 16:40, jours J-1 à J+3 du tournant du mois"
+effet_attendu = "Estimation Claude : ~0,05-0,15 R par séance d'écart tournant - reste."
+effet_attendu_R = 0.08
+justification = "Effet ancien, international (S17), avec un mécanisme récent documenté (S11) ; tenue longue."
+contre_hypothese = "Effet arbitré depuis sa publication ; ou reflet de la hausse générale."
+invalidation = "Écart tournant - reste ≤ 0 avant frais."
+lucid_compatible = true
+lucid_note = "Une séance à la fois."
+observations = { exploration = 240, construction = 240 }
+variantes_prevues = 2
+donnees = "gratuites (NQ, ES proxies)"
+statut = "candidate"
+raison_statut = "Mécanisme distinct des familles testées ; voisinage avec H5 (quant, rejetée) déclaré."
+v2 = "V2 obligatoire : à faire après codage de la famille"
+voisins_connus = ["quant H5 : rééquilibrage de fin de mois (QQQ/TLT journalier), rejetée"]
+
+[[hypothese]]
+id = "HYP-005"
+titre = "Mise ajustée à la volatilité"
+famille = "levier_volatilite"
+mecanisme_cle = "volatilité prévisible, rendement non proportionnel"
+categorie = "volatilite"
+sources = ["S12"]
+sources_contraires = []
+mecanisme = "La volatilité se prévoit mais le rendement attendu n'augmente pas autant : réduire la mise quand elle est haute améliore le Sharpe (Moreira & Muir)."
+limites_etude = "Horizons mensuels ; ce n'est pas un signal de direction."
+transposabilite = "Ne crée pas d'avantage : sert au niveau 3 (cycle prop firm) d'une stratégie DÉJÀ validée."
+marches_candidats = []
+horizon = "—"
+fenetre = "—"
+effet_attendu = "Pas d'effet de direction."
+effet_attendu_R = 0.0
+justification = "Levier de gestion du risque prop, pas une hypothèse de marché."
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = true
+lucid_note = "—"
+observations = { exploration = 0, construction = 0 }
+variantes_prevues = 0
+donnees = "—"
+statut = "exclue"
+raison_statut = "Pas un phénomène directionnel : réservée au niveau 3 d'une stratégie validée (ROADMAP T7)."
+v2 = "non applicable"
+
+[[hypothese]]
+id = "HYP-006"
+titre = "Momentum de séries temporelles (1 à 12 mois)"
+famille = "tsmom"
+mecanisme_cle = "sous-réaction puis sur-réaction sur des mois"
+categorie = "momentum"
+sources = ["S19"]
+sources_contraires = []
+mecanisme = "Sous-réaction initiale et sur-réaction retardée (Moskowitz, Ooi & Pedersen)."
+limites_etude = "Horizons de 1 à 12 mois."
+transposabilite = "Impossible chez Lucid : aucune position ne peut être gardée la nuit d'une séance à l'autre."
+marches_candidats = []
+horizon = "mois"
+fenetre = "—"
+effet_attendu = "—"
+effet_attendu_R = 0.0
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = false
+lucid_note = "Position à plat avant 16:45 chaque jour : incompatible."
+observations = { exploration = 0, construction = 0 }
+variantes_prevues = 0
+donnees = "—"
+statut = "exclue"
+raison_statut = "Incompatible avec les règles Lucid."
+v2 = "non applicable"
+
+[[hypothese]]
+id = "HYP-007"
+titre = "Avance d'un marché sur l'autre (découverte des prix sur les E-mini)"
+famille = "avance_intermarche"
+mecanisme_cle = "découverte des prix sur le marché le plus liquide"
+categorie = "intermarche"
+sources = ["S15"]
+sources_contraires = []
+mecanisme = "L'essentiel de la découverte des prix des indices a lieu sur les E-mini (Hasbrouck)."
+limites_etude = "L'avance se mesure en secondes ou moins."
+transposabilite = "Inaccessible avec la latence d'un particulier et des barres d'une minute."
+marches_candidats = []
+horizon = "secondes"
+fenetre = "—"
+effet_attendu = "—"
+effet_attendu_R = 0.0
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = false
+lucid_note = "Proche du HFT, interdit chez Lucid."
+observations = { exploration = 0, construction = 0 }
+variantes_prevues = 0
+donnees = "—"
+statut = "exclue"
+raison_statut = "Latence et règles Lucid (HFT interdit)."
+v2 = "non applicable"
+
+[[hypothese]]
+id = "HYP-008"
+titre = "Dérive après une annonce macro (sauts de prix)"
+famille = "post_annonce"
+mecanisme_cle = "ajustement des prix après une surprise macro"
+categorie = "annonces"
+sources = ["S14", "S18"]
+sources_contraires = ["S14"]
+mecanisme = "Les surprises produisent des sauts quasi immédiats (S14) ; sur les Treasuries, l'ajustement se fait en deux temps, avec volatilité et écarts larges prolongés (S18)."
+limites_etude = "S14 : devises 1992-1998 ; S18 : marché au comptant des Treasuries. Aucun des deux ne rapporte une DÉRIVE de direction exploitable après le saut."
+transposabilite = "Le saut est instantané (inaccessible) ; la seconde phase est surtout de la volatilité, pas une direction. Utile pour le modèle de COÛTS (écarts larges autour des annonces)."
+marches_candidats = []
+horizon = "minutes"
+fenetre = "—"
+effet_attendu = "Pas de direction documentée."
+effet_attendu_R = 0.0
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = true
+lucid_note = "—"
+observations = { exploration = 0, construction = 0 }
+variantes_prevues = 0
+donnees = "—"
+statut = "exclue"
+raison_statut = "Les sources décrivent un ajustement rapide et de la volatilité, pas une dérive directionnelle : pas d'hypothèse directionnelle testable. Information gardée pour le modèle de coûts."
+v2 = "non applicable"
+
+[[hypothese]]
+id = "HYP-009"
+titre = "Dérive de nuit des indices"
+famille = "nuit"
+mecanisme_cle = "rémunération du portage des déséquilibres la nuit"
+categorie = "intersession"
+sources = ["S05"]
+sources_contraires = []
+mecanisme = "Rendement gagné la nuit par les indices (Boyarchenko et al.)."
+limites_etude = "Résumé non récupéré automatiquement."
+transposabilite = "Testée sur NQ, ES."
+marches_candidats = ["NQ", "ES"]
+horizon = "heures"
+fenetre = "nuit"
+effet_attendu = "Mesuré (D3) : +0,19 R avant frais."
+effet_attendu_R = 0.19
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = true
+lucid_note = "—"
+observations = { exploration = 1000, construction = 1250 }
+variantes_prevues = 9
+donnees = "gratuites"
+statut = "testee"
+raison_statut = "D3 : phénomène détecté, stratégie rejetée par les coûts ; archivée sur NQ, ES."
+v2 = "rétro-test : à lancer (sauf fenêtres courtes)"
+
+[[hypothese]]
+id = "HYP-010"
+titre = "Momentum de fin de séance"
+famille = "momentum"
+mecanisme_cle = "couverture du gamma négatif en fin de séance"
+categorie = "momentum"
+sources = ["S06", "S07"]
+sources_contraires = []
+mecanisme = "Couverture des teneurs de marché vendeurs d'options."
+limites_etude = "—"
+transposabilite = "Testée sur ES, or, euro (D5) ; rejetée avant sur NQ (I002, quant)."
+marches_candidats = ["ES", "GC", "6E"]
+horizon = "30 min"
+fenetre = "15:30 → 16:00"
+effet_attendu = "Mesuré (D5) : +0,20 R avant frais en régime agité."
+effet_attendu_R = 0.20
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = true
+lucid_note = "—"
+observations = { exploration = 1250, construction = 1250 }
+variantes_prevues = 9
+donnees = "gratuites"
+statut = "testee"
+raison_statut = "D5 : phénomène détecté en régime agité, stratégie rejetée (coûts) ; V2 l'aurait écartée."
+v2 = "rétro-test : irréaliste"
+
+[[hypothese]]
+id = "HYP-011"
+titre = "Retour après excès (fourniture de liquidité)"
+famille = "retour"
+mecanisme_cle = "prime de fourniture de liquidité après un excès"
+categorie = "reversal"
+sources = ["S08"]
+sources_contraires = []
+mecanisme = "Prime de liquidité, plus forte quand la volatilité est haute."
+limites_etude = "Étude sur actions individuelles."
+transposabilite = "Testée sur ES, or, euro (D4) ; rejetée avant sur NQ (I006-I012)."
+marches_candidats = ["ES", "GC", "6E"]
+horizon = "heures"
+fenetre = "11:00 → 15:55"
+effet_attendu = "Mesuré (D4) : non détecté."
+effet_attendu_R = 0.0
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = true
+lucid_note = "—"
+observations = { exploration = 300, construction = 300 }
+variantes_prevues = 9
+donnees = "gratuites"
+statut = "testee"
+raison_statut = "D4 : phénomène non détecté ; archivée."
+v2 = "rétro-test : à lancer, en partie sous-puissante"
+
+[[hypothese]]
+id = "HYP-012"
+titre = "Périodicité intrajournalière"
+famille = "periodicite"
+mecanisme_cle = "flux récurrents à heure fixe"
+categorie = "microstructure"
+sources = ["S09", "S20"]
+sources_contraires = []
+mecanisme = "Rééquilibrages peu fréquents et flux à heure fixe."
+limites_etude = "Actions individuelles (S09) ; modèle théorique (S20)."
+transposabilite = "Testée sur NQ, ES, or, euro (D2)."
+marches_candidats = ["NQ", "ES", "GC", "6E"]
+horizon = "30 min"
+fenetre = "tranches de 30 min"
+effet_attendu = "Mesuré (D2) : ≈ 0 même avant frais."
+effet_attendu_R = 0.0
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = true
+lucid_note = "—"
+observations = { exploration = 1250, construction = 1250 }
+variantes_prevues = 9
+donnees = "gratuites"
+statut = "testee"
+raison_statut = "D2 : rejetée ; archivée."
+v2 = "non applicable (avant V2)"
+
+[[hypothese]]
+id = "HYP-013"
+titre = "Nuit contre jour au niveau des entreprises (« tug of war »)"
+famille = "nuit_jour_transversal"
+mecanisme_cle = "clientèles différentes la nuit et le jour"
+categorie = "intersession"
+sources = ["S10"]
+sources_contraires = []
+mecanisme = "Clientèles d'investisseurs différentes la nuit et le jour (Lou, Polk & Skouras)."
+limites_etude = "Étude transversale sur actions individuelles."
+transposabilite = "Faible : nos marchés sont des indices, pas un univers d'actions ; la composante de nuit des indices est déjà couverte par HYP-009."
+marches_candidats = []
+horizon = "jours"
+fenetre = "—"
+effet_attendu = "—"
+effet_attendu_R = 0.0
+justification = "—"
+contre_hypothese = "—"
+invalidation = "—"
+lucid_compatible = false
+lucid_note = "Demande de garder des positions d'une séance à l'autre."
+observations = { exploration = 0, construction = 0 }
+variantes_prevues = 0
+donnees = "—"
+statut = "exclue"
+raison_statut = "Non transposable à des futures d'indices ; doublon partiel de HYP-009."
+v2 = "non applicable"

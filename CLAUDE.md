@@ -24,6 +24,8 @@ protégées préservées. Trois validations distinctes : (1) phénomène statist
   de résultats ou de lignes.
 - Contrôle E0 avant tout usage d'un nouveau jeu de données : horloge (`marches.verifie_horloge`), séances complètes.
 
+- Bibliothèque : aucune référence de mémoire ; DOI vérifié par API avant d'entrer (docs/BIBLIOTHEQUE.md).
+
 ## Règles de sécurité
 - Aucun ordre réel, aucun compte de trading réel sans accord explicite de Gabin.
 - Ne rien acheter, ne créer aucun compte externe.

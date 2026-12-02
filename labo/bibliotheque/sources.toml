@@ -1,0 +1,166 @@
+# Sources de la bibliothèque d'hypothèses. Chaque entrée a été VÉRIFIÉE le 2026-12-02 par API publique :
+# Crossref (année, revue, volume, pages) et OpenAlex / Semantic Scholar (titre, auteurs, résumé).
+# `resultat_publie` résume EN NOS MOTS le résumé de l'article (ou d'une réplication, précisée) ; ce n'est jamais une
+# interprétation de Claude. Quand aucun résumé n'a pu être récupéré, c'est écrit et rien n'est affirmé.
+# Deux DOI proposés de mémoire étaient FAUX (10.1093/rfs/hhz041, 10.1111/0022-1082.00171) : corrigés ci-dessous.
+
+[S01]
+titre = "The Pre-FOMC Announcement Drift"
+auteurs = "David O. Lucca, Emanuel Moench"
+annee = 2015
+revue = "The Journal of Finance, 70, 329-371"
+doi = "10.1111/jofi.12196"
+comite = true
+resultat_publie = "Résumé non récupéré automatiquement. D'après S03 et S04 (qui le citent) : rendements excédentaires élevés des actions américaines dans les 24 h précédant les FOMC programmés, 1994-2011."
+[S02]
+titre = "Stock Returns over the FOMC Cycle"
+auteurs = "Anna Cieslak, Adair Morse, Annette Vissing-Jorgensen"
+annee = 2019
+revue = "The Journal of Finance, 74, 2201-2248"
+doi = "10.1111/jofi.12818"
+comite = true
+resultat_publie = "Depuis 1994, la prime des actions américaines est gagnée entièrement les semaines 0, 2, 4 et 6 du cycle du FOMC (semaine 0 = la veille d'une annonce) ; interprétée comme une prime pour les nouvelles venant de la Fed (résumé de la version document de travail)."
+[S03]
+titre = "The Disappearing Pre-FOMC Announcement Drift"
+auteurs = "Alexander Kurov, Marketa Halova Wolfe, Thomas Gilbert"
+annee = 2021
+revue = "Finance Research Letters, 40, 101781"
+doi = "10.1016/j.frl.2020.101781"
+comite = true
+resultat_publie = "Échantillon étendu à décembre 2019 : la dérive pré-FOMC a pratiquement disparu après 2015, avec ou sans conférence de presse ; explication avancée : moins d'incertitude."
+[S04]
+titre = "The Pre-FOMC Announcement Drift: An Empirical Analysis"
+auteurs = "Arik Ben Dor, Carlo Rosa"
+annee = 2019
+revue = "The Journal of Fixed Income, 28(4), 60-72"
+doi = "10.3905/jfi.2019.28.4.060"
+comite = true
+resultat_publie = "Le rendement des actions dans la fenêtre pré-FOMC passe d'environ 0,5 % par réunion à environ 0,1 % après 2011 et n'est plus significatif ; pas d'effet sur les obligations nominales américaines."
+[S05]
+titre = "The Overnight Drift"
+auteurs = "Nina Boyarchenko, Lars Christian Larsen, Paul Whelan"
+annee = 2023
+revue = "The Review of Financial Studies, 36, 3502-3547"
+doi = "10.1093/rfs/hhad020"
+comite = true
+resultat_publie = "Résumé non récupéré automatiquement : aucun résultat n'est affirmé ici. Mesure du laboratoire (D3) : phénomène de nuit détecté sur NQ/ES 2015-2019."
+[S06]
+titre = "Market intraday momentum"
+auteurs = "Lei Gao, Yufeng Han, Sophia Zhengzi Li, Guofu Zhou"
+annee = 2018
+revue = "Journal of Financial Economics, 129, 394-414"
+doi = "10.1016/j.jfineco.2018.05.009"
+comite = true
+resultat_publie = "ETF S&P 500, 1993-2013 : le rendement de la première demi-heure prédit celui de la dernière ; plus fort les jours volatils, à fort volume, de récession et d'annonces macro ; aussi sur 10 ETF et 2 futures d'indices."
+[S07]
+titre = "Hedging demand and market intraday momentum"
+auteurs = "Guido Baltussen, Zhi Da, Sten Lammers, Martin P.E. Martens"
+annee = 2021
+revue = "Journal of Financial Economics, 142, 377-403"
+doi = "10.1016/j.jfineco.2021.04.029"
+comite = true
+resultat_publie = "Plus de 60 futures (actions, obligations, matières premières, devises), 1974-2020 : le rendement des 30 dernières minutes est prédit positivement par le reste de la journée ; l'effet se retourne les jours suivants ; lien avec la couverture du gamma négatif."
+[S08]
+titre = "Evaporating Liquidity"
+auteurs = "Stefan Nagel"
+annee = 2012
+revue = "Review of Financial Studies, 25, 2005-2039"
+doi = "10.1093/rfs/hhs066"
+comite = true
+resultat_publie = "Les rendements des stratégies de retournement à court terme (fourniture de liquidité) sont très prévisibles par le VIX et culminent en période de crise."
+[S09]
+titre = "Intraday Patterns in the Cross-section of Stock Returns"
+auteurs = "Steven L. Heston, Robert A. Korajczyk, Ronnie Sadka"
+annee = 2010
+revue = "The Journal of Finance, 65, 1369-1407"
+doi = "10.1111/j.1540-6261.2010.01573.x"
+comite = true
+resultat_publie = "Actions individuelles : continuation des rendements par demi-heure à des intervalles multiples d'une journée, sur au moins 40 jours ; retournement court dû à des déséquilibres de liquidité de moins d'une heure."
+[S10]
+titre = "A tug of war: Overnight versus intraday expected returns"
+auteurs = "Dong Lou, Christopher Polk, Spyros Skouras"
+annee = 2019
+revue = "Journal of Financial Economics, 134, 192-213"
+doi = "10.1016/j.jfineco.2019.03.011"
+comite = true
+resultat_publie = "Au niveau des entreprises : continuation des composantes de nuit et de jour, et retournement entre elles ; les profits de 14 stratégies sont gagnés entièrement la nuit ou entièrement le jour."
+[S11]
+titre = "Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs"
+auteurs = "Erkko Etula, Kalle Rinne, Matti Suominen, Lauri Vaittinen"
+annee = 2020
+revue = "The Review of Financial Studies, 33, 75-111"
+doi = "10.1093/rfs/hhz054"
+comite = true
+resultat_publie = "Le cycle mensuel des paiements crée des motifs systématiques sur les marchés liquides : hausses temporaires du coût du capital (dette et actions) aux dates de besoins de liquidité de fin de mois ; rôle des institutions ; limites à l'arbitrage."
+[S12]
+titre = "Volatility-Managed Portfolios"
+auteurs = "Alan Moreira, Tyler Muir"
+annee = 2017
+revue = "The Journal of Finance, 72, 1611-1644"
+doi = "10.1111/jofi.12513"
+comite = true
+resultat_publie = "Des portefeuilles qui prennent moins de risque quand la volatilité est haute obtiennent des alphas et des ratios de Sharpe plus élevés, pour le marché et plusieurs facteurs."
+[S13]
+titre = "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements"
+auteurs = "Pavel Savor, Mungo Wilson"
+annee = 2013
+revue = "Journal of Financial and Quantitative Analysis, 48, 343-375"
+doi = "10.1017/S002210901300015X"
+comite = true
+resultat_publie = "1958-2009 : rendement excédentaire moyen de 11,4 pb les jours d'annonces macro programmées (inflation, chômage, taux) contre 1,1 pb les autres jours ; plus de 60 % de la prime annuelle gagnée ces jours-là."
+[S14]
+titre = "Micro Effects of Macro Announcements: Real-Time Price Discovery in Foreign Exchange"
+auteurs = "Torben G. Andersen, Tim Bollerslev, Francis X. Diebold, Clara Vega"
+annee = 2003
+revue = "American Economic Review, 93, 38-62"
+doi = "10.1257/000282803321455151"
+comite = true
+resultat_publie = "Les surprises des annonces produisent des sauts quasi immédiats des taux de change ; réaction asymétrique (les mauvaises nouvelles pèsent plus)."
+[S15]
+titre = "Intraday Price Formation in U.S. Equity Index Markets"
+auteurs = "Joel Hasbrouck"
+annee = 2003
+revue = "The Journal of Finance, 58, 2375-2400"
+doi = "10.1046/j.1540-6261.2003.00609.x"
+comite = true
+resultat_publie = "Pour le S&P 500 et le Nasdaq-100, l'essentiel de la découverte des prix a lieu sur les E-mini."
+[S16]
+titre = "Are Seasonal Anomalies Real? A Ninety-Year Perspective"
+auteurs = "Josef Lakonishok, Seymour Smidt"
+annee = 1988
+revue = "Review of Financial Studies, 1, 403-425"
+doi = "10.1093/rfs/1.4.403"
+comite = true
+resultat_publie = "90 ans du Dow Jones : rendements anormaux persistants autour du tournant de la semaine, du mois, de l'année et des jours fériés."
+[S17]
+titre = "Equity Returns at the Turn of the Month"
+auteurs = "John J. McConnell, Wei Xu"
+annee = 2008
+revue = "Financial Analysts Journal, 64(2), 49-64"
+doi = "10.2469/faj.v64.n2.11"
+comite = true
+resultat_publie = "1926-2005 : en moyenne, le risque de marché n'a été rémunéré qu'au tournant du mois ; présent dans 31 pays sur 35 ; non expliqué par la pression acheteuse de fin de mois."
+[S18]
+titre = "Price Formation and Liquidity in the U.S. Treasury Market: The Response to Public Information"
+auteurs = "Michael J. Fleming, Eli M. Remolona"
+annee = 1999
+revue = "The Journal of Finance, 54, 1901-1915"
+doi = "10.1111/0022-1082.00172"
+comite = true
+resultat_publie = "Après une annonce macro, ajustement en deux temps : saut de prix quasi instantané et écart achat/vente qui s'élargit fortement, puis volume et volatilité élevés et écarts modérément larges pendant une période prolongée."
+[S19]
+titre = "Time Series Momentum"
+auteurs = "Tobias J. Moskowitz, Yao Hua Ooi, Lasse Heje Pedersen"
+annee = 2012
+revue = "Journal of Financial Economics, 104, 228-250"
+doi = "10.1016/j.jfineco.2011.11.003"
+comite = true
+resultat_publie = "58 futures : persistance des rendements de 1 à 12 mois, qui se retourne en partie à plus long terme."
+[S20]
+titre = "Infrequent Rebalancing, Return Autocorrelation, and Seasonality"
+auteurs = "Vincent Bogousslavsky"
+annee = 2016
+revue = "The Journal of Finance, 71, 2967-3006"
+doi = "10.1111/jofi.12436"
+comite = true
+resultat_publie = "Un modèle de rééquilibrage peu fréquent explique des autocorrélations intrajournalières et des saisonnalités des rendements (modèle théorique + preuves empiriques)."

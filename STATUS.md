@@ -1,6 +1,6 @@
 # STATUS — 2026-12-02
 
-Branche de travail : `labo` (locale, rien poussé). Tests : 91 verts. Registre : 3 lignes, chaîne intacte.
+Branche de travail : `labo` (locale, rien poussé). Tests : 96 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
 - Laboratoire en place : pré-enregistrement figé, garde des périodes, registre chaîné, portes déterministes,
@@ -39,9 +39,13 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 91 verts. Registre :
   indicateurs de qualité et modes d'autonomie en place (labo/mode.toml = autonome_encadre, autorisé le 2 déc).
 - Protocole du test d'autonomie de 4 semaines prêt (docs/RESEARCH-DIRECTOR.md), NON lancé.
 
+- RD2 : bibliothèque (labo/bibliotheque/INDEX.md) : 20 sources vérifiées, 13 hypothèses (3 candidates, 1 rejetée avant
+  expérience : pré-FOMC, 4 testées, 5 exclues). Limite : pour les 3 candidates, l'effet attendu est sous l'effet détectable
+  avec 5 ans de données gratuites.
+
 ## Prochaine tâche
-RD2 : bibliothèque d'hypothèses sourcées (labo/hypotheses.toml), en commençant par les questions Q1 de la base de
-connaissances (même mécanisme, plus d'amplitude) et la dérive pré-FOMC limitée à une séance Lucid.
+RD2b : coder la famille cycle_fomc (HYP-002, priorité 1) avec son test anti-futur, puis la passer par V2.
+Aucune expérience sans V2 et sans le mode autorisé.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.

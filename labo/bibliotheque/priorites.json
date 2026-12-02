@@ -1,0 +1,49 @@
+[
+ {
+  "id": "HYP-002",
+  "titre": "Prime des semaines paires du cycle FOMC",
+  "score": 4,
+  "detail": [
+   "+1 effet attendu ≥ moitié de l'effet détectable",
+   "+1 source à comité de lecture",
+   "+1 tenue longue (coûts faibles en R)",
+   "+1 données gratuites disponibles"
+  ],
+  "effet_attendu_R": 0.08,
+  "effet_detectable_R": 0.155,
+  "doublons": [],
+  "etape_suivante": "V2 obligatoire : à faire après codage de la famille"
+ },
+ {
+  "id": "HYP-003",
+  "titre": "Prime des jours d'annonces macro programmées",
+  "score": 3,
+  "detail": [
+   "+1 source à comité de lecture",
+   "+1 tenue longue (coûts faibles en R)",
+   "+1 données gratuites disponibles"
+  ],
+  "effet_attendu_R": 0.1,
+  "effet_detectable_R": 0.277,
+  "doublons": [],
+  "etape_suivante": "V2 obligatoire : à faire après codage de la famille et du calendrier"
+ },
+ {
+  "id": "HYP-004",
+  "titre": "Tournant du mois (besoins de liquidité de fin de mois)",
+  "score": 3,
+  "detail": [
+   "+1 source à comité de lecture",
+   "+1 plusieurs sources concordantes",
+   "+1 tenue longue (coûts faibles en R)",
+   "+1 données gratuites disponibles",
+   "-1 voisin connu rejeté"
+  ],
+  "effet_attendu_R": 0.08,
+  "effet_detectable_R": 0.245,
+  "doublons": [
+   "voisin connu : quant H5 : rééquilibrage de fin de mois (QQQ/TLT journalier), rejetée"
+  ],
+  "etape_suivante": "V2 obligatoire : à faire après codage de la famille"
+ }
+]
