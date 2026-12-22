@@ -3,40 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prop Desk · l'agence qui construit un bot pour les challenges</title>
-<meta name="description" content="Une mini-agence d'agents IA qui cherche, teste et rejette des stratégies de trading sur 16 ans de Nasdaq à la minute, puis règle un bot sur les règles des prop firms (FTMO, Topstep, Tradeify).">
-<meta name="theme-color" content="#000000">
+<title>Prop Desk · laboratoire de recherche en trading</title>
+<meta name="description" content="Un laboratoire qui teste des idées de trading avec des règles écrites d'avance. 38 essais comptés, aucun avantage validé, tout est affiché.">
+<meta name="theme-color" content="#020203">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="labo.css">
+<script>if (/^#(monchallenge|bot|challenges)$/.test(location.hash) && /^(127\.|localhost)/.test(location.hostname)) location.replace("ancien.html" + location.hash);</script>
 </head>
-<body>
-<header class="barre">
-  <span class="marque">PROP DESK</span>
-  <span class="section" id="section">Comprendre</span>
-  <span class="meta"><span class="point" aria-hidden="true"></span><span id="maj">—</span></span>
-  <span class="meta cache-mobile" id="metas"></span>
-  <span class="espace"></span>
-  <nav class="onglets" aria-label="Sections">
-    <a href="#comprendre" data-code="CMP"><kbd>CMP</kbd>Comprendre</a>
-    <a href="#agence" data-code="AGC"><kbd>AGC</kbd>Agence</a>
-    <a href="#challenges" data-code="CHL"><kbd>CHL</kbd>Challenges</a>
-    <a href="#bot" data-code="BOT"><kbd>BOT</kbd>Bot</a>
-    <a href="#methode" data-code="MET"><kbd>MET</kbd>Méthode</a>
-    <a href="#monchallenge" data-code="MCH" class="mc"><kbd>MCH</kbd>Mon challenge</a>
-  </nav>
-  <label class="cmd" title="Tapez un code (AGC, BOT…), une idée (I007) ou une firme (FTMO)"><span class="invite">&gt;</span><input id="cmd" placeholder="code, I007, FTMO" autocomplete="off" spellcheck="false" aria-label="Barre de commande"><kbd>GO</kbd></label>
-  <span class="horloge cache-mobile" id="horloge"></span>
+<body data-vue="labo">
+<header class="tete">
+  <a class="marque" href="#labo">Prop Desk</a>
+  <span class="etat">0 avantage validé</span>
+  <dl class="chiffres" id="chiffres"></dl>
 </header>
-<div class="bandeau" aria-hidden="true"><span class="etiquette">DESK</span><div class="fenetre"><div class="piste" id="bandeau"></div></div></div>
+<nav class="onglets" aria-label="Postes du laboratoire">
+  <a href="#labo">Labo</a><a href="#agents">Agents</a><a href="#essais">Essais</a><a href="#idees">Idées</a><a href="#marches">Marchés</a><a href="#prop">Prop firm</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a>
+</nav>
+<section class="fiche"><div><span>Question</span><h1 id="titre"></h1></div><div><span>Réponse à ce jour</span><p id="chapo"></p></div><div><span>Preuve</span><p id="preuve"></p></div></section>
+<div class="paillasse">
+  <aside class="rail" id="gauche"></aside>
+  <section class="scene" id="scene" aria-label="Instrument animé">
+    <canvas id="toile" aria-hidden="true"></canvas>
+    <div class="reperes" id="reperes" aria-hidden="true"></div>
+    <svg class="lien" id="lien" aria-hidden="true"><line/></svg>
+    <span class="mire" id="mire" aria-hidden="true"></span>
+    <div class="note" id="note" aria-hidden="true"></div>
+    <div class="coup" id="coup" aria-hidden="true"></div>
+    <div class="commandes" id="commandes"><input type="range" id="temps" min="0" max="19" value="0" aria-label="Étape du rejeu"><button id="precedent">Précédent</button><button id="auto" aria-pressed="true">Pause</button><button id="suivant" class="plein">Suivant</button></div>
+  </section>
+  <aside class="rail" id="droite"></aside>
+</div>
+<div class="bande" id="bande"></div>
 <main id="page"><p class="vide">Chargement…</p></main>
-<footer class="sources" id="sources"></footer>
-<aside class="fiche" id="fiche" aria-hidden="true"><button class="fermer" aria-label="Fermer">×</button><div id="fiche-corps"></div></aside>
-<div class="voile" id="voile"></div>
-<div class="bulle" id="bulle" hidden></div>
-<script src="moteur.js"></script>
-<script src="app.js"></script>
-<script src="monchallenge.js"></script>
+<footer id="pied"></footer>
+<script type="module" src="labo.js"></script>
 </body>
 </html>

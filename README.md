@@ -2,9 +2,27 @@
 
 **Un laboratoire de recherche qui cherche, teste et surtout rejette des stratégies de trading intraday, puis mesure ce que vaut chaque challenge de prop firm, règles exactes comprises. Le bot reste en papier tant qu'aucune stratégie n'a passé tout le protocole.**
 
-Page du projet : https://prop-desk-drab.vercel.app (version du 1er décembre 2026, chiffres FTMO antérieurs à l'audit ci-dessous)
+Page du projet : https://prop-desk-drab.vercel.app. Le code de la page est dans [`web/`](web/) ; la version de ce dépôt peut être en avance sur celle en ligne.
 
 Des agents Claude proposent et critiquent des hypothèses. Du code Python déterministe teste et décide. Aucun agent ne peut changer un verdict ni passer un ordre.
+
+## État au 22 décembre 2026
+
+- **38 essais comptés, 0 avantage validé.** 7 montrent un effet réel avant frais, aucun ne passe le seuil après frais.
+- **Trois équipes d'agents** (Engineering, Quant, Validation) travaillent séparément sous un coordinateur, puis se contredisent. Ce sont des agents distincts du même modèle, pas des auditeurs indépendants.
+- **Juge final** (budget d'erreur de 5 % pour toute la vie du projet, Deflated Sharpe Ratio) : refusé par le premier audit, corrigé, accepté sous réserve. Il n'est pas encore entré dans le dépôt.
+- **Données futures** : aucune dans le laboratoire. La recherche autonome sur futures reste bloquée par décision, et le code d'ordre réel a été retiré le 4 décembre.
+- **2 427 tests automatiques** sur la version de travail.
+
+La branche `main` publie la page et l'état du projet. Le code écrit depuis le 2 décembre reste sur une branche de travail locale, parce qu'elle contient des réglages issus d'une recherche privée.
+
+### Voir la page en local
+
+```
+cd web && python3 -m http.server 4191
+```
+
+Huit postes : Labo, Agents, Essais, Idées, Marchés, Prop firm, Méthode, Parcours. HTML, CSS, JavaScript et WebGL2, sans dépendance ni étape de construction. Les chiffres viennent de `web/data/labo.json`, exporté du laboratoire ; la page Agents rejoue des documents datés, elle n'est pas en direct.
 
 ## État au 2 décembre 2026
 
