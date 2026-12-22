@@ -22,7 +22,7 @@ La branche `main` publie la page et l'état du projet. Le code écrit depuis le 
 cd web && python3 -m http.server 4191
 ```
 
-Huit postes : Labo, Agents, Essais, Idées, Marchés, Prop firm, Méthode, Parcours. HTML, CSS, JavaScript et WebGL2, sans dépendance ni étape de construction. Les chiffres viennent de `web/data/labo.json`, exporté du laboratoire ; la page Agents rejoue des documents datés, elle n'est pas en direct.
+Un accueil qui se déroule et quatre pages : Résultats, Recherche, Agents, Méthode. HTML, CSS, JavaScript et WebGL2, sans dépendance ni étape de construction. Les chiffres viennent de `web/data/labo.json`, exporté du laboratoire ; la page Agents rejoue des documents datés, elle n'est pas en direct.
 
 ## État au 2 décembre 2026
 
