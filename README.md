@@ -2,7 +2,7 @@
 
 **Un laboratoire de recherche qui cherche, teste et surtout rejette des stratégies de trading intraday, puis mesure ce que vaut chaque challenge de prop firm, règles exactes comprises. Le bot reste en papier tant qu'aucune stratégie n'a passé tout le protocole.**
 
-Page du projet : https://prop-desk-drab.vercel.app. Le code de la page est dans [`web/`](web/) ; la version de ce dépôt peut être en avance sur celle en ligne.
+Page du projet : https://prop-desk-drab.vercel.app. Le code de la page est dans [`web/`](web/), en ligne depuis le 22 décembre 2026.
 
 Des agents Claude proposent et critiquent des hypothèses. Du code Python déterministe teste et décide. Aucun agent ne peut changer un verdict ni passer un ordre.
 
