@@ -10,9 +10,9 @@ Des agents Claude proposent et critiquent des hypothèses. Du code Python déter
 
 - **38 essais comptés, 0 avantage validé.** 7 montrent un effet réel avant frais, aucun ne passe le seuil après frais.
 - **Trois équipes d'agents** (Engineering, Quant, Validation) travaillent séparément sous un coordinateur, puis se contredisent. Ce sont des agents distincts du même modèle, pas des auditeurs indépendants.
-- **Juge final** (budget d'erreur de 5 % pour toute la vie du projet, Deflated Sharpe Ratio) : refusé par le premier audit, corrigé, accepté sous réserve. Il n'est pas encore entré dans le dépôt.
+- **Juge final** (budget d'erreur de 5 % pour toute la vie du projet, Deflated Sharpe Ratio) : refusé par le premier audit, corrigé, accepté sous réserve. Il est versé à la branche de travail, inactif : aucun budget n'est ouvert et l'étape de validation reste refusée.
 - **Données futures** : aucune dans le laboratoire. La recherche autonome sur futures reste bloquée par décision, et le code d'ordre réel a été retiré le 4 décembre.
-- **2 427 tests automatiques** sur la version de travail.
+- **2 427 tests automatiques** à la dernière suite complète, le 17 décembre.
 
 La branche `main` publie la page et l'état du projet. Le code écrit depuis le 2 décembre reste sur une branche de travail locale, parce qu'elle contient des réglages issus d'une recherche privée.
 

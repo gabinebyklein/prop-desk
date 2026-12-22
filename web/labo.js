@@ -8,13 +8,13 @@ const ORDRE = ["candidate", "testee", "rejetee_avant_experience", "exclue"];
 const NIV = ["Jamais regardé", "Corrélé à un marché déjà regardé", "Chargé ou mesuré, sans sens", "A servi de variable", "Déjà utilisé pour juger des règles"];
 const VUES = {
   labo: { f: 0, c: [[1, .24, .60], [.36, .24, 1]], h: "Une règle simple gagne-t-elle encore après les frais ?", p: "Non. 38 essais, 7 effets réels avant frais, aucun ne passe le seuil après.", s: "18 lignes au registre chaîné, familles D1 à D5" },
-  agents: { f: 7, c: [[.9, .9, .95], [.5, .5, .6]], o: [0, .1], h: "Des agents qui se contredisent font-ils moins d'erreurs ?", p: "Au moins une de moins : l'audit a arrêté une faille bloquante du juge avant son entrée au dépôt.", s: "Rejeu de 20 documents datés, 21 et 22 décembre" },
+  agents: { f: 7, c: [[.9, .9, .95], [.5, .5, .6]], o: [0, .1], h: "Des agents qui se contredisent font-ils moins d'erreurs ?", p: "Au moins une de moins : l'audit a arrêté une faille bloquante du juge avant son entrée au dépôt.", s: "Rejeu de 20 documents et d'un commit, 21 et 22 décembre" },
   essais: { f: 1, c: [[1, .58, .16], [.30, .85, 1]], h: "Combien reste-t-il d'un effet une fois les frais payés ?", p: "35 essais sur 38 passent sous zéro. Les 3 autres restent sous le seuil exigé de 0,08 R.", s: "Résultats 2010-2019, en R par date" },
   idees: { f: 4, c: [[.16, .90, .86], [.30, .45, 1]], o: [0, -.02], h: "Quelles idées publiées méritent un test ?", p: "2 candidates sur 13. Les autres sont testées, rejetées ou hors cadre.", s: "31 articles, chacun vérifié par son DOI" },
   marches: { f: 2, c: [[.20, 1, .44], [.45, .50, .62]], h: "Où reste-t-il des données que personne n'a regardées ici ?", p: "Seulement sur CL et ZN : 22 cases sur 136. NQ, ES, GC et 6E ne prouvent plus rien.", s: "Registre de contamination, 8 marchés, 17 ans" },
   prop: { f: 5, c: [[.88, 1, .24], [.42, .48, .40]], o: [0, -.08], h: "Peut-on réussir une évaluation sans aucun avantage ?", p: "", s: "Référence L1, séances 2015-2019, sens tiré au hasard" },
   methode: { f: 3, c: [[.45, .66, 1], [.62, .36, 1]], h: "Comment s'empêcher de croire à un coup de chance ?", p: "La règle est scellée avant les données, puis du code juge. Aucun verdict ne s'écrit à la main.", s: "100 familles tirées au hasard pour étalonner le juge" },
-  parcours: { f: 6, c: [[1, .44, .26], [.55, .16, .42]], h: "Où en est la construction du laboratoire ?", p: "L'outil est là, l'avantage non. Sept étapes restent avant l'argent réel.", s: "173 commits en 22 jours" },
+  parcours: { f: 6, c: [[1, .44, .26], [.55, .16, .42]], h: "Où en est la construction du laboratoire ?", p: "L'outil est là, l'avantage non. Sept étapes restent avant l'argent réel.", s: "Historique git, 26 novembre au 22 décembre" },
 };
 const ETAPES = ["Règle figée", "Phénomène", "Frais", "Prop firm", "Forward"];
 const COUL = ["#ffffff", "#c7cce0", "#2edbf2", "#ffa82e", "#9e6bff", "#ff4d9c"], AVIS = { non: "Refusé", reserve: "Accepté sous réserve", attente: "En attente de Gabin" };
@@ -196,7 +196,7 @@ function bande() {
   else b.innerHTML = ({ essais: [["#6fd3e8", "Avant frais"], ["var(--accent)", "Après frais"], ["", "Seuil exigé : 0,08 R"]],
     marches: [["var(--accent)", "Jamais regardé"], ["color-mix(in oklab, var(--accent) 45%, #0a0b0d)", "Corrélé"], ["#5a5f6b", "Variable"], ["#a5321f", "Déjà jugé"]],
     idees: [["#fff", "Candidate"], ["var(--accent)", "Testée"], ["var(--rouge)", "Rejetée avant"], ["#6a707d", "Hors cadre"]],
-    prop: [["var(--accent)", "Objectif atteint"], ["var(--rouge)", "Perte maximale"], ["", innerWidth < 900 ? "Trajets illustrés" : "Trajets illustrés, proportions simulées"]], parcours: [["", "26 novembre"], ["", `${D.taille.commits} commits`], ["", "17 décembre"]],
+    prop: [["var(--accent)", "Objectif atteint"], ["var(--rouge)", "Perte maximale"], ["", innerWidth < 900 ? "Trajets illustrés" : "Trajets illustrés, proportions simulées"]], parcours: [["", "26 novembre"], ["", `${D.taille.commits} commits`], ["", "22 décembre"]],
     agents: D.agents.noeuds.slice(1).map(([n], k) => [COUL[k + 1], n]),
     methode: [["", "1. Phénomène"], ["", "2. Frais"], ["", "3. Prop firm"]] })[vue].map(([c, t]) => `<div class="on">${c ? `<i class="carre" style="background:${c}"></i>` : ""}<span>${t}</span></div>`).join("");
 }
@@ -212,7 +212,7 @@ function poseReperes() {
     essais: [[() => S.colonne(38.2, 0), "0", ""], [() => S.colonne(38.2, .08), "0,08 R", ""]],
     marches: [...Object.keys(D.contamination).map((m, z) => [() => S.cellule(-1, z), m, ""]), ...[0, 5, 10, 16].map(x => [() => S.cellule(x, -1), String(D.ans[x]), ""])],
     prop: [[() => S.ligne(S.haut ? .72 : .93, S.lim[0]), "Objectif", ""], [() => S.ligne(S.haut ? .72 : .93, 0), "Départ", ""], [() => S.ligne(S.haut ? .72 : .93, -S.lim[1]), "Perte max", ""]],
-    parcours: D.jours.map(([j, n], k) => [j, n, k]).filter(x => S.haut ? [6, 15].includes(x[2]) : [0, 6, 8, 15, 21].includes(x[2])).map(([j, n, k]) => [() => S.crete(k), jourFr(j).replace("novembre", "nov.").replace("décembre", "déc."), `${n} commits`]),
+    parcours: D.jours.map(([j, n], k) => [j, n, k]).filter(x => S.haut ? [6, 15].includes(x[2]) : [0, 6, 8, 15, D.jours.length - 1].includes(x[2])).map(([j, n, k]) => [() => S.crete(k), jourFr(j).replace("novembre", "nov.").replace("décembre", "déc."), `${n} commit${n > 1 ? "s" : ""}`]),
     agents: D.agents.noeuds.map(([n, v], k) => [() => { const q = S.agent(k); if (k === 4) return [q[0] - (S.haut ? .26 : .3), q[1] + .03, 0]; return [q[0], q[1] - (S.haut ? .12 : .17) * (k === 5 ? 1.2 : 1), 0]; }, n, v]),
     idees: [], methode: [],
   }[vue];
@@ -347,7 +347,7 @@ async function lance() {
   afficher(); if (!S) return;
   $("#auto").onclick = () => { auto = !auto; etatAuto(); }; $("#suivant").onclick = () => { survol = false; hov = null; vue === "agents" ? etape((pas + 1) % D.agents.rejeu.length) : suivant(); };
   $("#precedent").onclick = () => etape((pas + D.agents.rejeu.length - 1) % D.agents.rejeu.length);
-  $("#temps").oninput = e => { auto = false; etatAuto(); etape(+e.target.value); };
+  $("#temps").max = D.agents.rejeu.length - 1; $("#temps").oninput = e => { auto = false; etatAuto(); etape(+e.target.value); };
   const sc = $("#scene"); sc.addEventListener("pointermove", bouge); sc.addEventListener("pointerdown", bouge); S.c.addEventListener("click", bouge); sc.addEventListener("pointerleave", () => { survol = false; hov = null; S.vise = [0, 0]; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(sc);
   new ResizeObserver(() => S.taille()).observe(sc);

@@ -14,7 +14,7 @@ uniform float uT, uMix, uPx, uSel, uSelF, uPulse, uAge, uCache;
 uniform int uDe, uA;
 uniform vec2 uHalf, uRot, uOff; uniform vec3 uChoc; uniform vec3 uC1, uC2;
 uniform vec2 uCell;
-uniform float uHov, uTaux, uJ[22]; uniform vec2 uLim; uniform vec4 uN[13]; uniform float uNe[13];
+uniform float uHov, uTaux, uJ[60], uNJ; uniform vec2 uLim; uniform vec4 uN[13]; uniform float uNe[13];
 uniform vec4 uG[6]; uniform vec4 uL[12];
 out vec4 vC;
 const float TAU=6.2831853;
@@ -33,7 +33,7 @@ vec3 helice(float u,float ph){
   return haut()? vec3(cos(g)*r,.12-l*.55,sin(g)*r) : vec3(l*uHalf.x*.88,cos(g)*r,sin(g)*r);
 }
 float alea(float n){ return fract(sin(n*12.9898+4.1)*43758.5453); }
-float montagne(float x){ float d=x*21., h=0.; int c=int(floor(d+.5)); for(int k=max(0,c-3);k<=min(21,c+3);k++){ float e=(d-float(k))/.52; h+=uJ[k]*exp(-e*e); } return h; }
+float montagne(float x){ float d=x*(uNJ-1.), h=0.; int c=int(floor(d+.5)); for(int k=max(0,c-3);k<=min(int(uNJ)-1,c+3);k++){ float e=(d-float(k))/.52; h+=uJ[k]*exp(-e*e); } return h; }
 vec3 boule(float a,float b){ float z=b*2.-1., q=sqrt(max(0.,1.-z*z)); return vec3(cos(a*TAU)*q,sin(a*TAU)*q,z); }
 vec3 poussiere(float k){ return vec3((aR.x*2.-1.)*uHalf.x*1.3,(aR.y*2.-1.)*1.15,aR.z*2.2-1.5)+.05*vec3(sin(uT*.2+aR.w*40.),cos(uT*.17+aR.x*30.),0.); }
 
@@ -140,7 +140,7 @@ void forme(int f, out vec3 p, out vec4 c){
     float per=.72+.28*r; p=vec3((x*2.-1.)*W*per,y-.12-r*.30+(haut()?.1:0.),(r-.5)*1.3+(aR.z-.5)*.006);
     float av=exp(-pow((x-fract(uT*.055)*1.2+.1)*13.,2.));
     vec3 k=mix(uC2,mix(uC1,vec3(1.),.4),clamp(h*1.7+.12,0.,1.)); float a=.16+.55*h+av*.5; a*=.35+.65*r;
-    if(uCell.x>=0.&&abs(x*21.-uCell.x)<.4){ k=vec3(1.); a=1.; }
+    if(uCell.x>=0.&&abs(x*(uNJ-1.)-uCell.x)<.4){ k=vec3(1.); a=1.; }
     c=vec4(k,a); return;
   }
   if(f==7){
@@ -217,7 +217,7 @@ export class Scene {
     [["aA", 4, 0], ["aR", 4, 16], ["aC", 3, 32]].forEach(([n, t, d]) => { const l = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, t, gl.FLOAT, false, 44, d); });
     this.u = new Proxy({}, { get: (o, n) => o[n] ??= gl.getUniformLocation(p, n) });
     gl.uniform4fv(this.u.uE, new Float32Array(this.e.flat()));
-    this.idees = idees; this.jours = jours; gl.uniform1fv(this.u["uJ[0]"], new Float32Array(jours.map(j => j[1])));
+    this.idees = idees; this.jours = jours; gl.uniform1fv(this.u["uJ[0]"], new Float32Array(jours.slice(-60).map(j => j[1]))); gl.uniform1f(this.u.uNJ, jours.length);
     gl.uniform1fv(this.u["uNe[0]"], new Float32Array(idees.map(i => ({ candidate: 3, testee: 2, rejetee_avant_experience: 1 })[i.statut] ?? 0)));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(.008, .008, .012, 1);
     Object.assign(this, { t: 0, de: 0, a: 0, mix: 1, sel: -1, selF: 0, hov: -1, taux: .12, vTaux: .12, lim: [1, .8], vLim: [1, .8], pulse: -1, flux: new Array(12).fill(0), vFlux: new Array(12).fill(0), feu: new Array(6).fill(0), vFeu: new Array(6).fill(0), vOff: [0, 0], age: 9, choc: [0, 0, 0], cell: [-1, -1], rot: [0, 0], vise: [0, 0], off: [0, 0], c1: [1, .24, .6], c2: [.4, .25, 1], v1: [1, .24, .6], v2: [.4, .25, 1], part: 1, lent: 0, cache: 0 });
@@ -250,7 +250,7 @@ export class Scene {
   }
   crete(k) {
     const r = .62, h = (this.jours[k][1] / 40) ** .72, W = this.demi[0] * (this.haut ? .9 : .92);
-    return [(k / 21 * 2 - 1) * W * (.72 + .28 * r), h * (this.haut ? .74 : .7) + .02 - .12 - r * .3 + (this.haut ? .1 : 0), (r - .5) * 1.3];
+    return [(k / (this.jours.length - 1) * 2 - 1) * W * (.72 + .28 * r), h * (this.haut ? .74 : .7) + .02 - .12 - r * .3 + (this.haut ? .1 : 0), (r - .5) * 1.3];
   }
   ligne(x, v) { return [x * this.demi[0] * .88, (this.haut ? .12 : .1) + v * (this.haut ? .36 : .44), 0]; }
   projette(p) {
