@@ -7,33 +7,33 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ORDRE = ["candidate", "testee", "rejetee_avant_experience", "exclue"];
 const NIV = ["Jamais regardé", "Corrélé à un marché déjà regardé", "Chargé ou mesuré, sans sens", "A servi de variable", "Déjà utilisé pour juger des règles"];
 const VUES = {
-  labo: { f: 0, c: [[1, .24, .60], [.36, .24, 1]], h: "Une règle simple gagne-t-elle encore après les frais ?", p: "Non. 38 essais, 7 effets réels avant frais, aucun ne passe le seuil après.", s: "18 lignes au registre chaîné, familles D1 à D5" },
-  agents: { f: 7, c: [[.9, .9, .95], [.5, .5, .6]], o: [0, .1], h: "Des agents qui se contredisent font-ils moins d'erreurs ?", p: "Au moins une de moins : l'audit a arrêté une faille bloquante du juge avant son entrée au dépôt.", s: "Rejeu de 20 documents et d'un commit, 21 et 22 décembre" },
-  essais: { f: 1, c: [[1, .58, .16], [.30, .85, 1]], h: "Combien reste-t-il d'un effet une fois les frais payés ?", p: "35 essais sur 38 passent sous zéro. Les 3 autres restent sous le seuil exigé de 0,08 R.", s: "Résultats 2010-2019, en R par date" },
-  idees: { f: 4, c: [[.16, .90, .86], [.30, .45, 1]], o: [0, -.02], h: "Quelles idées publiées méritent un test ?", p: "2 candidates sur 13. Les autres sont testées, rejetées ou hors cadre.", s: "31 articles, chacun vérifié par son DOI" },
-  marches: { f: 2, c: [[.20, 1, .44], [.45, .50, .62]], h: "Où reste-t-il des données que personne n'a regardées ici ?", p: "Seulement sur CL et ZN : 22 cases sur 136. NQ, ES, GC et 6E ne prouvent plus rien.", s: "Registre de contamination, 8 marchés, 17 ans" },
+  labo: { f: 0, c: [[1, .24, .60], [.36, .24, 1]], h: "Une règle simple gagne-t-elle encore après les frais ?", p: "Non. {N} essais, {P} effets réels avant frais, aucun ne passe le seuil après.", s: "{R} lignes au registre chaîné, {F} familles d'idées" },
+  agents: { f: 7, c: [[.9, .9, .95], [.5, .5, .6]], o: [0, .1], h: "Des agents qui se contredisent font-ils moins d'erreurs ?", p: "Au moins une de moins : l'audit a arrêté une faille bloquante du juge avant son entrée au dépôt.", s: "Rejeu de {J} étapes datées, tirées des documents" },
+  essais: { f: 1, c: [[1, .58, .16], [.30, .85, 1]], h: "Combien reste-t-il d'un effet une fois les frais payés ?", p: "{Z} essais sur {N} passent sous zéro. Aucun n'atteint le seuil exigé de 0,08 R.", s: "Résultats 2010-2019, en R par date" },
+  idees: { f: 4, c: [[.16, .90, .86], [.30, .45, 1]], o: [0, -.02], h: "Quelles idées publiées méritent un test ?", p: "{C} candidates sur {I}. Les autres sont testées, rejetées ou hors cadre.", s: "{S} articles, chacun vérifié par son DOI" },
+  marches: { f: 2, c: [[.20, 1, .44], [.45, .50, .62]], h: "Où reste-t-il des données que personne n'a regardées ici ?", p: "Seulement sur {MV} : {V} cases sur {VT}. Ailleurs, un résultat ne prouve plus rien.", s: "Registre de contamination, 8 marchés, 17 ans" },
   prop: { f: 5, c: [[.88, 1, .24], [.42, .48, .40]], o: [0, -.08], h: "Peut-on réussir une évaluation sans aucun avantage ?", p: "", s: "Référence L1, séances 2015-2019, sens tiré au hasard" },
   methode: { f: 3, c: [[.45, .66, 1], [.62, .36, 1]], h: "Comment s'empêcher de croire à un coup de chance ?", p: "La règle est scellée avant les données, puis du code juge. Aucun verdict ne s'écrit à la main.", s: "100 familles tirées au hasard pour étalonner le juge" },
-  parcours: { f: 6, c: [[1, .44, .26], [.55, .16, .42]], h: "Où en est la construction du laboratoire ?", p: "L'outil est là, l'avantage non. Sept étapes restent avant l'argent réel.", s: "Historique git, 26 novembre au 22 décembre" },
+  parcours: { f: 6, c: [[1, .44, .26], [.55, .16, .42]], h: "Où en est la construction du laboratoire ?", p: "L'outil est là, l'avantage non. {E} étapes restent avant l'argent réel.", s: "Historique git, {D0} au {D1}" },
 };
 const ETAPES = ["Règle figée", "Phénomène", "Frais", "Prop firm", "Forward"];
 const COUL = ["#ffffff", "#c7cce0", "#2edbf2", "#ffa82e", "#9e6bff", "#ff4d9c"], AVIS = { non: "Refusé", reserve: "Accepté sous réserve", attente: "En attente de Gabin" };
 const STATUT = { candidate: "Candidate, non lancée", testee: "Testée, rejetée", rejetee_avant_experience: "Rejetée avant test", exclue: "Hors cadre" };
-const usd = v => nb(v) + " $", jourFr = j => new Date(j + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+const usd = v => nb(v) + " $", dateFr = j => new Date(j + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }), jourFr = j => new Date(j + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
 let hov = null, compte = 0, risque = 1;
 let pas = 0, epingle = null, tri = ["net", -1], filtre = "tous";
 let D, S, vue = "labo", sel = 0, auto = !calme, survol = false, temps = 0, frappe = false, ordre = [], rang = 0, reperes = [];
 
 /* ---------- Pages ---------- */
 const bloc = (n, titre, droite, corps, k = 0) => `<section class="bloc d${n}" style="--k:${k}"><h2>${titre}${droite ? `<small>${droite}</small>` : ""}</h2>${corps}</section>`;
-const segs = n => `<div class="segs">${Array.from({ length: 38 }, (_, k) => `<i class="${k < n ? "p" : ""}" style="--k:${k}"></i>`).join("")}</div>`;
+const segs = n => `<div class="segs" style="--n:${D.essais.length}">${Array.from({ length: D.essais.length }, (_, k) => `<i class="${k < n ? "p" : ""}" style="--k:${k}"></i>`).join("")}</div>`;
 const PAGES = {
   labo() {
     const p1 = D.essais.filter(e => e.porte === 2).length;
     return `<div class="rang">
-      ${bloc(5, "Où on en est", "22 décembre 2026", `<ul class="lignes">${D.situation.map(([a, b, c]) => `<li class="${c}"><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`)}
+      ${bloc(5, "Où on en est", dateFr(D.maj), `<ul class="lignes">${D.situation.map(([a, b, c]) => `<li class="${c}"><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`)}
       ${bloc(7, "Où les essais s'arrêtent", "un trait = un essai", `<div class="entonnoir">
-        <div><em>Règle figée</em>${segs(38)}<b>38</b></div><div><em>Phénomène</em>${segs(p1)}<b>${p1}</b></div><div><em>Frais</em>${segs(0)}<b>0</b></div><div><em>Prop firm</em>${segs(0)}<b>0</b></div></div>
+        <div><em>Règle figée</em>${segs(D.essais.length)}<b>${D.essais.length}</b></div><div><em>Phénomène</em>${segs(p1)}<b>${p1}</b></div><div><em>Frais</em>${segs(0)}<b>0</b></div><div><em>Prop firm</em>${segs(0)}<b>0</b></div></div>
         <p class="cle">Combien passent chaque porte. ${p1} essais montrent un effet réel avant frais ; aucun n'y survit après.</p>`, 1)}
     </div><div class="rang">
       ${bloc(6, "Ce qui attend une décision", "mission 9.4-B", `<ol class="choix">${D.decisions.map(([a, b]) => `<li><div><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol>`)}
@@ -43,7 +43,7 @@ const PAGES = {
   essais() {
     const m = Math.max(...D.essais.map(e => -e.net));
     return `<div class="rang">
-      ${bloc(7, "Les 38 essais", "résultat après frais, en R par date", D.familles.map(f => `<div class="fam"><p><b>${f.nom}</b><span>${f.verdict}</span></p><div class="cases">${D.essais.map((e, i) => {
+      ${bloc(7, `Les ${D.essais.length} essais`, "résultat après frais, en R par date", D.familles.map(f => `<div class="fam"><p><b>${f.nom}</b><span>${f.verdict}</span></p><div class="cases">${D.essais.map((e, i) => {
         if (e.exp !== f.id) return ""; const p = Math.round(100 * Math.min(1, Math.max(0, 1 + e.net / m)) ** 1.2);
         return `<button class="case ${p < 52 ? "sombre" : ""} ${e.porte === 2 ? "reel" : ""}" data-i="${i}" aria-pressed="false" aria-label="${e.nom} : ${R(e.net)} R après frais" style="--p:${p}%">${R(e.net, 2)}</button>`;
       }).join("")}</div></div>`).join("") + `<p class="cle">Plus la case est vive, moins l'essai perd. Trait blanc : effet réel avant frais. R = le risque pris sur un trade.</p>`)}
@@ -68,7 +68,7 @@ const PAGES = {
     const ordre = ["candidate", "testee", "rejetee_avant_experience", "exclue"], L = [...D.idees].sort((a, b) => ordre.indexOf(a.statut) - ordre.indexOf(b.statut));
     const src = (l, t) => l.length ? `<div><h3>${t}</h3><ul>${l.map(k => { const x = D.sources[k]; return `<li><a href="https://doi.org/${x.doi}" target="_blank" rel="noopener">${x.titre}</a><br><span class="mono" style="font-size:12.5px;color:var(--gris)">${x.auteurs.split(",")[0]}${x.auteurs.includes(",") ? " et al." : ""}, ${x.annee} · ${x.revue}</span></li>`; }).join("")}</ul></div>` : "";
     const P = D.idees.filter(i => i.attendu > 0 && i.detectable), mx = Math.max(...P.map(i => i.detectable));
-    return `<div class="rang">${bloc(12, "Les 13 hypothèses", `${Object.keys(D.sources).length} sources vérifiées par DOI`, `<div class="liste-idees">${L.map(i => `<details class="idee" id="${i.id}"><summary><span class="rond ${i.statut}"></span><b>${i.titre}</b><span>${STATUT[i.statut]}</span><span class="det">${new Set([...i.sources, ...i.contraires]).size} source${new Set([...i.sources, ...i.contraires]).size > 1 ? "s" : ""}${i.contraires.length ? `, ${i.contraires.length} contre` : ""}</span><span class="plus" aria-hidden="true">+</span></summary>
+    return `<div class="rang">${bloc(12, `Les ${D.idees.length} hypothèses`, `${Object.keys(D.sources).length} sources vérifiées par DOI`, `<div class="liste-idees">${L.map(i => `<details class="idee" id="${i.id}"><summary><span class="rond ${i.statut}"></span><b>${i.titre}</b><span>${STATUT[i.statut]}</span><span class="det">${new Set([...i.sources, ...i.contraires]).size} source${new Set([...i.sources, ...i.contraires]).size > 1 ? "s" : ""}${i.contraires.length ? `, ${i.contraires.length} contre` : ""}</span><span class="plus" aria-hidden="true">+</span></summary>
       <div class="fond"><div><h3>Pourquoi ça marcherait</h3><p>${i.mecanisme}</p></div>${i.contre.length > 2 ? `<div><h3>Pourquoi ça ne marcherait pas</h3><p>${i.contre}</p></div>` : ""}${src(i.sources, "Sources")}${src(i.contraires, "Sources contraires")}</div></details>`).join("")}</div>`)}</div>
     <div class="rang">${bloc(7, "L'effet espéré est-il mesurable ?", "en R par date", `<div class="duo">${P.map(i => `<div><p>${i.titre}<span>${nb(i.attendu, 2)} espéré · ${nb(i.detectable, 2)} visible</span></p><div class="piste" style="--w:${i.attendu / mx * 98}"><i></i><u style="left:${i.detectable / mx * 98}%"></u></div></div>`).join("")}</div>`)}
       ${bloc(5, "Comment lire", "", `<p style="color:#b4b7c0">La barre est l'effet qu'on peut raisonnablement espérer, estimé avant le test. Le trait blanc est le plus petit effet que nos données permettent de voir.</p><p class="cle">Quand la barre n'atteint pas le trait, tester ne servirait à rien : même un effet réel passerait inaperçu. C'est le cas des quatre premières. Les deux dernières étaient mesurables : elles ont été testées.</p>`, 1)}</div>`;
@@ -84,14 +84,14 @@ const PAGES = {
   parcours() {
     const t = D.taille;
     return `<div class="gros-chiffres rang"><div><b>${nb(t.commits)}</b><span>commits</span></div><div><b>${nb(t.lignes)}</b><span>lignes de Python, tests compris</span></div><div><b>${nb(D.tests.at(-1)[1])}</b><span>tests automatiques</span></div><div><b>${nb(t.audits)}</b><span>documents d'audit</span></div></div>
-    <div class="rang">${bloc(7, "Ce qui a été fait", "26 novembre au 22 décembre", `<ol class="frise">${D.etapes.map(([d, a, b]) => `<li><time>${d}</time><i></i><div><b>${a}</b>${b}</div></li>`).join("")}</ol>`)}
+    <div class="rang">${bloc(7, "Ce qui a été fait", `${jourFr(D.debut)} au ${jourFr(D.maj)}`, `<ol class="frise">${D.etapes.map(([d, a, b]) => `<li><time>${d}</time><i></i><div><b>${a}</b>${b}</div></li>`).join("")}</ol>`)}
       ${bloc(5, "Ce qui reste avant le réel", "dans cet ordre", `<ol class="frise suite">${D.suite.map(([a, b, c]) => `<li class="${c}"><i></i><div><b>${a}</b>${b}</div></li>`).join("")}</ol>`, 1)}</div>`;
   },
   methode() {
     const j = D.juge, cent = v => `<div class="cent">${Array.from({ length: 100 }, (_, k) => `<i class="${k < Math.round(v * 100) ? "p" : ""}"></i>`).join("")}</div>`, mx = Math.max(...D.tests.map(t => t[1]));
     return `<div class="rang valid">
-      <section class="bloc d4"><b>Le phénomène existe-t-il ?</b><span>L'effet est mesuré avant frais, puis corrigé du nombre d'essais tentés.</span><p class="res">7 essais sur 38</p></section>
-      <section class="bloc d4" style="--k:1"><b>Reste-t-il quelque chose après les frais ?</b><span>Au moins 0,08 R avec des frais majorés de moitié, et deux années positives sur trois.</span><p class="res">0 essai sur 38</p></section>
+      <section class="bloc d4"><b>Le phénomène existe-t-il ?</b><span>L'effet est mesuré avant frais, puis corrigé du nombre d'essais tentés.</span><p class="res">${D.essais.filter(e => e.porte === 2).length} essais sur ${D.essais.length}</p></section>
+      <section class="bloc d4" style="--k:1"><b>Reste-t-il quelque chose après les frais ?</b><span>Au moins 0,08 R avec des frais majorés de moitié, et deux années positives sur trois.</span><p class="res">0 essai sur ${D.essais.length}</p></section>
       <section class="bloc d4" style="--k:2"><b>Est-ce jouable dans une prop firm ?</b><span>Perte maximale, contrats, retraits. Calculé seulement si les deux premières portes sont passées.</span><p class="res">Jamais atteint</p></section></div>
     <div class="rang">
       ${bloc(5, "Le juge se trompe-t-il ?", `${j.familles} familles au hasard`, `<div class="duel"><div class="bon"><p>Avec le juge du labo <b>${nb(j.juge * 100)} %</b></p>${cent(j.juge)}</div><div><p>Sans correction <b>${nb(j.naif * 100)} %</b></p>${cent(j.naif)}</div></div><p class="cle">Part des stratégies tirées au hasard qui auraient été retenues à tort.</p>`)}
@@ -116,7 +116,7 @@ function detail() {
 /* ---------- Postes : ce qui entoure l'instrument ---------- */
 const sec = (t, d, c) => `<section><h2>${t}${d ? `<small>${d}</small>` : ""}</h2>${c}</section>`;
 const releve = l => `<dl class="releve">${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
-const fileEssais = () => sec("File des essais", "38", `<ul class="file" id="file">${D.familles.map(f => `<li><h3>${f.nom}</h3></li>` + D.essais.map((e, i) => e.exp !== f.id ? "" : `<li><button data-essai="${i}"><span>${e.nom}</span><span class="fil ${e.net >= 0 ? "haut" : ""}" style="--w:${Math.max(4, Math.min(100, Math.abs(e.net) / .5 * 100)).toFixed(0)}"><i></i></span><em>${R(e.net, 2)}</em></button></li>`).join("")).join("")}</ul>`);
+const fileEssais = () => sec("File des essais", D.essais.length, `<ul class="file" id="file">${D.familles.map(f => `<li><h3>${f.nom}</h3></li>` + D.essais.map((e, i) => e.exp !== f.id ? "" : `<li><button data-essai="${i}"><span>${e.nom}</span><span class="fil ${e.net >= 0 ? "haut" : ""}" style="--w:${Math.max(4, Math.min(100, Math.abs(e.net) / .5 * 100)).toFixed(0)}"><i></i></span><em>${R(e.net, 2)}</em></button></li>`).join("")).join("")}</ul>`);
 const RAILS = {
   labo: [fileEssais, () => `<div class="detail" id="detail"></div>`],
   essais: [fileEssais, () => `<div class="detail" id="detail"></div>`],
@@ -124,7 +124,7 @@ const RAILS = {
     () => sec("L'équipe", "mission 9.4", `<ul class="equipe">${D.agents.noeuds.map(([n, v, t], k) => `<li data-agent="${k}" style="--c:${COUL[k]}"><i></i><div><b>${n}<small>${v}</small></b><p>${t}</p><div class="dernier"></div></div></li>`).join("")}</ul>`),
     () => { let m = ""; return sec("Journal", "heures de dernière écriture", `<ol class="journal">${D.agents.rejeu.map((e, k) => `<li>${e.m !== m ? `<h3>Mission ${m = e.m}, ${e.j}</h3>` : ""}<button data-pas="${k}" style="--c:${COUL[e.de]}"><time>${e.h}</time><span><b><span>${D.agents.noeuds[e.de][0]}</span> → ${e.vers}</b>${e.t}. ${e.txt}${e.etat ? `<br><span class="avis ${e.etat}">${AVIS[e.etat]}</span>` : ""}</span></button></li>`).join("")}</ol>`); }],
   idees: [
-    () => sec("Bibliothèque", "13 hypothèses", `<ul class="file simple">${D.idees.map((x, i) => [x, i]).sort((a, b) => ORDRE.indexOf(a[0].statut) - ORDRE.indexOf(b[0].statut)).map(([x, i]) => `<li><button data-idee="${i}"><span class="rond ${x.statut}"></span><span>${x.titre}</span><em>${new Set([...x.sources, ...x.contraires]).size}</em></button></li>`).join("")}</ul>`),
+    () => sec("Bibliothèque", `${D.idees.length} hypothèses`, `<ul class="file simple">${D.idees.map((x, i) => [x, i]).sort((a, b) => ORDRE.indexOf(a[0].statut) - ORDRE.indexOf(b[0].statut)).map(([x, i]) => `<li><button data-idee="${i}"><span class="rond ${x.statut}"></span><span>${x.titre}</span><em>${new Set([...x.sources, ...x.contraires]).size}</em></button></li>`).join("")}</ul>`),
     () => sec("Mon idée est-elle mesurable ?", "calculateur", `<div id="calc">${[["effet", "Effet espéré, R par date", .02, .6, .01, .1], ["dates", "Nombre de dates", 100, 2500, 10, 1250], ["sigma", "Dispersion d'une date, en R", .5, 2, .05, 1.25], ["k", "Essais tentés, celui-ci compris", 1, 100, 1, 39]].map(([i, t, a, b, c, v]) => `<label class="reglage"><span>${t}</span><output id="o-${i}"></output><input type="range" id="c-${i}" min="${a}" max="${b}" step="${c}" value="${v}"></label>`).join("")}</div><div class="verdict-calc" id="puissance"></div><p id="lecture"></p>`) + `<section><p>Calcul simplifié : test unilatéral à 5 %, divisé par le nombre d'essais. Le vrai juge du labo est plus exigeant. Clique une idée pour charger son effet espéré.</p></section>`],
   marches: [
     () => sec("Années encore vierges", "2010-2026", `<ul class="file">${Object.entries(D.contamination).map(([m, l]) => { const v = l.filter(x => x === 0).length; return `<li><button tabindex="-1"><span>${m}</span><span class="fil" style="--w:${v / 17 * 100}"><i></i></span><em>${v}/17</em></button></li>`; }).join("")}</ul>`) + sec("Lecture", "", releve(NIV.map((n, k) => [n, Object.values(D.contamination).flat().filter(x => x === k).length]))),
@@ -137,7 +137,7 @@ const RAILS = {
     () => sec("Contrôle d'intégrité", "", `<p>Chaque ligne cite l'empreinte de la précédente. Une ligne retirée ou déplacée casse la chaîne.</p><button class="bouton" id="verifier" style="margin-top:14px">Vérifier la chaîne</button><div id="sceau"></div>`) + sec("Le juge", "étalonnage", releve([["Fausses découvertes, juge du labo", nb(D.juge.juge * 100) + "\u00a0%"], ["Fausses découvertes, juge naïf", nb(D.juge.naif * 100) + "\u00a0%"], ["Familles au hasard", D.juge.familles]]))],
   parcours: [
     () => { const m = Math.max(...D.jours.map(j => j[1])); return sec("Activité", "commits par jour", `<ul class="file">${D.jours.map(([j, n]) => `<li><button tabindex="-1"><span>${jourFr(j)}</span><span class="fil" style="--w:${n / m * 100}"><i></i></span><em>${n}</em></button></li>`).join("")}</ul>`); },
-    () => sec("État du chantier", "22 décembre", releve(D.situation.map(([a, b]) => [a, b]))) + sec("Prochaine étape", "", `<p><b style="color:var(--blanc);font-weight:600">${D.suite[0][0]}</b>, ${D.suite[0][1]}.</p>`)],
+    () => sec("État du chantier", jourFr(D.maj), releve(D.situation.map(([a, b]) => [a, b]))) + sec("Prochaine étape", "", `<p><b style="color:var(--blanc);font-weight:600">${D.suite[0][0]}</b>, ${D.suite[0][1]}.</p>`)],
 };
 const casProp = (C, x) => releve([["Compte", C.taille + "K"], ["Risque par trade", (x.risque * 100).toLocaleString("fr-FR") + " %"], ["Objectif", usd(C.cible)], ["Perte maximale", usd(C.perte)], ["Évaluations réussies", nb(x.reussite * 100, 1) + " %"], ["Au moins un retrait", nb(x.retrait * 100, 1) + " %"], ["Retrait médian", usd(x.mediane)]]) + `<p class="cle">Le retrait est mesuré sur dix évaluations par trader. Les trajets dessinés sont illustrés, leur proportion est simulée.</p>`;
 function suisListe() {
@@ -155,7 +155,7 @@ function compare() {
   const el = $("#compare"); if (!el) return; const b = D.essais[sel], a = epingle == null ? null : D.essais[epingle];
   const L = [["Avant frais", "brut"], ["Après frais", "net"], ["Frais × 1,5", "stress"]], c = (e, k) => e ? R(e[k]) : "";
   el.innerHTML = `<div class="defile"><table><tr><th></th><th class="num">A</th><th class="num">B</th><th class="num">Écart</th></tr><tr><td>Essai</td><td class="num">${a ? a.id : "à figer"}</td><td class="num">${b.id}</td><td></td></tr>${L.map(([t, k]) => `<tr><td>${t}</td><td class="num">${c(a, k)}</td><td class="num">${c(b, k)}</td><td class="num">${a ? R(b[k] - a[k]) : ""}</td></tr>`).join("")}<tr><td>Dates</td><td class="num">${a ? nb(a.dates) : ""}</td><td class="num">${nb(b.dates)}</td><td></td></tr></table></div>
-    <button class="bouton" id="epingler" aria-pressed="${epingle === sel}" style="margin-top:16px">${epingle === sel ? "Libérer A" : `Figer ${b.id} en A`}</button><p class="cle">Comparer sert à comprendre, pas à choisir le meilleur après coup : les 38 essais restent comptés.</p>`;
+    <button class="bouton" id="epingler" aria-pressed="${epingle === sel}" style="margin-top:16px">${epingle === sel ? "Libérer A" : `Figer ${b.id} en A`}</button><p class="cle">Comparer sert à comprendre, pas à choisir le meilleur après coup : les ${D.essais.length} essais restent comptés.</p>`;
 }
 const COL = [["id", "Essai"], ["nom", "Variante"], ["brut", "Avant frais"], ["net", "Après frais"], ["stress", "Frais × 1,5"], ["p_brut", "p avant frais"], ["trades", "Trades"], ["dates", "Dates"]];
 function lignes() { return D.essais.map((e, i) => [e, i]).filter(([e]) => filtre === "tous" || (filtre === "reel" ? e.porte === 2 : filtre === "positif" ? e.net >= 0 : e.exp === filtre)).sort(([a], [b]) => { const x = a[tri[0]], y = b[tri[0]]; return (x == null) - (y == null) || (typeof x === "string" ? -x.localeCompare(y, "fr", { numeric: true }) : x - y) * tri[1]; }); }
@@ -196,7 +196,7 @@ function bande() {
   else b.innerHTML = ({ essais: [["#6fd3e8", "Avant frais"], ["var(--accent)", "Après frais"], ["", "Seuil exigé : 0,08 R"]],
     marches: [["var(--accent)", "Jamais regardé"], ["color-mix(in oklab, var(--accent) 45%, #0a0b0d)", "Corrélé"], ["#5a5f6b", "Variable"], ["#a5321f", "Déjà jugé"]],
     idees: [["#fff", "Candidate"], ["var(--accent)", "Testée"], ["var(--rouge)", "Rejetée avant"], ["#6a707d", "Hors cadre"]],
-    prop: [["var(--accent)", "Objectif atteint"], ["var(--rouge)", "Perte maximale"], ["", innerWidth < 900 ? "Trajets illustrés" : "Trajets illustrés, proportions simulées"]], parcours: [["", "26 novembre"], ["", `${D.taille.commits} commits`], ["", "22 décembre"]],
+    prop: [["var(--accent)", "Objectif atteint"], ["var(--rouge)", "Perte maximale"], ["", innerWidth < 900 ? "Trajets illustrés" : "Trajets illustrés, proportions simulées"]], parcours: [["", jourFr(D.jours[0][0])], ["", `${D.taille.commits} commits`], ["", jourFr(D.jours.at(-1)[0])]],
     agents: D.agents.noeuds.slice(1).map(([n], k) => [COUL[k + 1], n]),
     methode: [["", "1. Phénomène"], ["", "2. Frais"], ["", "3. Prop firm"]] })[vue].map(([c, t]) => `<div class="on">${c ? `<i class="carre" style="background:${c}"></i>` : ""}<span>${t}</span></div>`).join("");
 }
@@ -208,11 +208,11 @@ function avance(s, mort) {
 /* ---------- Étiquettes accrochées à la scène ---------- */
 function poseReperes() {
   const h = $("#reperes"), P = {
-    labo: [[() => S.axe(.36, S.haut ? 1.02 : .62, 0), "Phénomène", "7 passent"], [() => S.axe(.64, S.haut ? .82 : .62, 0), "Frais", "0 passe"], [() => S.axe(.88, S.haut ? .82 : .62, 0), "Prop firm", "jamais atteint"]],
-    essais: [[() => S.colonne(38.2, 0), "0", ""], [() => S.colonne(38.2, .08), "0,08 R", ""]],
+    labo: [[() => S.axe(.36, S.haut ? 1.02 : .62, 0), "Phénomène", `${D.essais.filter(e => e.porte === 2).length} passent`], [() => S.axe(.64, S.haut ? .82 : .62, 0), "Frais", "0 passe"], [() => S.axe(.88, S.haut ? .82 : .62, 0), "Prop firm", "jamais atteint"]],
+    essais: [[() => S.colonne(D.essais.length + .2, 0), "0", ""], [() => S.colonne(D.essais.length + .2, .08), "0,08 R", ""]],
     marches: [...Object.keys(D.contamination).map((m, z) => [() => S.cellule(-1, z), m, ""]), ...[0, 5, 10, 16].map(x => [() => S.cellule(x, -1), String(D.ans[x]), ""])],
     prop: [[() => S.ligne(S.haut ? .72 : .93, S.lim[0]), "Objectif", ""], [() => S.ligne(S.haut ? .72 : .93, 0), "Départ", ""], [() => S.ligne(S.haut ? .72 : .93, -S.lim[1]), "Perte max", ""]],
-    parcours: D.jours.map(([j, n], k) => [j, n, k]).filter(x => S.haut ? [6, 15].includes(x[2]) : [0, 6, 8, 15, D.jours.length - 1].includes(x[2])).map(([j, n, k]) => [() => S.crete(k), jourFr(j).replace("novembre", "nov.").replace("décembre", "déc."), `${n} commit${n > 1 ? "s" : ""}`]),
+    parcours: D.jours.map(([j, n], k) => [j, n, k]).filter(x => S.haut ? pics.slice(1, 3).includes(x[2]) : pics.includes(x[2])).map(([j, n, k]) => [() => S.crete(k), jourFr(j).replace("novembre", "nov.").replace("décembre", "déc."), `${n} commit${n > 1 ? "s" : ""}`]),
     agents: D.agents.noeuds.map(([n, v], k) => [() => { const q = S.agent(k); if (k === 4) return [q[0] - (S.haut ? .26 : .3), q[1] + .03, 0]; return [q[0], q[1] - (S.haut ? .12 : .17) * (k === 5 ? 1.2 : 1), 0]; }, n, v]),
     idees: [], methode: [],
   }[vue];
@@ -261,7 +261,7 @@ function cycle(dt) {
 function pointe(x, y) {
   const pres = (l, r) => { let b = null, m = r * r; l.forEach(([p, v]) => { const q = S.projette(p), d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < m) { m = d; b = v; } }); return b; };
   if (vue === "labo") { const l = []; D.essais.forEach((e, i) => { const f = e.porte === 2 ? .64 : .36; for (let s = .03; s <= f; s += .02) l.push([S.fil(i, s), [i, s]]); }); return pres(l, 26); }
-  if (vue === "essais") { const i = Math.round((x / S.w * 2 - 1) / (2 * .88 / 38) + 18.5); return i >= 0 && i < 38 && y > S.h * .2 && y < S.h * .82 ? i : null; }
+  if (vue === "essais") { const i = Math.round((x / S.w * 2 - 1) / (2 * .88 / D.essais.length) + (D.essais.length - 1) / 2); return i >= 0 && i < D.essais.length && y > S.h * .2 && y < S.h * .82 ? i : null; }
   if (vue === "marches") { const l = []; Object.keys(D.contamination).forEach((m, z) => D.ans.forEach((a, k) => l.push([S.cellule(k, z), [k, z]]))); return pres(l, 40); }
   if (vue === "idees") return pres(D.idees.map((e, i) => [S.noeud(i), i]), 70);
   if (vue === "parcours") { let b = null, m = 40; D.jours.forEach((j, k) => { const d = Math.abs(S.projette(S.crete(k))[0] - x); if (d < m) { m = d; b = k; } }); return y > S.h * .15 && y < S.h * .8 ? b : null; }
@@ -320,16 +320,27 @@ function dessineReperes() {
   const vu = Math.max(0, (S.mix - .75) * 4);
   reperes.forEach(([f, el]) => { const [x, y] = S.projette(f()); el.style.opacity = vu; el.style.transform = `translate(${Math.min(x, S.w - 70)}px,${y}px) translate(${vue === "parcours" ? "-50%,-125%" : vue === "prop" ? "-50%,-120%" : vue === "labo" ? "-50%,-100%" : vue === "marches" ? "-50%,-50%" : vue === "agents" ? "-50%,0" : "-30%,-50%"})`; });
 }
+// Les phrases d'en-tête suivent les données : rien n'est écrit en dur.
+let pics = [];
+function phrases() {
+  const n = (l, f) => l.filter(f).length, c = Object.entries(D.contamination), E = ["Zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix"];
+  const m = c.filter(([, l]) => l.includes(0)).map(([k]) => k), v = { N: D.essais.length, P: n(D.essais, e => e.porte === 2), Z: n(D.essais, e => e.net < 0), R: D.registre.length, F: D.familles.length, J: D.agents.rejeu.length, I: D.idees.length, C: n(D.idees, i => i.statut === "candidate"), S: Object.keys(D.sources).length,
+    V: n(c.flatMap(([, l]) => l), x => x === 0), VT: c.length * D.ans.length, MV: m.length > 1 ? m.slice(0, -1).join(", ") + " et " + m.at(-1) : m[0] || "aucun marché", E: E[D.suite.length] || D.suite.length, D0: jourFr(D.debut), D1: jourFr(D.maj) };
+  for (const V of Object.values(VUES)) for (const k of ["p", "s"]) V[k] = V[k].replace(/\{(\w+)\}/g, (t, x) => v[x] ?? t);
+  // Repères du relief : premier jour, trois sommets assez espacés, dernier jour.
+  const f = D.jours.length - 1, L = []; [...D.jours.keys()].sort((a, b) => D.jours[b][1] - D.jours[a][1]).forEach(k => { if (L.length < 3 && k > 3 && k < f - 3 && L.every(x => Math.abs(x - k) > (L.length < 2 ? 1 : 4))) L.push(k); }); pics = [0, ...L, f];
+}
 async function lance() {
   D = await (await fetch("data/labo.json")).json(); D.essais.forEach(e => { for (const k of ["nom", "regle"]) e[k] = e[k].replaceAll("≥ ", "≥\u00a0"); });
+  phrases();
   // L'ordre du cycle alterne : un essai qui passe la première porte, puis des essais arrêtés avant.
   const a = D.essais.map((e, i) => [e, i]), p2 = a.filter(x => x[0].porte === 2).map(x => x[1]), p1 = a.filter(x => x[0].porte === 1).map(x => x[1]);
   p2.sort((x, y) => D.essais[y].brut - D.essais[x].brut); while (p1.length || p2.length) { if (p2.length) ordre.push(p2.shift()); for (let k = 0; k < 4 && p1.length; k++) ordre.push(p1.splice((k * 11 + 5) % p1.length, 1)[0]); }
   sel = ordre[0];
-  $("#chiffres").innerHTML = [["Essais comptés", 38], ["Effets réels avant frais", 7], ["Validés", 0], ["Tests du logiciel", D.tests.at(-1)[1]]].map(([t, v]) => `<div><dt>${t}</dt><dd data-v="${v}">${nb(v)}</dd></div>`).join("");
+  $("#chiffres").innerHTML = [["Essais comptés", D.essais.length], ["Effets réels avant frais", D.essais.filter(e => e.porte === 2).length], ["Validés", 0], ["Tests du logiciel", D.tests.at(-1)[1]]].map(([t, v]) => `<div><dt>${t}</dt><dd data-v="${v}">${nb(v)}</dd></div>`).join("");
   if (!calme) $$("#chiffres dd").forEach(d => { const v = +d.dataset.v, t0 = performance.now(), f = t => { const x = Math.min(1, (t - t0) / 1300); d.textContent = nb(Math.round(v * (1 - (1 - x) ** 4))); if (x < 1) requestAnimationFrame(f); }; f(t0); });
-  $("#pied").innerHTML = `<span>Données : HistData, barres d'une minute, 2010-2019. Ce sont des CFD, pas des futures.</span><span>Projet de recherche, pas un conseil en investissement. Mis à jour le 22 décembre 2026.</span>`;
-  try { S = new Scene($("#toile"), D.essais, D.contamination, D.idees, D.jours); } catch (e) { console.error(e); $("#scene").classList.add("sans-cible"); $("#commandes").hidden = true; }
+  $("#pied").innerHTML = `<span>Données : HistData, barres d'une minute, 2010-2019. Ce sont des CFD, pas des futures.</span><span>Projet de recherche, pas un conseil en investissement. Mis à jour le ${dateFr(D.vu)}.</span>`;
+  try { S = new Scene($("#toile"), D.essais, D.contamination, D.idees, D.jours, D.registre.length); } catch (e) { console.error(e); $("#scene").classList.add("sans-cible"); $("#commandes").hidden = true; }
   document.addEventListener("input", e => { if (e.target.closest("#calc")) calcule(); });
   addEventListener("hashchange", () => { afficher(); scrollTo({ top: 0, behavior: calme ? "auto" : "smooth" }); });
   const etatAuto = () => { $("#auto").textContent = auto ? "Pause" : "Lecture"; $("#auto").setAttribute("aria-pressed", auto); }; etatAuto();

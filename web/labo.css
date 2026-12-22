@@ -93,7 +93,7 @@ ol.choix li::before { content: counter(c); font: 600 15px/1.5 var(--mono); color
 
 .entonnoir { display: grid; gap: 10px; } .entonnoir > div { display: grid; grid-template-columns: 118px 1fr 34px; align-items: center; gap: 14px; }
 .entonnoir em { font-style: normal; color: var(--gris); } .entonnoir b { font: 600 20px/1 var(--mono); color: var(--blanc); text-align: right; }
-.segs { display: grid; grid-template-columns: repeat(38, 1fr); gap: 2px; height: 22px; } .segs i { background: #26282f; transform: scaleY(.35); transition: background .4s, transform .6s var(--sort); transition-delay: calc(var(--k) * 16ms); } .vu .segs i.p { background: var(--accent); transform: none; }
+.segs { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; height: 22px; } .segs i { background: #26282f; transform: scaleY(.35); transition: background .4s, transform .6s var(--sort); transition-delay: calc(var(--k) * 16ms); } .vu .segs i.p { background: var(--accent); transform: none; }
 
 .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; } .fam + .fam { margin-top: 22px; }
 .fam p { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: var(--gris); font-size: 14px; } .fam p b { font-weight: 500; color: var(--blanc); }

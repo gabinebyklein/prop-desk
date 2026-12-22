@@ -6,15 +6,16 @@
 const LIENS = [[0, 1, .07], [1, 2, .12], [1, 3, -.12], [1, 4, .62], [1, 5, .05], [2, 5, .1], [3, 5, -.1], [4, 5, .06], [5, 1, .16], [1, 0, .07], [5, 2, .1], [5, 3, -.1]];
 const PORTES = [.36, .64, .88], TAU = Math.PI * 2, OR = 2.399963;
 
-const VERT = `#version 300 es
+// NE essais, NI idées, NR lignes de registre : tailles lues dans les données.
+const VERT = (NE, NI, NR) => `#version 300 es
 precision highp float;
 in vec4 aA; in vec4 aR; in vec3 aC;
-uniform vec4 uE[38];
+uniform vec4 uE[${NE}];
 uniform float uT, uMix, uPx, uSel, uSelF, uPulse, uAge, uCache;
 uniform int uDe, uA;
 uniform vec2 uHalf, uRot, uOff; uniform vec3 uChoc; uniform vec3 uC1, uC2;
 uniform vec2 uCell;
-uniform float uHov, uTaux, uJ[60], uNJ; uniform vec2 uLim; uniform vec4 uN[13]; uniform float uNe[13];
+uniform float uHov, uTaux, uJ[60], uNJ; uniform vec2 uLim; uniform vec4 uN[${NI}]; uniform float uNe[${NI}];
 uniform vec4 uG[6]; uniform vec4 uL[12];
 out vec4 vC;
 const float TAU=6.2831853;
@@ -39,7 +40,7 @@ vec3 poussiere(float k){ return vec3((aR.x*2.-1.)*uHalf.x*1.3,(aR.y*2.-1.)*1.15,
 
 vec3 equipe(float n){ return n<.5?vec3(1.):n<1.5?vec3(.78,.80,.88):n<2.5?vec3(.18,.86,.95):n<3.5?vec3(1.,.66,.18):n<4.5?vec3(.62,.36,1.):vec3(1.,.24,.58); }
 void forme(int f, out vec3 p, out vec4 c){
-  int i=int(aA.x+.5); vec4 e=uE[clamp(i,0,37)]; bool sel=abs(aA.x-uSel)<.5; float actif=uSelF;
+  int i=int(aA.x+.5); vec4 e=uE[clamp(i,0,${NE - 1})]; bool sel=abs(aA.x-uSel)<.5; float actif=uSelF;
   p=vec3(0.); c=vec4(0.);
   if(aA.z>1.5){ p=poussiere(1.); c=vec4(mix(uC1,vec3(1.),.4),.10+.14*fract(aR.w*7.)); return; }
   if(f==0){
@@ -79,7 +80,7 @@ void forme(int f, out vec3 p, out vec4 c){
       p=vec3(x,y0+(seuil?.08*K:0.),(aR.y-.5)*.02); float t=seuil?step(.5,fract(aR.x*60.)):1.;
       c=vec4(vec3(1.),(seuil?.5:.7)*t); return;
     }
-    float pas=2.*W/38.; float x=(aA.x-18.5)*pas; bool av=aR.x<.34; float f1=fract(aA.y+uT*(av?.03:.055));
+    float pas=2.*W/${NE}.; float x=(aA.x-${((NE - 1) / 2).toFixed(1)})*pas; bool av=aR.x<.34; float f1=fract(aA.y+uT*(av?.03:.055));
     float v=av? e.y*aR.y : e.z*pow(f1,.8);
     float an=aR.z*TAU, r=pas*.36*sqrt(aR.w);
     p=vec3(x+cos(an)*r, y0+v*K, sin(an)*r*2.5);
@@ -108,7 +109,7 @@ void forme(int f, out vec3 p, out vec4 c){
     c=vec4(k,a); return;
   }
   if(f==4){
-    int n=i-(i/13)*13; vec4 q=uN[n]; float et=uNe[n]; bool vu=abs(uCell.x-float(n))<.5;
+    int n=i-(i/${NI})*${NI}; vec4 q=uN[n]; float et=uNe[n]; bool vu=abs(uCell.x-float(n))<.5;
     vec3 c0=vec3(q.xy,q.z)+vec3(sin(uT*.31+float(n)*1.7),cos(uT*.27+float(n)*2.3),0.)*.012;
     float O=haut()?.115:.17; float R0=(et>2.5?.085:et>1.5?.07:.05)*(haut()?.72:.9); vec3 kc=et>2.5?vec3(1.):et>1.5?uC1:et>.5?vec3(1.,.36,.24):vec3(.26,.29,.36);
     if(aA.z>.5){ float an=aR.x*TAU+uT*.1; float r=O+.004*aR.y; p=c0+vec3(cos(an)*r,sin(an)*r*.92,sin(an+float(n))*.05); c=vec4(kc,.32); return; }
@@ -157,10 +158,10 @@ void forme(int f, out vec3 p, out vec4 c){
     float pq=exp(-pow((t-fract(uT*.55+br*.12))*9.,2.));
     c=vec4(mix(equipe(l.x),vec3(1.),l.w*(.25+.6*pq)),.12+l.w*(.45+1.6*pq)); return;
   }
-  if(aA.z>.5){ float u=aR.x; p=mix(helice(floor(u*18.)/17.,0.),helice(floor(u*18.)/17.,3.1416),aR.y); c=vec4(uC1,.16); return; }
+  if(aA.z>.5){ float u=aR.x; p=mix(helice(floor(u*${NR}.)/${NR - 1}.,0.),helice(floor(u*${NR}.)/${NR - 1}.,3.1416),aR.y); c=vec4(uC1,.16); return; }
   if(aR.x<.46){
-    float n=floor(aR.y*18.); float u=n/17.; float zz=aR.z*2.-1., aa=aA.y*TAU, hh=fract(aR.w*37.); vec3 dir=vec3(cos(aa)*sqrt(1.-zz*zz),sin(aa)*sqrt(1.-zz*zz),zz);
-    float bat=exp(-pow(fract(uT*.11)*20.-1.-n,2.)*.8);
+    float n=floor(aR.y*${NR}.); float u=n/${NR - 1}.; float zz=aR.z*2.-1., aa=aA.y*TAU, hh=fract(aR.w*37.); vec3 dir=vec3(cos(aa)*sqrt(1.-zz*zz),sin(aa)*sqrt(1.-zz*zz),zz);
+    float bat=exp(-pow(fract(uT*.11)*${NR + 2}.-1.-n,2.)*.8);
     p=helice(u,0.)+dir*(.034+.012*bat)*(hh<.16?1.5+hh*6.:1.);
     bool vis=abs(n-uCell.x)<.5; c=vec4(vis?vec3(1.):mix(uC1,vec3(1.),.25+.75*bat),vis?.9:.34+.7*bat);
   } else {
@@ -195,14 +196,15 @@ precision mediump float; in vec4 vC; out vec4 o;
 void main(){ float r=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.15,r); o=vec4(vC.rgb*a,1.); }`;
 
 export class Scene {
-  constructor(canvas, essais, contamination, idees, jours) {
+  constructor(canvas, essais, contamination, idees, jours, lignes) {
+    this.lignes = lignes; this.pic = Math.max(...jours.map(j => j[1]));
     this.c = canvas; this.essais = essais; this.mobile = innerWidth < 760;
     const gl = this.gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("WebGL2 indisponible");
     this.e = essais.map((x, i) => [x.porte === 2 ? PORTES[1] : PORTES[0], x.brut, x.net, (i * OR) % TAU]);
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const p = this.p = gl.createProgram();
-    gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p);
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT(essais.length, idees.length, lignes))); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     gl.useProgram(p);
     const cellules = Object.values(contamination).flatMap((l, z) => l.map((n, x) => [x, z, n]));
@@ -211,13 +213,13 @@ export class Scene {
     for (let k = 0; k < N; k++) {
       const q = al(), genre = q < .9 ? 0 : q < .975 ? 1 : 2, o = k * 11;
       const cel = cellules[Math.floor(al() * cellules.length)];
-      D.set([Math.floor(al() * 38), al(), genre, al(), al(), al(), al(), al(), cel[0], cel[1], cel[2]], o);
+      D.set([Math.floor(al() * essais.length), al(), genre, al(), al(), al(), al(), al(), cel[0], cel[1], cel[2]], o);
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, D, gl.STATIC_DRAW);
     [["aA", 4, 0], ["aR", 4, 16], ["aC", 3, 32]].forEach(([n, t, d]) => { const l = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, t, gl.FLOAT, false, 44, d); });
     this.u = new Proxy({}, { get: (o, n) => o[n] ??= gl.getUniformLocation(p, n) });
     gl.uniform4fv(this.u.uE, new Float32Array(this.e.flat()));
-    this.idees = idees; this.jours = jours; gl.uniform1fv(this.u["uJ[0]"], new Float32Array(jours.slice(-60).map(j => j[1]))); gl.uniform1f(this.u.uNJ, jours.length);
+    this.idees = idees; this.jours = jours; gl.uniform1fv(this.u["uJ[0]"], new Float32Array(jours.map(j => j[1] / this.pic * 40))); gl.uniform1f(this.u.uNJ, jours.length);
     gl.uniform1fv(this.u["uNe[0]"], new Float32Array(idees.map(i => ({ candidate: 3, testee: 2, rejetee_avant_experience: 1 })[i.statut] ?? 0)));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(.008, .008, .012, 1);
     Object.assign(this, { t: 0, de: 0, a: 0, mix: 1, sel: -1, selF: 0, hov: -1, taux: .12, vTaux: .12, lim: [1, .8], vLim: [1, .8], pulse: -1, flux: new Array(12).fill(0), vFlux: new Array(12).fill(0), feu: new Array(6).fill(0), vFeu: new Array(6).fill(0), vOff: [0, 0], age: 9, choc: [0, 0, 0], cell: [-1, -1], rot: [0, 0], vise: [0, 0], off: [0, 0], c1: [1, .24, .6], c2: [.4, .25, 1], v1: [1, .24, .6], v2: [.4, .25, 1], part: 1, lent: 0, cache: 0 });
@@ -238,18 +240,18 @@ export class Scene {
   rayon(s) { const a = Math.exp(-(((s - .36) / .12) ** 2)), b = Math.exp(-(((s - .64) / .09) ** 2)), m = Math.min(1, s / .72); return (.94 + (.46 - .94) * m * m * (3 - 2 * m)) * (1 - .66 * a - .5 * b) + .06 * (1 - s); }
   axe(s, y, z) { return this.haut ? [y * this.demi[0] * .95, .66 - 1.15 * s, z * .5] : [(s * 2 - 1) * this.demi[0] * .95, y * .8, z * .8]; }
   fil(i, s) { const g = this.e[i][3] + s * 4.6 + this.t * .09, r = this.rayon(s); return this.axe(s, Math.cos(g) * r, Math.sin(g) * r); }
-  colonne(i, v) { return [(i - 18.5) * 2 * this.demi[0] * .88 / 38, (this.haut ? .26 : .2) + v * (this.haut ? 1.35 : 1.75), 0]; }
+  colonne(i, v) { return [(i - (this.e.length - 1) / 2) * 2 * this.demi[0] * .88 / this.e.length, (this.haut ? .26 : .2) + v * (this.haut ? 1.35 : 1.75), 0]; }
   cellule(x, z, h = 0) {
     const W = this.demi[0] * (this.haut ? .76 : .8), ti = this.haut ? .95 : .78, Z = ((z + .5) / 4 - 1) * (this.haut ? .52 : .7);
     return [((x + .5) / 17 * 2 - 1) * W, h * Math.sin(1.5708 - ti + .55) - Z * Math.sin(ti) + (this.haut ? .2 : .04), Z * Math.cos(ti) + h * .3];
   }
-  perle(n) { const u = n / 17, g = u * 12.5 + this.t * .28, r = this.haut ? .5 * this.demi[0] : .36, l = u * 2 - 1; return this.haut ? [Math.cos(g) * r, .12 - l * .55, Math.sin(g) * r] : [l * this.demi[0] * .88, Math.cos(g) * r, Math.sin(g) * r]; }
+  perle(n) { const u = n / (this.lignes - 1), g = u * 12.5 + this.t * .28, r = this.haut ? .5 * this.demi[0] : .36, l = u * 2 - 1; return this.haut ? [Math.cos(g) * r, .12 - l * .55, Math.sin(g) * r] : [l * this.demi[0] * .88, Math.cos(g) * r, Math.sin(g) * r]; }
   noeud(i) {
-    const c = this.haut ? 3 : 5, l = Math.floor(i / c), n = l === Math.floor(12 / c) ? 13 - l * c : c, x = n === 1 ? 0 : (i % c - (n - 1) / 2) / ((c - 1) / 2);
-    return this.haut ? [x * this.demi[0] * .66, .52 - l * .23 + (i % 2) * .04, Math.sin(i * 1.7) * .12] : [x * this.demi[0] * .74 + (l % 2) * .06, .37 - l * .37 + (i % 2 ? -.045 : .045), Math.sin(i * 1.7) * .22];
+    const c = this.haut ? 3 : 5, l = Math.floor(i / c), N = this.idees.length, d = Math.floor((N - 1) / c), n = l === d ? N - l * c : c, e = Math.min(1, (this.haut ? 4 : 2) / Math.max(1, d)), x = n === 1 ? 0 : (i % c - (n - 1) / 2) / ((c - 1) / 2);
+    return this.haut ? [x * this.demi[0] * .66, .52 - l * .23 * e + (i % 2) * .04, Math.sin(i * 1.7) * .12] : [x * this.demi[0] * .74 + (l % 2) * .06, .37 - l * .37 * e + (i % 2 ? -.045 : .045), Math.sin(i * 1.7) * .22];
   }
   crete(k) {
-    const r = .62, h = (this.jours[k][1] / 40) ** .72, W = this.demi[0] * (this.haut ? .9 : .92);
+    const r = .62, h = (this.jours[k][1] / this.pic) ** .72, W = this.demi[0] * (this.haut ? .9 : .92);
     return [(k / (this.jours.length - 1) * 2 - 1) * W * (.72 + .28 * r), h * (this.haut ? .74 : .7) + .02 - .12 - r * .3 + (this.haut ? .1 : 0), (r - .5) * 1.3];
   }
   ligne(x, v) { return [x * this.demi[0] * .88, (this.haut ? .12 : .1) + v * (this.haut ? .36 : .44), 0]; }
