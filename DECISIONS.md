@@ -3,7 +3,7 @@
 ## 2026-12-02
 - **Protocole** (labo/plan.toml) : exploration 2010-2014, construction 2015-2019, validation 2020-2023 (une ouverture),
   final 2024 → (autorisation écrite de Gabin). Univers figé : NQ, ES, RTY, YM, ZN, CL, GC, 6E.
-- **Contamination** : la recherche bot-trading/quant n'a lu que 2020-2026 ; NQ 2010-2019 a servi aux familles
+- **Contamination** : la recherche privée n'a lu que 2020-2026 ; NQ 2010-2019 a servi aux familles
   Prop Desk I001-I018. Les autres marchés ont servi de variables 2020-2026. Détail : labo/contamination.toml.
 - **Statistiques retenues** : bootstrap stationnaire (blocs ~ n^(1/3)) ; regroupement par date pour plusieurs marchés ;
   Romano-Wolf aux portes ; Benjamini-Yekutieli en exploration seulement ; DSR sur les finalistes avec le nombre
@@ -49,7 +49,7 @@
   le niveau 3 n'a de sens qu'après une stratégie validée aux niveaux 1 et 2.
 - **Séance du dimanche** : desk/autonome.py remplace l'ancienne agence (qui contournait le laboratoire). Une expérience par
   semaine, famille du catalogue, grille dans les bornes, construction seulement, doublons et sauvetages refusés par le code.
-- **Démo papier arrêtée** (2 déc) : launchd com.gabin.orbpapier déplacé dans ~/bot-trading/quant/archives/ ;
+- **Démo papier arrêtée** (2 déc) : launchd com.gabin.orbpapier déplacé dans un dossier privé ;
   ORB et cassure 10:00 rejetées (D1), F1-F4 et boîte 12:00 jamais validées. Aucune n'est candidate.
 - **Archives des familles** (labo/archives.toml) : une famille rejetée sur un marché, y compris avant le moteur
   (I001-I018, quant), est refusée sur ce marché, par le code, pour toute proposition.

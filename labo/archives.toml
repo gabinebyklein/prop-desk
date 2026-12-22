@@ -1,6 +1,6 @@
 # Familles REJETÉES par marché, y compris avant le moteur générique. Une proposition (autonome ou non) d'une
 # famille archivée sur un de ces marchés est refusée : ce serait un « sauvetage » par variante voisine.
-# Établi le 2026-12-02 d'après registre/idees.jsonl, ~/bot-trading/quant/JOURNAL.md et labo/registre.jsonl.
+# Établi le 2026-12-02 d'après registre/idees.jsonl, un journal privé et labo/registre.jsonl.
 [[archive]]
 famille = "orb"
 marches = ["NQ", "ES", "GC", "6E"]

@@ -6,6 +6,25 @@ Page du projet : https://prop-desk-drab.vercel.app. Le code de la page est dans 
 
 Des agents Claude proposent et critiquent des hypothèses. Du code Python déterministe teste et décide. Aucun agent ne peut changer un verdict ni passer un ordre.
 
+## Qui fait quoi
+
+Projet de **Gabin Eby Klein**, étudiant en première année de gestion à l'iaelyon (Lyon).
+
+- **Moi** : la direction du projet, l'autorisation de chaque expérience et de chaque dépense, les arbitrages quand les audits se contredisent.
+- **Les agents IA (Claude)** : l'écriture du code et des tests, la lecture des articles, la relecture croisée.
+- **Le code** : le verdict. Ni moi ni l'IA ne pouvons déclarer une stratégie valide à la main.
+
+## Ce qui est public, ce qui ne l'est pas
+
+| Public | Privé |
+|---|---|
+| Le moteur de test, le juge, le simulateur de prop firm | Les idées en cours |
+| Les tests automatiques | Les réglages et les horaires encore sensibles |
+| Les essais rejetés et leurs résultats | Toute règle qui passerait les tests |
+| L'empreinte de chaque ligne du registre (`labo/registre-public.jsonl`) | Le registre complet et les données |
+
+Dans la bibliothèque d'idées, les deux fiches « candidates » sont des **exemples inventés**, pour montrer le format.
+
 ## État au 22 décembre 2026
 
 - **38 essais comptés, 0 avantage validé.** 7 montrent un effet réel avant frais, aucun ne passe le seuil après frais.
@@ -32,7 +51,7 @@ Un accueil qui se déroule et quatre pages : Résultats, Recherche, Agents, Mét
 - Le projet passe des CFD (FTMO, MT5) aux **futures** (Lucid Trading). Les règles officielles de Lucid sont saisies mais **verrouillées** tant que le prix et le mode de déclenchement de la perte maximale ne sont pas confirmés.
 
 - **Moteur d'expérience générique** (`desk/moteur.py`) : une idée = un module de famille (`desk/familles/`) + un pré-enregistrement. Le juge rend **trois verdicts séparés** : le phénomène existe-t-il avant frais ? la stratégie est-elle rentable après frais ? est-elle exploitable aux règles d'une prop firm ?
-- **D3, dérive de nuit** : premier **phénomène réel** détecté (acheter le Nasdaq ou le S&P à minuit, revendre à 3 h : +0,19 R avant frais, positif 5 années sur 5, absent sur l'or et l'euro), mais **stratégie rejetée** : les frais de futures mangent l'effet.
+- **D3, dérive de nuit** : premier **phénomène réel** détecté (acheter le Nasdaq ou le S&P la nuit, à heure fixe : +0,19 R avant frais, positif 5 années sur 5, absent sur l'or et l'euro), mais **stratégie rejetée** : les frais de futures mangent l'effet.
 - **D4 et D5** : le retour après excès n'existe pas sur ES, l'or et l'euro ; le **momentum de fin de séance existe les jours agités** (+0,20 R avant frais, prédiction écrite d'avance confirmée), mais les frais d'une demi-heure le rendent non rentable. Deux phénomènes réels, deux stratégies rejetées : les **frais réels** sont désormais l'incertitude qui décide, et ils doivent être mesurés, pas supposés.
 - **Filtre de viabilité économique** (`desk/couts.py`) : pour chaque contrat (NQ, MNQ, ES, MES, GC…), le moteur calcule le coût physique minimal d'un aller-retour (1 tick d'écart + commissions Lucid), l'effet avant frais nécessaire pour passer la porte, la marge restante, et rejette tout de suite une stratégie qui ne peut mathématiquement pas couvrir ses coûts.
 - **L1, ligne de base Lucid** : pour un trader sans avantage, LucidFlex n'a aucune « valeur de loterie » (au plus 4 % des trajectoires obtiennent un retrait) : contrairement au FTMO 2-Step, seul un vrai avantage peut le rendre rentable.
@@ -49,7 +68,7 @@ Ce qui empêche de « trouver » une stratégie par hasard puis de se convaincre
 | **Pré-enregistrement** : règles, marchés, périodes et critère de décision écrits AVANT le test, puis figés par une empreinte sha256. Une retouche après coup est détectée et refusée : nouvelle version = un essai de plus. | `desk/labo.py`, `labo/prereg/` |
 | **Périodes protégées** : exploration 2010-2014, construction 2015-2019, validation 2020-2023 (ouverte une seule fois par hypothèse et par marché), test final 2024 → **verrouillé** (il faut une autorisation écrite, liée à l'empreinte du pré-enregistrement). | `labo/plan.toml`, `desk/labo.acces` |
 | **Registre de contamination** : quelles années de quels marchés ont déjà été regardées, par quoi. Une expérience qui les touche doit le déclarer. | `labo/contamination.toml` |
-| **Registre chaîné** : chaque expérience (version du code, empreinte des données, paramètres, résultats, verdict) s'ajoute avec l'empreinte de la ligne précédente ; une ligne retouchée casse la chaîne. | `labo/registre.jsonl` |
+| **Registre chaîné** : chaque expérience (version du code, empreinte des données, paramètres, résultats, verdict) s'ajoute avec l'empreinte de la ligne précédente ; une ligne retouchée casse la chaîne. | `labo/registre-public.jsonl` (empreintes), `desk/labo.py` |
 | **Verdicts par du code** : seul `desk/portes.py` déclare une hypothèse rejetée ou retenue ; un verdict écrit à la main est refusé par le registre. | `desk/portes.py` |
 | **Statistiques adaptées** : bootstrap par blocs stationnaires (dépendance entre jours), regroupement par date (plusieurs marchés le même jour = une observation), Romano-Wolf (tests multiples corrélés), Benjamini-Yekutieli (exploration), Deflated Sharpe Ratio, PBO par CSCV. | `desk/stats.py` |
 | **Contrôle des données (E0)** : horloge vérifiée année par année (profil été contre hiver, et contre NQ ou contre le pic des chiffres de 08:30), séances incomplètes écartées selon une règle fixée avant tout résultat. | `desk/marches.py` |
@@ -151,4 +170,4 @@ firmes/              une fiche de règles par firme, sources et date
 web/                 la page du projet
 ```
 
-Conçu avec Claude (Claude Code). Licence MIT.
+Conçu avec Claude (Claude Code). Tous droits réservés, lecture libre : voir [LICENSE](LICENSE).

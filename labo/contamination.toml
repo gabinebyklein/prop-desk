@@ -1,6 +1,5 @@
 # Registre de contamination : quelles données ont déjà été regardées, par quoi, et à quel degré.
-# Établi le 2026-12-02 à partir des journaux (bot-trading/quant/JOURNAL.md, HYPOTHESES.md,
-# prop-desk/registre/idees.jsonl, bot-trading/stdv/etude-dutchy) et des fichiers présents sur le disque.
+# Établi le 2026-12-02 à partir des journaux de recherche et des fichiers présents.
 # niveau : direct   = le rendement de ce marché a servi à construire, régler ou juger une règle ;
 #          indirect = le marché a servi de VARIABLE pour prédire un autre marché ;
 #          correle  = jamais regardé, mais chocs du jour communs avec un marché « direct » (même période).
@@ -12,7 +11,7 @@ marche = "NQ"
 debut = "2010-11-15"
 fin = "2019-12-31"
 niveau = "direct"
-par = "Prop Desk I001-I018 : familles orb (I001, I003, I015), momentum (I002), gap, donchian, retour (I006-I010, I012), stdv (I016-I018) ; toutes rejetées à la construction"
+par = "Prop Desk I001-I018 : familles orb (I001, I003, I015), momentum (I002), gap, donchian, retour (I006-I010, I012), autre (I016-I018) ; toutes rejetées à la construction"
 source = "registre/idees.jsonl"
 
 [[entree]]
@@ -20,15 +19,15 @@ marche = "NQ"
 debut = "2020-01-01"
 fin = "2026-11-13"
 niveau = "direct"
-par = "quant : 1 603 560 règles (decouverte.py) + rr_eleve 1 885 464 règles, coffre ouvert 2 fois ; ORB jours calmes ; cassure 10:00 ; H1-H20 ; StDv ; étude Dutchy ; Prop Desk contrat_seul (pile ou face)"
-source = "bot-trading/quant/JOURNAL.md ; nq_1m.pkl = 2020-01-01 → 2026-10-09"
+par = "recherche privée séparée, coffre déjà ouvert ; Prop Desk contrat_seul (pile ou face)"
+source = "journal privé"
 
 [[entree]]
 marche = "ES"
 debut = "2020-01-01"
 fin = "2026-10-09"
 niveau = "direct"
-par = "quant : ORB jours calmes sur S&P (orb_instr.py), cassure 10:00 version S&P, variables es_rel30 / es_r5 (facteurs.py)"
+par = "recherche privée séparée"
 source = "spxusd_1m.pkl = 2020-01-01 → 2026-10-09"
 
 [[entree]]
@@ -37,7 +36,7 @@ debut = "1993-01-01"
 fin = "2026-11-30"
 niveau = "indirect"
 par = "SPY journalier (Yahoo) dans H5, H7, H8, étude des états de marché : niveau JOURNALIER seulement"
-source = "bot-trading/quant/JOURNAL.md, HYPOTHESES.md"
+source = "journal privé"
 granularite = "journalier"
 
 [[entree]]

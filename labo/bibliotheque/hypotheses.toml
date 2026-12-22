@@ -3,6 +3,7 @@
 # les résultats publiés sont dans sources.toml. Aucune hypothèse n'est lancée parce qu'une publication existe :
 # toute candidate passe d'abord par V2 (préfiltre), puis par un pré-enregistrement, dans le mode autorisé.
 # statut : candidate | rejetee_avant_experience | testee | exclue
+# Version publique : HYP-003 et HYP-004 sont des exemples inventés. Les idées réellement candidates restent privées.
 
 [[hypothese]]
 id = "HYP-001"
@@ -61,61 +62,64 @@ raison_statut = "Abandonnée DÉFINITIVEMENT par Gabin le 2026-12-02, sans expé
 v2 = "V2 passé le 2026-12-02 : « à lancer » (coût min 0,026 R ; requis 0,118 R ; détectable 0,111 / 0,121 R) ; extension internationale (DAX, FTSE, Nikkei, niveau 1) étudiée le 2026-12-02 : détectable corrigé 0,126 R (ES+NQ, K eff. 1,04) → 0,101 R avec les 5 marchés, puissance 39 % → 58 % au mieux ; niveau 2 inchangé ; recommandation : abandon (docs/D6-INTERNATIONAL.md)"
 
 [[hypothese]]
+
 id = "HYP-003"
-titre = "Prime des jours d'annonces macro programmées"
-famille = "jours_annonces"
-mecanisme_cle = "prime de risque macroéconomique les jours d'annonce"
+titre = "EXEMPLE INVENTÉ : jours de pluie"
+famille = "exemple_pluie"
+mecanisme_cle = "humeur supposée des jours de pluie"
 categorie = "annonces"
-sources = ["S13"]
+sources = ["S12"]
 sources_contraires = []
-mecanisme = "Les investisseurs exigent une prime pour porter le risque macroéconomique les jours où des chiffres importants sont publiés (Savor & Wilson)."
-limites_etude = "Rendements journaliers 1958-2009 ; effet moyen modeste par jour (~10 pb d'écart) ; récence non vérifiée."
-transposabilite = "ES, NQ en futures, séance entière les jours d'annonce (CPI, emploi, FOMC) contre les autres jours."
+mecanisme = "Fiche fictive, là pour montrer le format et faire tourner les tests. Les vraies idées en cours sont privées."
+limites_etude = "Fiche fictive : la source citée illustre le format, elle ne soutient pas cette idée."
+transposabilite = "Sans objet."
 marches_candidats = ["ES", "NQ"]
 horizon = "une séance"
-fenetre = "séance 18:00 → 16:40 les jours d'annonce programmée"
-effet_attendu = "Publié : ~10 pb d'écart par jour (S13) ; estimation Claude : ~0,1 R."
+fenetre = "fictive"
+effet_attendu = "Valeur inventée."
 effet_attendu_R = 0.10
-justification = "Mécanisme macro distinct ; tenue longue."
-contre_hypothese = "Écart trop faible pour être mesuré en 5 ans ; ou disparu."
-invalidation = "Écart jours d'annonce - autres jours ≤ 0 avant frais."
+justification = "Exemple."
+contre_hypothese = "Exemple."
+invalidation = "Espérance ≤ 0 avant frais."
 lucid_compatible = true
-lucid_note = "Une séance à la fois ; les annonces sont autorisées chez Lucid (FAQ)."
-observations = { exploration = 150, construction = 150 }
+lucid_note = "Exemple."
+observations = { exploration = 200, construction = 200 }
 variantes_prevues = 1
-donnees = "gratuites + calendrier des publications (BLS, FOMC) à constituer depuis des sources officielles"
+donnees = "aucune"
 statut = "candidate"
-raison_statut = "Pertinente mais puissance probablement faible (~150 jours) : V2 tranchera."
-v2 = "V2 obligatoire : à faire après codage de la famille et du calendrier"
+raison_statut = "Exemple fictif, jamais testé."
+v2 = "V2 obligatoire : exemple"
+
 
 [[hypothese]]
+
 id = "HYP-004"
-titre = "Tournant du mois (besoins de liquidité de fin de mois)"
-famille = "tournant_mois"
-mecanisme_cle = "besoins de liquidité et flux autour de la fin de mois"
+titre = "EXEMPLE INVENTÉ : jours de pleine lune"
+famille = "exemple_lune"
+mecanisme_cle = "superstition supposée des jours de pleine lune"
 categorie = "calendrier"
-sources = ["S16", "S17", "S11"]
+sources = ["S19"]
 sources_contraires = []
-mecanisme = "Les besoins de liquidité institutionnels de fin de mois pèsent sur les prix avant les dates de paiement, puis se relâchent (Etula et al.) ; rendements concentrés au tournant du mois (Lakonishok & Smidt ; McConnell & Xu)."
-limites_etude = "Études sur données journalières ; amplitude récente non vérifiée ; la recherche quant H5 (rééquilibrage de fin de mois, QQQ/TLT) a été rejetée : mécanisme voisin, test différent."
-transposabilite = "ES, NQ (et l'or, l'euro en contrôle) : séances du dernier jour ouvré et des 3 premiers du mois, contre les autres séances."
+mecanisme = "Fiche fictive, là pour montrer le format et faire tourner les tests. Les vraies idées en cours sont privées."
+limites_etude = "Fiche fictive : la source citée illustre le format, elle ne soutient pas cette idée."
+transposabilite = "Sans objet."
 marches_candidats = ["ES", "NQ"]
 horizon = "une séance"
-fenetre = "séance 18:00 → 16:40, jours J-1 à J+3 du tournant du mois"
-effet_attendu = "Estimation Claude : ~0,05-0,15 R par séance d'écart tournant - reste."
-effet_attendu_R = 0.08
-justification = "Effet ancien, international (S17), avec un mécanisme récent documenté (S11) ; tenue longue."
-contre_hypothese = "Effet arbitré depuis sa publication ; ou reflet de la hausse générale."
-invalidation = "Écart tournant - reste ≤ 0 avant frais."
+fenetre = "fictive"
+effet_attendu = "Valeur inventée."
+effet_attendu_R = 0.10
+justification = "Exemple."
+contre_hypothese = "Exemple."
+invalidation = "Espérance ≤ 0 avant frais."
 lucid_compatible = true
-lucid_note = "Une séance à la fois."
-observations = { exploration = 240, construction = 240 }
-variantes_prevues = 2
-donnees = "gratuites (NQ, ES proxies)"
+lucid_note = "Exemple."
+observations = { exploration = 200, construction = 200 }
+variantes_prevues = 1
+donnees = "aucune"
 statut = "candidate"
-raison_statut = "Mécanisme distinct des familles testées ; voisinage avec H5 (quant, rejetée) déclaré."
-v2 = "V2 obligatoire : à faire après codage de la famille"
-voisins_connus = ["quant H5 : rééquilibrage de fin de mois (QQQ/TLT journalier), rejetée"]
+raison_statut = "Exemple fictif, jamais testé."
+v2 = "V2 obligatoire : exemple"
+
 
 [[hypothese]]
 id = "HYP-005"

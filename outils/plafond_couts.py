@@ -29,6 +29,8 @@ def plafonds(brut, net3):
 
 if __name__ == "__main__":
     for exp in ("D3", "D5"):
+        if not (LABO / f"{exp}.json").exists():        # D3 est privé dans la version publique
+            continue
         r = json.loads((LABO / f"{exp}.json").read_text())["construction"]["par_variante"]
         print(f"\n{exp} — variante : brut | 1 tick vaut | équilibre | porte E2 (condition d'espérance)")
         for v, x in r.items():

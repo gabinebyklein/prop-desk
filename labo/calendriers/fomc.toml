@@ -1,6 +1,6 @@
 # Jours d'annonce du FOMC (communiqué publié), réunions programmées + réunions exceptionnelles avec communiqué.
 # Source : federalreserve.gov/monetarypolicy/fomchistorical2009.htm … 2019.htm, lues le 2026-12-02.
-# 2020 → 2026 : liste de bot-trading/quant/seances.py (même convention : jour du communiqué).
+# 2020 → 2026 : liste de la recherche privée (même convention : jour du communiqué).
 # Exclues : conférences sans communiqué (2009-01-16, 2009-02-07, 2009-06-03, 2010-10-15, 2011-08-01,
 # 2011-11-28, 2013-10-16, 2014-03-04). 2019-10-11 = communiqué de la conférence du 4 octobre.
 dates = [

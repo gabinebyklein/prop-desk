@@ -53,9 +53,8 @@ Branche de travail : `labo` (locale, rien poussé). Tests : 113 verts. Registre 
   HYP-002 « rejetée avant expérience ».
 
 ## Prochaine tâche
-Prochaine session : RD2c (familles jours_annonces HYP-003, tournant_mois HYP-004), sans aucune expérience.
-Meme Desk : projet SÉPARÉ, à ouvrir dans une session dédiée (rien ici). En attendant : RD2c (familles jours_annonces,
-tournant_mois) sans aucune expérience.
+Prochaine session : RD2c (familles des deux idées candidates, privées), sans aucune expérience.
+Meme Desk : projet SÉPARÉ, à ouvrir dans une session dédiée (rien ici). En attendant : RD2c sans aucune expérience.
 
 ## En attente de Gabin
 - Programme et taille Lucid ; prix affiché au paiement.
