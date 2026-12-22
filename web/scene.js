@@ -15,7 +15,7 @@ uniform float uT, uMix, uPx, uSel, uSelF, uPulse, uAge, uCache;
 uniform int uDe, uA;
 uniform vec2 uHalf, uRot, uOff; uniform vec3 uChoc; uniform vec3 uC1, uC2;
 uniform vec2 uCell;
-uniform float uHov, uTaux, uJ[60], uNJ; uniform vec2 uLim; uniform vec4 uN[${NI}]; uniform float uNe[${NI}];
+uniform float uHov, uFr, uEch, uTaux, uJ[60], uNJ; uniform vec2 uLim; uniform vec4 uN[${NI}]; uniform float uNe[${NI}];
 uniform vec4 uG[6]; uniform vec4 uL[12];
 out vec4 vC;
 const float TAU=6.2831853;
@@ -81,12 +81,12 @@ void forme(int f, out vec3 p, out vec4 c){
       c=vec4(vec3(1.),(seuil?.5:.7)*t); return;
     }
     float pas=2.*W/${NE}.; float x=(aA.x-${((NE - 1) / 2).toFixed(1)})*pas; bool av=aR.x<.34; float f1=fract(aA.y+uT*(av?.03:.055));
-    float v=av? e.y*aR.y : e.z*pow(f1,.8);
+    av=aR.x<.2; float v=av? e.y*aR.y : mix(e.y,e.z,uFr)*pow(f1,.8);
     float an=aR.z*TAU, r=pas*.36*sqrt(aR.w);
     p=vec3(x+cos(an)*r, y0+v*K, sin(an)*r*2.5);
     if(!av){ float fuite=step(.93,aR.y); p.y-=fuite*f1*f1*.16; }
-    vec3 k=av? mix(uC2,vec3(1.),.35) : mix(vec3(1.),uC1,smoothstep(0.,.35,f1));
-    float a=av?.42:.30+.25*(1.-f1);
+    vec3 bas=mix(uC1,vec3(1.,.36,.24),.45); vec3 k=av? vec3(.75,.8,.9) : mix(vec3(1.),mix(vec3(.82,.87,.96),e.z<0.?bas:uC1,uFr),smoothstep(0.,.35,f1));
+    float a=av?.22:.34+.25*(1.-f1);
     if(sel){ k=mix(k,vec3(1.),.8*actif); a=mix(a,1.,actif*.8);} else a*=1.-.4*actif;
     c=vec4(k,a); return;
   }
@@ -186,8 +186,8 @@ void main(){
   float cy=cos(uRot.x),sy=sin(uRot.x),cx=cos(uRot.y),sx=sin(uRot.y);
   p=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z); p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z);
   float z=3.4/(3.4-p.z);
-  gl_Position=vec4((p.xy*z+uOff)/uHalf*vec2(1.),0.,1.);
-  gl_Position.y=p.y*z+uOff.y;
+  gl_Position=vec4((p.xy*z*uEch+uOff)/uHalf,0.,1.);
+  gl_Position.y=p.y*z*uEch+uOff.y;
   float t=(aA.z>1.5?1.5:1.15+aR.w*1.05)*z*uPx;
   gl_PointSize=max(1.,t*1.7); vC=vec4(c.rgb,1.)*clamp(c.a,0.,1.6)*uCache;
 }`;
@@ -221,8 +221,8 @@ export class Scene {
     gl.uniform4fv(this.u.uE, new Float32Array(this.e.flat()));
     this.idees = idees; this.jours = jours; gl.uniform1fv(this.u["uJ[0]"], new Float32Array(jours.map(j => j[1] / this.pic * 40))); gl.uniform1f(this.u.uNJ, jours.length);
     gl.uniform1fv(this.u["uNe[0]"], new Float32Array(idees.map(i => ({ candidate: 3, testee: 2, rejetee_avant_experience: 1 })[i.statut] ?? 0)));
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(.008, .008, .012, 1);
-    Object.assign(this, { t: 0, de: 0, a: 0, mix: 1, sel: -1, selF: 0, hov: -1, taux: .12, vTaux: .12, lim: [1, .8], vLim: [1, .8], pulse: -1, flux: new Array(12).fill(0), vFlux: new Array(12).fill(0), feu: new Array(6).fill(0), vFeu: new Array(6).fill(0), vOff: [0, 0], age: 9, choc: [0, 0, 0], cell: [-1, -1], rot: [0, 0], vise: [0, 0], off: [0, 0], c1: [1, .24, .6], c2: [.4, .25, 1], v1: [1, .24, .6], v2: [.4, .25, 1], part: 1, lent: 0, cache: 0 });
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(.027, .031, .039, 1);
+    Object.assign(this, { t: 0, de: 0, a: 0, mix: 1, sel: -1, selF: 0, hov: -1, taux: .12, vTaux: .12, lim: [1, .8], vLim: [1, .8], pulse: -1, flux: new Array(12).fill(0), vFlux: new Array(12).fill(0), feu: new Array(6).fill(0), vFeu: new Array(6).fill(0), vOff: [0, 0], ech: 1, vEch: 1, fr: 1, vFr: 1, age: 9, choc: [0, 0, 0], cell: [-1, -1], rot: [0, 0], vise: [0, 0], off: [0, 0], c1: [1, .64, .18], c2: [.36, .46, .72], v1: [1, .64, .18], v2: [.36, .46, .72], part: 1, lent: 0, cache: 0 });
     this.taille();
   }
   taille() {
@@ -258,7 +258,7 @@ export class Scene {
   projette(p) {
     const [a, b] = this.rot, x = Math.cos(a) * p[0] + Math.sin(a) * p[2], z0 = -Math.sin(a) * p[0] + Math.cos(a) * p[2];
     const y = Math.cos(b) * p[1] - Math.sin(b) * z0, z = Math.sin(b) * p[1] + Math.cos(b) * z0, k = 3.4 / (3.4 - z);
-    return [((x * k + this.off[0]) / this.demi[0] * .5 + .5) * this.w, (.5 - (y * k + this.off[1]) * .5) * this.h];
+    return [((x * k * this.ech + this.off[0]) / this.demi[0] * .5 + .5) * this.w, (.5 - (y * k * this.ech + this.off[1]) * .5) * this.h];
   }
   image(dt) {
     const gl = this.gl, u = this.u, li = (a, b, v) => a + (b - a) * (1 - Math.exp(-dt * v));
@@ -274,7 +274,8 @@ export class Scene {
       const t = this.haut ? .06 : .085; gl.uniform4fv(u["uG[0]"], [0, 1, 2, 3, 4, 5].flatMap(n => { const p = this.agent(n); return [p[0], p[1], t * [.75, .95, 1.15, 1.15, .85, 1.35][n], this.feu[n]]; }));
       gl.uniform4fv(u["uL[0]"], LIENS.flatMap(([a, b, c], k) => [a, b, c * (this.haut ? .6 : 1), this.flux[k]]));
     }
-    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(u.uHov, this.hov); gl.uniform1f(u.uTaux, Math.round(this.taux * 100) / 100); gl.uniform2fv(u.uLim, this.lim);
+    this.ech = li(this.ech, this.vEch, 2.5); this.fr = li(this.fr, this.vFr, 3.2);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(u.uEch, this.ech); gl.uniform1f(u.uFr, this.fr); gl.uniform1f(u.uHov, this.hov); gl.uniform1f(u.uTaux, Math.round(this.taux * 100) / 100); gl.uniform2fv(u.uLim, this.lim);
     gl.uniform1f(u.uT, this.t); gl.uniform1f(u.uMix, this.mix); gl.uniform1i(u.uDe, this.de); gl.uniform1i(u.uA, this.a);
     gl.uniform1f(u.uPx, this.dpr * Math.min(1.25, Math.max(.8, this.h / 850))); gl.uniform1f(u.uSel, this.sel); gl.uniform1f(u.uSelF, this.selF); gl.uniform1f(u.uPulse, this.pulse);
     gl.uniform1f(u.uAge, this.age); gl.uniform1f(u.uCache, this.cache); gl.uniform2fv(u.uHalf, this.demi); gl.uniform2fv(u.uRot, this.rot); gl.uniform2fv(u.uOff, this.off);

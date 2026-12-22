@@ -4,40 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prop Desk · laboratoire de recherche en trading</title>
-<meta name="description" content="Un laboratoire qui teste des idées de trading avec des règles écrites d'avance. Chaque essai est compté, les rejets sont publiés.">
-<meta name="theme-color" content="#020203">
+<meta name="description" content="Un laboratoire qui teste des idées de trading avec des règles écrites d'avance. Chaque essai est compté, même quand il échoue.">
+<meta property="og:title" content="Prop Desk, laboratoire de recherche en trading">
+<meta property="og:description" content="On teste des idées de trading. On publie aussi celles qui échouent.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M5 8c9 0 7 8 13 8s5-3 9-3M5 24c9 0 7-8 13-8' fill='none' stroke='%23ffab3d' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="labo.css">
 <script>if (/^#(monchallenge|bot|challenges)$/.test(location.hash) && /^(127\.|localhost)/.test(location.hostname)) location.replace("ancien.html" + location.hash);</script>
 </head>
-<body data-vue="labo">
-<header class="tete">
-  <a class="marque" href="#labo">Prop Desk</a>
-  <span class="etat">0 avantage validé</span>
-  <dl class="chiffres" id="chiffres"></dl>
-</header>
-<nav class="onglets" aria-label="Postes du laboratoire">
-  <a href="#labo">Labo</a><a href="#agents">Agents</a><a href="#essais">Essais</a><a href="#idees">Idées</a><a href="#marches">Marchés</a><a href="#prop">Prop firm</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a>
-</nav>
-<section class="fiche"><div><span>Question</span><h1 id="titre"></h1></div><div><span>Réponse à ce jour</span><p id="chapo"></p></div><div><span>Preuve</span><p id="preuve"></p></div></section>
-<div class="paillasse">
-  <aside class="rail" id="gauche"></aside>
-  <section class="scene" id="scene" aria-label="Instrument animé">
-    <canvas id="toile" aria-hidden="true"></canvas>
-    <div class="reperes" id="reperes" aria-hidden="true"></div>
-    <svg class="lien" id="lien" aria-hidden="true"><line/></svg>
-    <span class="mire" id="mire" aria-hidden="true"></span>
-    <div class="note" id="note" aria-hidden="true"></div>
-    <div class="coup" id="coup" aria-hidden="true"></div>
-    <div class="commandes" id="commandes"><input type="range" id="temps" min="0" max="19" value="0" aria-label="Étape du rejeu"><button id="precedent">Précédent</button><button id="auto" aria-pressed="true">Pause</button><button id="suivant" class="plein">Suivant</button></div>
-  </section>
-  <aside class="rail" id="droite"></aside>
+<body>
+<a class="saut" href="#page">Aller au contenu</a>
+<div class="scene sans-cible" id="scene" aria-hidden="true">
+  <canvas id="toile"></canvas>
+  <div class="reperes" id="reperes"></div>
+  <svg class="lien" id="lien"><line/></svg>
+  <span class="mire" id="mire"></span>
+  <div class="note" id="note"></div>
+  <div class="coup" id="coup"></div>
 </div>
-<div class="bande" id="bande"></div>
-<main id="page"><p class="vide">Chargement…</p></main>
+<header class="tete">
+  <a class="marque" href="#accueil">Prop Desk</a>
+  <nav class="menu" id="menu" aria-label="Pages">
+    <a href="#resultats">Résultats</a><a href="#recherche">Recherche</a><a href="#agents">Agents</a><a href="#methode">Méthode</a><i class="trait" aria-hidden="true"></i>
+  </nav>
+  <div class="cherche" id="cherche">
+    <button class="icone" id="loupe" aria-label="Rechercher" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m12.8 12.8 4 4"/></svg></button>
+    <input id="requete" type="text" role="searchbox" placeholder="Un essai, une idée, un mot" aria-label="Rechercher un essai, une idée ou une définition" autocomplete="off" spellcheck="false" tabindex="-1">
+    <div class="trouve" id="trouve"></div>
+  </div>
+  <button class="icone ouvre" id="ouvre" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="h1" d="M3 7h14"/><path class="h2" d="M3 13h14"/></svg></button>
+</header>
+<main id="page" tabindex="-1"><section class="hero attente"><div class="hero-bas"><h1>On teste des idées de trading. On&nbsp;publie aussi celles qui échouent.</h1><div class="os"><i></i><i></i><i></i></div></div></section></main>
+<noscript><p style="padding:0 24px 60px">Ce site a besoin de JavaScript pour afficher les résultats.</p></noscript>
 <footer id="pied"></footer>
+<div class="bulle" id="bulle" role="tooltip"></div>
 <script type="module" src="labo.js"></script>
 </body>
 </html>
