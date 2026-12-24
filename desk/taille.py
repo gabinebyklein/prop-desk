@@ -16,7 +16,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from .regles import Etat, Firme
+from .regles import Etat, Firme, plafond_unites
 
 
 @dataclass
@@ -53,6 +53,7 @@ class Taille:
         if voulu <= 0:
             return 0
         n = math.floor(voulu / (risque_pts * f.unite_par_point))
-        if f.unites_max is not None:
-            n = min(n, f.unites_max)
+        plafond = plafond_unites(f, e)          # maximum de la firme, et palier de la séance en financé
+        if plafond is not None:
+            n = min(n, plafond)
         return max(n, 0)

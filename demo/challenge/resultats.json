@@ -1,0 +1,2925 @@
+{
+ "options": {
+  "compte": "50k",
+  "risque": 0.005,
+  "prix": [
+   125.0,
+   175.0
+  ],
+  "n": 10000,
+  "graine": 960
+ },
+ "regles": {
+  "objectif": 3000,
+  "perte_max": 2000,
+  "consistance": 0.4,
+  "inconnus": [
+   "prix de l'évaluation",
+   "perte max : déclenchée en séance (flottant) ou seulement à la clôture ?",
+   "programme et taille choisis par Gabin"
+  ],
+  "verifie_le": "2026-12-02"
+ },
+ "scenarios": {
+  "Stratégie perdante": {
+   "net_R": -0.15,
+   "sharpe": -1.7320508075688772,
+   "gagnants": 0.3,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Aucun edge, frais payés": {
+   "net_R": -0.05,
+   "sharpe": -0.5612486080160912,
+   "gagnants": 0.3333333333333333,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Edge brut juste égal aux frais": {
+   "net_R": 0.0,
+   "sharpe": 0.0,
+   "gagnants": 0.35000000000000003,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Edge faible (Sharpe 0,5)": {
+   "net_R": 0.045495245517344546,
+   "sharpe": 0.49999999999999994,
+   "gagnants": 0.36516508183911484,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Edge modéré (Sharpe 1)": {
+   "net_R": 0.09175670341086344,
+   "sharpe": 0.9999999999999999,
+   "gagnants": 0.3805855678036211,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Edge fort (Sharpe 2)": {
+   "net_R": 0.18603299852934396,
+   "sharpe": 2.0000000000000004,
+   "gagnants": 0.4120109995097813,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Sharpe 1 qui disparaît après 20 séances": {
+   "net_R": 0.09175670341086344,
+   "sharpe": 0.9999999999999999,
+   "gagnants": 0.3805855678036211,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Sharpe 1, longues séries de pertes": {
+   "net_R": 0.09175670341086344,
+   "sharpe": 0.9999999999999999,
+   "gagnants": 0.3805855678036211,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Sharpe 1 prévu, stops dépassés non prévus": {
+   "net_R": 0.029815260191225552,
+   "sharpe": 0.3065935418415263,
+   "gagnants": 0.3805855678036212,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  },
+  "Sharpe 1, petits gains fréquents (cible 0,5 R)": {
+   "net_R": 0.04204610389122721,
+   "sharpe": 0.9999999999999999,
+   "gagnants": 0.7280307359274848,
+   "cible_R": 0.5,
+   "frais_R": 0.05
+  },
+  "Sharpe 1, gros gains rares (cible 5 R)": {
+   "net_R": 0.1512445572574986,
+   "sharpe": 0.9999999999999999,
+   "gagnants": 0.2002074262095831,
+   "cible_R": 5.0,
+   "frais_R": 0.05
+  },
+  "Sharpe 1, trois trades par jour": {
+   "net_R": 0.05260511402860634,
+   "sharpe": 1.0,
+   "gagnants": 0.36753503800953546,
+   "cible_R": 2.0,
+   "frais_R": 0.05
+  }
+ },
+ "economie": {
+  "Aucun edge, frais payés": {
+   "125.0": [
+    {
+     "prix": 125.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.16349999999999998,
+     "au_moins_un_retrait": 0.07045,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 125.0,
+     "depense_max": 125.0,
+     "cout_par_reussite": 764.525993883792,
+     "recu_moyen": 61.438584375,
+     "net_moyen": -63.561415625,
+     "net_median": -125.0,
+     "net_p05": -125.0,
+     "net_p95": 361.0,
+     "finit_en_gain": 0.07045,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 125.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.30026774999999994,
+     "au_moins_un_retrait": 0.12855,
+     "achats_moyens": 1.8389,
+     "depense_moyenne": 229.8625,
+     "depense_max": 250.0,
+     "cout_par_reussite": 764.525993883792,
+     "recu_moyen": 113.38324312499999,
+     "net_moyen": -116.479256875,
+     "net_median": -250.0,
+     "net_p05": -250.0,
+     "net_p95": 474.4,
+     "finit_en_gain": 0.12855,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 125.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.41467397287499996,
+     "au_moins_un_retrait": 0.17685,
+     "achats_moyens": 2.54785,
+     "depense_moyenne": 318.48125,
+     "depense_max": 375.0,
+     "cout_par_reussite": 764.525993883792,
+     "recu_moyen": 158.003780625,
+     "net_moyen": -160.477469375,
+     "net_median": -375.0,
+     "net_p05": -375.0,
+     "net_p95": 613.2,
+     "finit_en_gain": 0.17685,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 125.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.5904285020562627,
+     "au_moins_un_retrait": 0.2502,
+     "achats_moyens": 3.6176,
+     "depense_moyenne": 452.2,
+     "depense_max": 625.0,
+     "cout_par_reussite": 764.525993883792,
+     "recu_moyen": 215.94787312500003,
+     "net_moyen": -236.252126875,
+     "net_median": -500.0,
+     "net_p05": -625.0,
+     "net_p95": 814.1249999999995,
+     "finit_en_gain": 0.21755,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 125.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.8322511880721232,
+     "au_moins_un_retrait": 0.3523,
+     "achats_moyens": 5.08095,
+     "depense_moyenne": 635.11875,
+     "depense_max": 1250.0,
+     "cout_par_reussite": 764.525993883792,
+     "recu_moyen": 306.05136187500005,
+     "net_moyen": -329.06738812500004,
+     "net_median": -375.0,
+     "net_p05": -1250.0,
+     "net_p95": 945.3000000000002,
+     "finit_en_gain": 0.24165,
+     "prix_equilibre": 60.505582499999996
+    }
+   ],
+   "175.0": [
+    {
+     "prix": 175.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.16349999999999998,
+     "au_moins_un_retrait": 0.07045,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 175.0,
+     "depense_max": 175.0,
+     "cout_par_reussite": 1070.3363914373087,
+     "recu_moyen": 61.438584375,
+     "net_moyen": -113.561415625,
+     "net_median": -175.0,
+     "net_p05": -175.0,
+     "net_p95": 311.0,
+     "finit_en_gain": 0.07045,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 175.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.30026774999999994,
+     "au_moins_un_retrait": 0.12855,
+     "achats_moyens": 1.8389,
+     "depense_moyenne": 321.8075,
+     "depense_max": 350.0,
+     "cout_par_reussite": 1070.3363914373087,
+     "recu_moyen": 113.38324312499999,
+     "net_moyen": -208.424256875,
+     "net_median": -350.0,
+     "net_p05": -350.0,
+     "net_p95": 424.4,
+     "finit_en_gain": 0.12855,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 175.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.41467397287499996,
+     "au_moins_un_retrait": 0.17685,
+     "achats_moyens": 2.54785,
+     "depense_moyenne": 445.87375,
+     "depense_max": 525.0,
+     "cout_par_reussite": 1070.3363914373087,
+     "recu_moyen": 158.003780625,
+     "net_moyen": -287.869969375,
+     "net_median": -525.0,
+     "net_p05": -525.0,
+     "net_p95": 537.8000000000001,
+     "finit_en_gain": 0.1618,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 175.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.5904285020562627,
+     "au_moins_un_retrait": 0.2502,
+     "achats_moyens": 3.6176,
+     "depense_moyenne": 633.08,
+     "depense_max": 875.0,
+     "cout_par_reussite": 1070.3363914373087,
+     "recu_moyen": 215.94787312500003,
+     "net_moyen": -417.13212687500004,
+     "net_median": -700.0,
+     "net_p05": -875.0,
+     "net_p95": 651.2,
+     "finit_en_gain": 0.18245,
+     "prix_equilibre": 60.505582499999996
+    },
+    {
+     "prix": 175.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.8322511880721232,
+     "au_moins_un_retrait": 0.3523,
+     "achats_moyens": 5.08095,
+     "depense_moyenne": 889.16625,
+     "depense_max": 1750.0,
+     "cout_par_reussite": 1070.3363914373087,
+     "recu_moyen": 306.05136187500005,
+     "net_moyen": -583.114888125,
+     "net_median": -525.0,
+     "net_p05": -1750.0,
+     "net_p95": 801.7849999999988,
+     "finit_en_gain": 0.1989,
+     "prix_equilibre": 60.505582499999996
+    }
+   ]
+  },
+  "Edge brut juste égal aux frais": {
+   "125.0": [
+    {
+     "prix": 125.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.23809999999999998,
+     "au_moins_un_retrait": 0.13035,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 125.0,
+     "depense_max": 125.0,
+     "cout_par_reussite": 524.9895002099958,
+     "recu_moyen": 127.3374,
+     "net_moyen": 2.3374000000000037,
+     "net_median": -125.0,
+     "net_p05": -125.0,
+     "net_p95": 533.9349999999588,
+     "finit_en_gain": 0.13035,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.41950838999999995,
+     "au_moins_un_retrait": 0.23305,
+     "achats_moyens": 1.75835,
+     "depense_moyenne": 219.79375000000002,
+     "depense_max": 250.0,
+     "cout_par_reussite": 524.9895002099958,
+     "recu_moyen": 228.66988500000002,
+     "net_moyen": 8.876135000000007,
+     "net_median": -250.0,
+     "net_p05": -250.0,
+     "net_p95": 1098.1,
+     "finit_en_gain": 0.23305,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.557723442341,
+     "au_moins_un_retrait": 0.30585,
+     "achats_moyens": 2.3455,
+     "depense_moyenne": 293.1875,
+     "depense_max": 375.0,
+     "cout_par_reussite": 524.9895002099958,
+     "recu_moyen": 290.63915437500003,
+     "net_moyen": -2.5483456249999903,
+     "net_median": -375.0,
+     "net_p05": -375.0,
+     "net_p95": 1260.1,
+     "finit_en_gain": 0.30585,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.7432621689792692,
+     "au_moins_un_retrait": 0.41015,
+     "achats_moyens": 3.1344,
+     "depense_moyenne": 391.79999999999995,
+     "depense_max": 625.0,
+     "cout_par_reussite": 524.9895002099958,
+     "recu_moyen": 392.847654375,
+     "net_moyen": 1.0476543750000138,
+     "net_median": -125.0,
+     "net_p05": -625.0,
+     "net_p95": 1452.6249999999925,
+     "finit_en_gain": 0.36755,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9340856861227707,
+     "au_moins_un_retrait": 0.5187,
+     "achats_moyens": 3.93245,
+     "depense_moyenne": 491.55625,
+     "depense_max": 1250.0,
+     "cout_par_reussite": 524.9895002099958,
+     "recu_moyen": 498.5924625,
+     "net_moyen": 7.036212500000017,
+     "net_median": -125.0,
+     "net_p05": -1250.0,
+     "net_p95": 1600.3000000000002,
+     "finit_en_gain": 0.3958,
+     "prix_equilibre": 126.54424125000001
+    }
+   ],
+   "175.0": [
+    {
+     "prix": 175.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.23809999999999998,
+     "au_moins_un_retrait": 0.13035,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 175.0,
+     "depense_max": 175.0,
+     "cout_par_reussite": 734.9853002939941,
+     "recu_moyen": 127.3374,
+     "net_moyen": -47.6626,
+     "net_median": -175.0,
+     "net_p05": -175.0,
+     "net_p95": 483.9349999999588,
+     "finit_en_gain": 0.13035,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.41950838999999995,
+     "au_moins_un_retrait": 0.23305,
+     "achats_moyens": 1.75835,
+     "depense_moyenne": 307.71125,
+     "depense_max": 350.0,
+     "cout_par_reussite": 734.9853002939941,
+     "recu_moyen": 228.66988500000002,
+     "net_moyen": -79.04136499999998,
+     "net_median": -350.0,
+     "net_p05": -350.0,
+     "net_p95": 1048.1,
+     "finit_en_gain": 0.23305,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.557723442341,
+     "au_moins_un_retrait": 0.30585,
+     "achats_moyens": 2.3455,
+     "depense_moyenne": 410.4625,
+     "depense_max": 525.0,
+     "cout_par_reussite": 734.9853002939941,
+     "recu_moyen": 290.63915437500003,
+     "net_moyen": -119.82334562499999,
+     "net_median": -525.0,
+     "net_p05": -525.0,
+     "net_p95": 1156.6,
+     "finit_en_gain": 0.2781,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.7432621689792692,
+     "au_moins_un_retrait": 0.41015,
+     "achats_moyens": 3.1344,
+     "depense_moyenne": 548.52,
+     "depense_max": 875.0,
+     "cout_par_reussite": 734.9853002939941,
+     "recu_moyen": 392.847654375,
+     "net_moyen": -155.672345625,
+     "net_median": -340.4,
+     "net_p05": -875.0,
+     "net_p95": 1364.0075,
+     "finit_en_gain": 0.3171,
+     "prix_equilibre": 126.54424125000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9340856861227707,
+     "au_moins_un_retrait": 0.5187,
+     "achats_moyens": 3.93245,
+     "depense_moyenne": 688.1787499999999,
+     "depense_max": 1750.0,
+     "cout_par_reussite": 734.9853002939941,
+     "recu_moyen": 498.5924625,
+     "net_moyen": -189.5862875,
+     "net_median": -214.0,
+     "net_p05": -1750.0,
+     "net_p95": 1488.7,
+     "finit_en_gain": 0.3377,
+     "prix_equilibre": 126.54424125000001
+    }
+   ]
+  },
+  "Edge faible (Sharpe 0,5)": {
+   "125.0": [
+    {
+     "prix": 125.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.3212999999999999,
+     "au_moins_un_retrait": 0.1895,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 125.0,
+     "depense_max": 125.0,
+     "cout_par_reussite": 389.0445066915656,
+     "recu_moyen": 205.419965625,
+     "net_moyen": 80.41996562500002,
+     "net_median": -125.0,
+     "net_p05": -125.0,
+     "net_p95": 1098.1,
+     "finit_en_gain": 0.1895,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.5393663099999999,
+     "au_moins_un_retrait": 0.32595,
+     "achats_moyens": 1.6784,
+     "depense_moyenne": 209.79999999999998,
+     "depense_max": 250.0,
+     "cout_par_reussite": 389.0445066915656,
+     "recu_moyen": 346.8562171875,
+     "net_moyen": 137.0562171875,
+     "net_median": -250.0,
+     "net_p05": -250.0,
+     "net_p95": 1630.4324999999938,
+     "finit_en_gain": 0.32595,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.6873679145969999,
+     "au_moins_un_retrait": 0.4115,
+     "achats_moyens": 2.1243,
+     "depense_moyenne": 265.53749999999997,
+     "depense_max": 375.0,
+     "cout_par_reussite": 389.0445066915656,
+     "recu_moyen": 443.52120375,
+     "net_moyen": 177.98370375000005,
+     "net_median": -125.0,
+     "net_p05": -375.0,
+     "net_p95": 1965.5249999999978,
+     "finit_en_gain": 0.4115,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.8559911288884209,
+     "au_moins_un_retrait": 0.51445,
+     "achats_moyens": 2.64855,
+     "depense_moyenne": 331.06875,
+     "depense_max": 625.0,
+     "cout_par_reussite": 389.0445066915656,
+     "recu_moyen": 552.7904315625001,
+     "net_moyen": 221.72168156250004,
+     "net_median": -74.19999999999993,
+     "net_p05": -625.0,
+     "net_p95": 2106.4224999999983,
+     "finit_en_gain": 0.4772,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9792614450411686,
+     "au_moins_un_retrait": 0.5851,
+     "achats_moyens": 3.0806,
+     "depense_moyenne": 385.075,
+     "depense_max": 1250.0,
+     "cout_par_reussite": 389.0445066915656,
+     "recu_moyen": 632.9721712500001,
+     "net_moyen": 247.89717125000004,
+     "net_median": -14.0,
+     "net_p05": -875.0,
+     "net_p95": 2252.35,
+     "finit_en_gain": 0.4939,
+     "prix_equilibre": 206.23550062500001
+    }
+   ],
+   "175.0": [
+    {
+     "prix": 175.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.3212999999999999,
+     "au_moins_un_retrait": 0.1895,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 175.0,
+     "depense_max": 175.0,
+     "cout_par_reussite": 544.6623093681918,
+     "recu_moyen": 205.419965625,
+     "net_moyen": 30.41996562500001,
+     "net_median": -175.0,
+     "net_p05": -175.0,
+     "net_p95": 1048.1,
+     "finit_en_gain": 0.1895,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.5393663099999999,
+     "au_moins_un_retrait": 0.32595,
+     "achats_moyens": 1.6784,
+     "depense_moyenne": 293.71999999999997,
+     "depense_max": 350.0,
+     "cout_par_reussite": 544.6623093681918,
+     "recu_moyen": 346.8562171875,
+     "net_moyen": 53.13621718750001,
+     "net_median": -350.0,
+     "net_p05": -350.0,
+     "net_p95": 1550.3000000000002,
+     "finit_en_gain": 0.32595,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.6873679145969999,
+     "au_moins_un_retrait": 0.4115,
+     "achats_moyens": 2.1243,
+     "depense_moyenne": 371.7525,
+     "depense_max": 525.0,
+     "cout_par_reussite": 544.6623093681918,
+     "recu_moyen": 443.52120375,
+     "net_moyen": 71.76870375000001,
+     "net_median": -175.0,
+     "net_p05": -525.0,
+     "net_p95": 1870.7724999999923,
+     "finit_en_gain": 0.3843,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.8559911288884209,
+     "au_moins_un_retrait": 0.51445,
+     "achats_moyens": 2.64855,
+     "depense_moyenne": 463.49625000000003,
+     "depense_max": 875.0,
+     "cout_par_reussite": 544.6623093681918,
+     "recu_moyen": 552.7904315625001,
+     "net_moyen": 89.29418156250001,
+     "net_median": -175.0,
+     "net_p05": -875.0,
+     "net_p95": 2027.35,
+     "finit_en_gain": 0.42515,
+     "prix_equilibre": 206.23550062500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9792614450411686,
+     "au_moins_un_retrait": 0.5851,
+     "achats_moyens": 3.0806,
+     "depense_moyenne": 539.105,
+     "depense_max": 1750.0,
+     "cout_par_reussite": 544.6623093681918,
+     "recu_moyen": 632.9721712500001,
+     "net_moyen": 93.86717125000003,
+     "net_median": -175.0,
+     "net_p05": -1225.0,
+     "net_p95": 2145.65,
+     "finit_en_gain": 0.43285,
+     "prix_equilibre": 206.23550062500001
+    }
+   ]
+  },
+  "Edge modéré (Sharpe 1)": {
+   "125.0": [
+    {
+     "prix": 125.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.3912,
+     "au_moins_un_retrait": 0.25555,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 125.0,
+     "depense_max": 125.0,
+     "cout_par_reussite": 319.52965235173826,
+     "recu_moyen": 291.2675709375,
+     "net_moyen": 166.2675709375,
+     "net_median": -125.0,
+     "net_p05": -125.0,
+     "net_p95": 1486.9,
+     "finit_en_gain": 0.25555,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 125.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.62936256,
+     "au_moins_un_retrait": 0.4167,
+     "achats_moyens": 1.60915,
+     "depense_moyenne": 201.14375,
+     "depense_max": 250.0,
+     "cout_par_reussite": 319.52965235173826,
+     "recu_moyen": 489.67190718750004,
+     "net_moyen": 288.5281571875,
+     "net_median": -125.0,
+     "net_p05": -250.0,
+     "net_p95": 2292.85,
+     "finit_en_gain": 0.4167,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 125.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.774355926528,
+     "au_moins_un_retrait": 0.5117,
+     "achats_moyens": 1.99335,
+     "depense_moyenne": 249.16875,
+     "depense_max": 375.0,
+     "cout_par_reussite": 319.52965235173826,
+     "recu_moyen": 599.7243965625001,
+     "net_moyen": 350.55564656250004,
+     "net_median": 94.80000000000001,
+     "net_p05": -375.0,
+     "net_p95": 2479.1499999999996,
+     "finit_en_gain": 0.5117,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 125.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.916367858257166,
+     "au_moins_un_retrait": 0.60565,
+     "achats_moyens": 2.34715,
+     "depense_moyenne": 293.39375,
+     "depense_max": 625.0,
+     "cout_par_reussite": 319.52965235173826,
+     "recu_moyen": 716.6402859375,
+     "net_moyen": 423.2465359375,
+     "net_median": 219.8,
+     "net_p05": -625.0,
+     "net_p95": 2649.452499999997,
+     "finit_en_gain": 0.57355,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 125.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9930056648675065,
+     "au_moins_un_retrait": 0.65005,
+     "achats_moyens": 2.53135,
+     "depense_moyenne": 316.41875000000005,
+     "depense_max": 1250.0,
+     "cout_par_reussite": 319.52965235173826,
+     "recu_moyen": 775.9633359375001,
+     "net_moyen": 459.5445859375001,
+     "net_median": 219.8,
+     "net_p05": -625.0,
+     "net_p95": 2733.064999999999,
+     "finit_en_gain": 0.58585,
+     "prix_equilibre": 303.05756812500005
+    }
+   ],
+   "175.0": [
+    {
+     "prix": 175.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.3912,
+     "au_moins_un_retrait": 0.25555,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 175.0,
+     "depense_max": 175.0,
+     "cout_par_reussite": 447.34151329243355,
+     "recu_moyen": 291.2675709375,
+     "net_moyen": 116.26757093750001,
+     "net_median": -175.0,
+     "net_p05": -175.0,
+     "net_p95": 1436.9,
+     "finit_en_gain": 0.25555,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 175.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.62936256,
+     "au_moins_un_retrait": 0.4167,
+     "achats_moyens": 1.60915,
+     "depense_moyenne": 281.60125,
+     "depense_max": 350.0,
+     "cout_par_reussite": 447.34151329243355,
+     "recu_moyen": 489.67190718750004,
+     "net_moyen": 208.07065718750005,
+     "net_median": -175.0,
+     "net_p05": -350.0,
+     "net_p95": 2222.6,
+     "finit_en_gain": 0.4167,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 175.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.774355926528,
+     "au_moins_un_retrait": 0.5117,
+     "achats_moyens": 1.99335,
+     "depense_moyenne": 348.83625,
+     "depense_max": 525.0,
+     "cout_par_reussite": 447.34151329243355,
+     "recu_moyen": 599.7243965625001,
+     "net_moyen": 250.88814656250003,
+     "net_median": -55.19999999999999,
+     "net_p05": -525.0,
+     "net_p95": 2391.1099999999983,
+     "finit_en_gain": 0.4828,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 175.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.916367858257166,
+     "au_moins_un_retrait": 0.60565,
+     "achats_moyens": 2.34715,
+     "depense_moyenne": 410.75125,
+     "depense_max": 875.0,
+     "cout_par_reussite": 447.34151329243355,
+     "recu_moyen": 716.6402859375,
+     "net_moyen": 305.8890359375,
+     "net_median": 90.60000000000002,
+     "net_p05": -875.0,
+     "net_p95": 2593.8512499999997,
+     "finit_en_gain": 0.52505,
+     "prix_equilibre": 303.05756812500005
+    },
+    {
+     "prix": 175.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9930056648675065,
+     "au_moins_un_retrait": 0.65005,
+     "achats_moyens": 2.53135,
+     "depense_moyenne": 442.98625000000004,
+     "depense_max": 1750.0,
+     "cout_par_reussite": 447.34151329243355,
+     "recu_moyen": 775.9633359375001,
+     "net_moyen": 332.9770859375,
+     "net_median": 117.35000000000002,
+     "net_p05": -875.0,
+     "net_p95": 2626.75,
+     "finit_en_gain": 0.53385,
+     "prix_equilibre": 303.05756812500005
+    }
+   ]
+  },
+  "Edge fort (Sharpe 2)": {
+   "125.0": [
+    {
+     "prix": 125.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.5656,
+     "au_moins_un_retrait": 0.4278,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 125.0,
+     "depense_max": 125.0,
+     "cout_par_reussite": 221.00424328147102,
+     "recu_moyen": 617.3495662500001,
+     "net_moyen": 492.34956624999995,
+     "net_median": -125.0,
+     "net_p05": -125.0,
+     "net_p95": 3451.1500000000005,
+     "finit_en_gain": 0.4278,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.81129664,
+     "au_moins_un_retrait": 0.621,
+     "achats_moyens": 1.4345,
+     "depense_moyenne": 179.3125,
+     "depense_max": 250.0,
+     "cout_par_reussite": 221.00424328147102,
+     "recu_moyen": 912.4987387499999,
+     "net_moyen": 733.18623875,
+     "net_median": 349.4,
+     "net_p05": -250.0,
+     "net_p95": 4030.327500000001,
+     "finit_en_gain": 0.621,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.918027260416,
+     "au_moins_un_retrait": 0.6967,
+     "achats_moyens": 1.62345,
+     "depense_moyenne": 202.93125,
+     "depense_max": 375.0,
+     "cout_par_reussite": 221.00424328147102,
+     "recu_moyen": 1033.653414375,
+     "net_moyen": 830.722164375,
+     "net_median": 361.0,
+     "net_p05": -375.0,
+     "net_p95": 4107.25,
+     "finit_en_gain": 0.6967,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.9845314686120942,
+     "au_moins_un_retrait": 0.752,
+     "achats_moyens": 1.749,
+     "depense_moyenne": 218.625,
+     "depense_max": 625.0,
+     "cout_par_reussite": 221.00424328147102,
+     "recu_moyen": 1102.821789375,
+     "net_moyen": 884.1967893750001,
+     "net_median": 361.0,
+     "net_p05": -375.0,
+     "net_p95": 4173.089999999999,
+     "finit_en_gain": 0.73545,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 125.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9997607245367014,
+     "au_moins_un_retrait": 0.76295,
+     "achats_moyens": 1.7627,
+     "depense_moyenne": 220.3375,
+     "depense_max": 1250.0,
+     "cout_par_reussite": 221.00424328147102,
+     "recu_moyen": 1110.79191375,
+     "net_moyen": 890.45441375,
+     "net_median": 365.6,
+     "net_p05": -250.0,
+     "net_p95": 4199.3875,
+     "finit_en_gain": 0.74105,
+     "prix_equilibre": 634.9631737500001
+    }
+   ],
+   "175.0": [
+    {
+     "prix": 175.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.5656,
+     "au_moins_un_retrait": 0.4278,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 175.0,
+     "depense_max": 175.0,
+     "cout_par_reussite": 309.4059405940594,
+     "recu_moyen": 617.3495662500001,
+     "net_moyen": 442.34956624999995,
+     "net_median": -175.0,
+     "net_p05": -175.0,
+     "net_p95": 3401.1500000000005,
+     "finit_en_gain": 0.4278,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.81129664,
+     "au_moins_un_retrait": 0.621,
+     "achats_moyens": 1.4345,
+     "depense_moyenne": 251.03750000000002,
+     "depense_max": 350.0,
+     "cout_par_reussite": 309.4059405940594,
+     "recu_moyen": 912.4987387499999,
+     "net_moyen": 661.46123875,
+     "net_median": 294.8,
+     "net_p05": -350.0,
+     "net_p95": 3953.9750000000004,
+     "finit_en_gain": 0.621,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.918027260416,
+     "au_moins_un_retrait": 0.6967,
+     "achats_moyens": 1.62345,
+     "depense_moyenne": 284.10375,
+     "depense_max": 525.0,
+     "cout_par_reussite": 309.4059405940594,
+     "recu_moyen": 1033.653414375,
+     "net_moyen": 749.549664375,
+     "net_median": 311.0,
+     "net_p05": -525.0,
+     "net_p95": 4045.2625000000007,
+     "finit_en_gain": 0.67515,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.9845314686120942,
+     "au_moins_un_retrait": 0.752,
+     "achats_moyens": 1.749,
+     "depense_moyenne": 306.07500000000005,
+     "depense_max": 875.0,
+     "cout_par_reussite": 309.4059405940594,
+     "recu_moyen": 1102.821789375,
+     "net_moyen": 796.746789375,
+     "net_median": 311.0,
+     "net_p05": -525.0,
+     "net_p95": 4091.675,
+     "finit_en_gain": 0.7055,
+     "prix_equilibre": 634.9631737500001
+    },
+    {
+     "prix": 175.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9997607245367014,
+     "au_moins_un_retrait": 0.76295,
+     "achats_moyens": 1.7627,
+     "depense_moyenne": 308.47249999999997,
+     "depense_max": 1750.0,
+     "cout_par_reussite": 309.4059405940594,
+     "recu_moyen": 1110.79191375,
+     "net_moyen": 802.31941375,
+     "net_median": 311.0,
+     "net_p05": -525.0,
+     "net_p95": 4104.338750000001,
+     "finit_en_gain": 0.70915,
+     "prix_equilibre": 634.9631737500001
+    }
+   ]
+  },
+  "Sharpe 1 qui disparaît après 20 séances": {
+   "125.0": [
+    {
+     "prix": 125.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.2672,
+     "au_moins_un_retrait": 0.13235,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 125.0,
+     "depense_max": 125.0,
+     "cout_par_reussite": 467.81437125748505,
+     "recu_moyen": 119.2035825,
+     "net_moyen": -5.796417499999996,
+     "net_median": -125.0,
+     "net_p05": -125.0,
+     "net_p95": 523.0,
+     "finit_en_gain": 0.13235,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.46300416,
+     "au_moins_un_retrait": 0.22465,
+     "achats_moyens": 1.73985,
+     "depense_moyenne": 217.48125,
+     "depense_max": 250.0,
+     "cout_par_reussite": 467.81437125748505,
+     "recu_moyen": 208.14121125000003,
+     "net_moyen": -9.340038749999993,
+     "net_median": -250.0,
+     "net_p05": -250.0,
+     "net_p95": 984.7,
+     "finit_en_gain": 0.22465,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.606489448448,
+     "au_moins_un_retrait": 0.2962,
+     "achats_moyens": 2.26725,
+     "depense_moyenne": 283.40625,
+     "depense_max": 375.0,
+     "cout_par_reussite": 467.81437125748505,
+     "recu_moyen": 272.039495625,
+     "net_moyen": -11.366754374999989,
+     "net_median": -250.0,
+     "net_p05": -375.0,
+     "net_p95": 1187.2,
+     "finit_en_gain": 0.2962,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.7886864708204704,
+     "au_moins_un_retrait": 0.37605,
+     "achats_moyens": 2.9521,
+     "depense_moyenne": 369.01250000000005,
+     "depense_max": 625.0,
+     "cout_par_reussite": 467.81437125748505,
+     "recu_moyen": 341.44940812500005,
+     "net_moyen": -27.563091874999984,
+     "net_median": -125.0,
+     "net_p05": -625.0,
+     "net_p95": 1291.7399999999996,
+     "finit_en_gain": 0.3382,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 125.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9553465923856921,
+     "au_moins_un_retrait": 0.4569,
+     "achats_moyens": 3.6086,
+     "depense_moyenne": 451.075,
+     "depense_max": 1250.0,
+     "cout_par_reussite": 467.81437125748505,
+     "recu_moyen": 416.0923425,
+     "net_moyen": -34.98265749999998,
+     "net_median": -125.0,
+     "net_p05": -1250.0,
+     "net_p95": 1373.5,
+     "finit_en_gain": 0.3607,
+     "prix_equilibre": 116.89342875000001
+    }
+   ],
+   "175.0": [
+    {
+     "prix": 175.0,
+     "essais": 1,
+     "au_moins_une_reussite": 0.2672,
+     "au_moins_un_retrait": 0.13235,
+     "achats_moyens": 1.0,
+     "depense_moyenne": 175.0,
+     "depense_max": 175.0,
+     "cout_par_reussite": 654.9401197604791,
+     "recu_moyen": 119.2035825,
+     "net_moyen": -55.79641749999999,
+     "net_median": -175.0,
+     "net_p05": -175.0,
+     "net_p95": 473.0,
+     "finit_en_gain": 0.13235,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 2,
+     "au_moins_une_reussite": 0.46300416,
+     "au_moins_un_retrait": 0.22465,
+     "achats_moyens": 1.73985,
+     "depense_moyenne": 304.47375,
+     "depense_max": 350.0,
+     "cout_par_reussite": 654.9401197604791,
+     "recu_moyen": 208.14121125000003,
+     "net_moyen": -96.33253875,
+     "net_median": -350.0,
+     "net_p05": -350.0,
+     "net_p95": 921.7,
+     "finit_en_gain": 0.22465,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 3,
+     "au_moins_une_reussite": 0.606489448448,
+     "au_moins_un_retrait": 0.2962,
+     "achats_moyens": 2.26725,
+     "depense_moyenne": 396.76875,
+     "depense_max": 525.0,
+     "cout_par_reussite": 654.9401197604791,
+     "recu_moyen": 272.039495625,
+     "net_moyen": -124.729254375,
+     "net_median": -350.0,
+     "net_p05": -525.0,
+     "net_p95": 1096.7,
+     "finit_en_gain": 0.2723,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 5,
+     "au_moins_une_reussite": 0.7886864708204704,
+     "au_moins_un_retrait": 0.37605,
+     "achats_moyens": 2.9521,
+     "depense_moyenne": 516.6175000000001,
+     "depense_max": 875.0,
+     "cout_par_reussite": 654.9401197604791,
+     "recu_moyen": 341.44940812500005,
+     "net_moyen": -175.16809187499996,
+     "net_median": -308.0,
+     "net_p05": -875.0,
+     "net_p95": 1180.9,
+     "finit_en_gain": 0.29405,
+     "prix_equilibre": 116.89342875000001
+    },
+    {
+     "prix": 175.0,
+     "essais": 10,
+     "au_moins_une_reussite": 0.9553465923856921,
+     "au_moins_un_retrait": 0.4569,
+     "achats_moyens": 3.6086,
+     "depense_moyenne": 631.505,
+     "depense_max": 1750.0,
+     "cout_par_reussite": 654.9401197604791,
+     "recu_moyen": 416.0923425,
+     "net_moyen": -215.41265750000002,
+     "net_median": -230.2,
+     "net_p05": -1750.0,
+     "net_p95": 1250.6000000000001,
+     "finit_en_gain": 0.3117,
+     "prix_equilibre": 116.89342875000001
+    }
+   ]
+  }
+ },
+ "grille": {
+  "Stratégie perdante": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.0137,
+    "reussite_ic": [
+     0.011601223952130212,
+     0.01617225286907946
+    ],
+    "echec": 0.9781,
+    "inachevee": 0.0082,
+    "raisons": {
+     "marge épuisée": 0.9781
+    },
+    "retrait": 0.0022,
+    "retrait_ic": [
+     0.0014533495731054234,
+     0.003328959210769086
+    ],
+    "paye_moyen": 1.2852675,
+    "paye_erreur": 0.30440206062549197,
+    "paye_si_retrait": 584.2125000000002,
+    "seances_reussite": 115.0,
+    "seances_echec": 60.0,
+    "repli_median": 1950.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.0683,
+    "reussite_ic": [
+     0.06351973739130454,
+     0.073411806807166
+    ],
+    "echec": 0.9317,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.9317
+    },
+    "retrait": 0.0213,
+    "retrait_ic": [
+     0.018648553015817117,
+     0.02431908703006623
+    ],
+    "paye_moyen": 18.267288750000002,
+    "paye_erreur": 1.6211152875012504,
+    "paye_si_retrait": 857.6191901408451,
+    "seances_reussite": 32.0,
+    "seances_echec": 21.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.1344,
+    "reussite_ic": [
+     0.1278551231542412,
+     0.14122565645882534
+    ],
+    "echec": 0.8656,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8656
+    },
+    "retrait": 0.0288,
+    "retrait_ic": [
+     0.025698655932148175,
+     0.03226322413808419
+    ],
+    "paye_moyen": 41.5702125,
+    "paye_erreur": 2.9902874194568376,
+    "paye_si_retrait": 1443.41015625,
+    "seances_reussite": 9.0,
+    "seances_echec": 7.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.0871,
+    "reussite_ic": [
+     0.08173060317241251,
+     0.09278650268709288
+    ],
+    "echec": 0.9129,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.9129
+    },
+    "retrait": 0.0056,
+    "retrait_ic": [
+     0.004315267064726288,
+     0.007264430530186442
+    ],
+    "paye_moyen": 15.71751,
+    "paye_erreur": 2.5206806573498404,
+    "paye_si_retrait": 2806.6982142857146,
+    "seances_reussite": 6.0,
+    "seances_echec": 3.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Aucun edge, frais payés": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.1036,
+    "reussite_ic": [
+     0.09777861146121179,
+     0.10972582245186145
+    ],
+    "echec": 0.8569,
+    "inachevee": 0.0395,
+    "raisons": {
+     "marge épuisée": 0.8569
+    },
+    "retrait": 0.0333,
+    "retrait_ic": [
+     0.02995877869674396,
+     0.03699964538809783
+    ],
+    "paye_moyen": 24.007910625,
+    "paye_erreur": 1.5224167019529447,
+    "paye_si_retrait": 720.9582770270271,
+    "seances_reussite": 119.0,
+    "seances_echec": 76.0,
+    "repli_median": 1950.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.1635,
+    "reussite_ic": [
+     0.156381092205453,
+     0.17087733870208777
+    ],
+    "echec": 0.8365,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8365
+    },
+    "retrait": 0.0692,
+    "retrait_ic": [
+     0.06438936142774535,
+     0.07434149157364706
+    ],
+    "paye_moyen": 60.505582499999996,
+    "paye_erreur": 2.8819142622888414,
+    "paye_si_retrait": 874.3581286127167,
+    "seances_reussite": 35.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.2009,
+    "reussite_ic": [
+     0.19316246703,
+     0.20886724079896113
+    ],
+    "echec": 0.7991,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7991
+    },
+    "retrait": 0.0577,
+    "retrait_ic": [
+     0.05329741305660553,
+     0.06244227190745173
+    ],
+    "paye_moyen": 102.7512,
+    "paye_erreur": 5.580722876715988,
+    "paye_si_retrait": 1780.7833622183712,
+    "seances_reussite": 9.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1243,
+    "reussite_ic": [
+     0.11797751873938842,
+     0.1309110176408881
+    ],
+    "echec": 0.8757,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8757
+    },
+    "retrait": 0.0126,
+    "retrait_ic": [
+     0.010593432217381203,
+     0.01498088940025728
+    ],
+    "paye_moyen": 42.843059999999994,
+    "paye_erreur": 4.680110909753784,
+    "paye_si_retrait": 3400.242857142857,
+    "seances_reussite": 6.0,
+    "seances_echec": 3.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Edge brut juste égal aux frais": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.2118,
+    "reussite_ic": [
+     0.20390334491356707,
+     0.21991799175078133
+    ],
+    "echec": 0.7254,
+    "inachevee": 0.0628,
+    "raisons": {
+     "marge épuisée": 0.7254
+    },
+    "retrait": 0.0894,
+    "retrait_ic": [
+     0.08396434680713454,
+     0.09515099265983788
+    ],
+    "paye_moyen": 66.7828125,
+    "paye_erreur": 2.534956976470488,
+    "paye_si_retrait": 747.0113255033557,
+    "seances_reussite": 119.0,
+    "seances_echec": 83.0,
+    "repli_median": 1944.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.2381,
+    "reussite_ic": [
+     0.22985367505522367,
+     0.24654746329450863
+    ],
+    "echec": 0.7619,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7619
+    },
+    "retrait": 0.1316,
+    "retrait_ic": [
+     0.12511546320622938,
+     0.13836746679774684
+    ],
+    "paye_moyen": 126.54424125000001,
+    "paye_erreur": 4.416644874660813,
+    "paye_si_retrait": 961.582380319149,
+    "seances_reussite": 33.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.2355,
+    "reussite_ic": [
+     0.22728620301347408,
+     0.24391693212781723
+    ],
+    "echec": 0.7645,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7645
+    },
+    "retrait": 0.0752,
+    "retrait_ic": [
+     0.07019284585407479,
+     0.08053339916679686
+    ],
+    "paye_moyen": 146.6935875,
+    "paye_erreur": 7.129239876262227,
+    "paye_si_retrait": 1950.7125997340424,
+    "seances_reussite": 10.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1539,
+    "reussite_ic": [
+     0.1469604248403376,
+     0.16110537883603637
+    ],
+    "echec": 0.8461,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8461
+    },
+    "retrait": 0.0222,
+    "retrait_ic": [
+     0.019490521423077757,
+     0.02527642742572747
+    ],
+    "paye_moyen": 82.177605,
+    "paye_erreur": 6.702784748338534,
+    "paye_si_retrait": 3701.6939189189193,
+    "seances_reussite": 5.0,
+    "seances_echec": 4.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Edge faible (Sharpe 0,5)": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.346,
+    "reussite_ic": [
+     0.3367373233877461,
+     0.3553809481122875
+    ],
+    "echec": 0.5813,
+    "inachevee": 0.0727,
+    "raisons": {
+     "marge épuisée": 0.5813
+    },
+    "retrait": 0.1768,
+    "retrait_ic": [
+     0.16944726385737507,
+     0.1844009526933446
+    ],
+    "paye_moyen": 146.00874375,
+    "paye_erreur": 3.8535082905850255,
+    "paye_si_retrait": 825.8413108031674,
+    "seances_reussite": 119.0,
+    "seances_echec": 87.0,
+    "repli_median": 1938.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.3213,
+    "reussite_ic": [
+     0.31221756495144426,
+     0.3305196760683998
+    ],
+    "echec": 0.6787,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6787
+    },
+    "retrait": 0.1927,
+    "retrait_ic": [
+     0.18508810692237423,
+     0.20054789847996538
+    ],
+    "paye_moyen": 206.23550062500001,
+    "paye_erreur": 6.050497001205376,
+    "paye_si_retrait": 1070.2413109756098,
+    "seances_reussite": 35.0,
+    "seances_echec": 26.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.2824,
+    "reussite_ic": [
+     0.27366174728301884,
+     0.29130536881053504
+    ],
+    "echec": 0.7176,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7176
+    },
+    "retrait": 0.102,
+    "retrait_ic": [
+     0.09622020354344064,
+     0.10808545916443814
+    ],
+    "paye_moyen": 211.00030875,
+    "paye_erreur": 8.88422472198626,
+    "paye_si_retrait": 2068.630477941176,
+    "seances_reussite": 10.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1624,
+    "reussite_ic": [
+     0.15530117595987783,
+     0.1697580997440917
+    ],
+    "echec": 0.8376,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8376
+    },
+    "retrait": 0.026,
+    "retrait_ic": [
+     0.02305831479094429,
+     0.029305715670197772
+    ],
+    "paye_moyen": 100.88145000000002,
+    "paye_erreur": 7.578422394000478,
+    "paye_si_retrait": 3880.0557692307693,
+    "seances_reussite": 6.0,
+    "seances_echec": 4.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Edge modéré (Sharpe 1)": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.5137,
+    "reussite_ic": [
+     0.5039004781881696,
+     0.5234890002563081
+    ],
+    "echec": 0.4261,
+    "inachevee": 0.0602,
+    "raisons": {
+     "marge épuisée": 0.4261
+    },
+    "retrait": 0.3087,
+    "retrait_ic": [
+     0.2997207076592581,
+     0.31782621011967965
+    ],
+    "paye_moyen": 269.69716124999997,
+    "paye_erreur": 5.141101910696887,
+    "paye_si_retrait": 873.654555393586,
+    "seances_reussite": 115.0,
+    "seances_echec": 88.0,
+    "repli_median": 1845.4975175520121
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.3912,
+    "reussite_ic": [
+     0.3816785273836394,
+     0.40080503066313755
+    ],
+    "echec": 0.6088,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6088
+    },
+    "retrait": 0.2588,
+    "retrait_ic": [
+     0.25030960635740934,
+     0.2674756344595262
+    ],
+    "paye_moyen": 303.05756812500005,
+    "paye_erreur": 7.479890726832054,
+    "paye_si_retrait": 1171.0106960007727,
+    "seances_reussite": 33.0,
+    "seances_echec": 26.0,
+    "repli_median": 1914.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.3286,
+    "reussite_ic": [
+     0.31946131640367886,
+     0.33787031823986496
+    ],
+    "echec": 0.6714,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6714
+    },
+    "retrait": 0.1312,
+    "retrait_ic": [
+     0.12472416366476956,
+     0.13795907353790804
+    ],
+    "paye_moyen": 317.102900625,
+    "paye_erreur": 11.361802794618013,
+    "paye_si_retrait": 2416.9428401295736,
+    "seances_reussite": 10.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1878,
+    "reussite_ic": [
+     0.1802657292069356,
+     0.19557403937949594
+    ],
+    "echec": 0.8122,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8122
+    },
+    "retrait": 0.0332,
+    "retrait_ic": [
+     0.029863909995333487,
+     0.036894590889183634
+    ],
+    "paye_moyen": 143.121645,
+    "paye_erreur": 9.511418958217238,
+    "paye_si_retrait": 4310.892921686747,
+    "seances_reussite": 6.0,
+    "seances_echec": 4.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Edge fort (Sharpe 2)": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.8024,
+    "reussite_ic": [
+     0.7944801583105389,
+     0.8100875994712137
+    ],
+    "echec": 0.1712,
+    "inachevee": 0.0264,
+    "raisons": {
+     "marge épuisée": 0.1712
+    },
+    "retrait": 0.6107,
+    "retrait_ic": [
+     0.6011026132068381,
+     0.6202123695525535
+    ],
+    "paye_moyen": 652.4658506249999,
+    "paye_erreur": 7.713067330697546,
+    "paye_si_retrait": 1068.3901271082366,
+    "seances_reussite": 96.0,
+    "seances_echec": 78.0,
+    "repli_median": 1269.0070082764287
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.5656,
+    "reussite_ic": [
+     0.5558615329432397,
+     0.575288086469733
+    ],
+    "echec": 0.4344,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.4344
+    },
+    "retrait": 0.4324,
+    "retrait_ic": [
+     0.4227179467743175,
+     0.4421339698062168
+    ],
+    "paye_moyen": 634.9631737500001,
+    "paye_erreur": 11.683986776063216,
+    "paye_si_retrait": 1468.462473982424,
+    "seances_reussite": 32.0,
+    "seances_echec": 25.0,
+    "repli_median": 1813.9321170479525
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.4123,
+    "reussite_ic": [
+     0.4026875745731016,
+     0.42197977874217735
+    ],
+    "echec": 0.5877,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.5877
+    },
+    "retrait": 0.1925,
+    "retrait_ic": [
+     0.18489123729709367,
+     0.2003449217045966
+    ],
+    "paye_moyen": 564.4589681250001,
+    "paye_erreur": 16.41556092094683,
+    "paye_si_retrait": 2932.25437987013,
+    "seances_reussite": 9.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.2459,
+    "reussite_ic": [
+     0.23755864250094105,
+     0.2544365054741142
+    ],
+    "echec": 0.7541,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7541
+    },
+    "retrait": 0.0577,
+    "retrait_ic": [
+     0.05329741305660553,
+     0.06244227190745173
+    ],
+    "paye_moyen": 296.94838500000003,
+    "paye_erreur": 14.358229209502731,
+    "paye_si_retrait": 5146.419150779896,
+    "seances_reussite": 6.0,
+    "seances_echec": 4.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Sharpe 1 qui disparaît après 20 séances": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.1329,
+    "reussite_ic": [
+     0.12638732628452354,
+     0.13969460532367317
+    ],
+    "echec": 0.8249,
+    "inachevee": 0.0422,
+    "raisons": {
+     "marge épuisée": 0.8249
+    },
+    "retrait": 0.0436,
+    "retrait_ic": [
+     0.03976987564907278,
+     0.04778063806920832
+    ],
+    "paye_moyen": 31.806286875,
+    "paye_erreur": 1.7351679458592242,
+    "paye_si_retrait": 729.5019925458716,
+    "seances_reussite": 109.0,
+    "seances_echec": 82.0,
+    "repli_median": 1950.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.2672,
+    "reussite_ic": [
+     0.25861780494298553,
+     0.27596098470122105
+    ],
+    "echec": 0.7328,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7328
+    },
+    "retrait": 0.1285,
+    "retrait_ic": [
+     0.12208342794426277,
+     0.1352018828496492
+    ],
+    "paye_moyen": 116.89342875000001,
+    "paye_erreur": 4.061436540947724,
+    "paye_si_retrait": 909.6764883268484,
+    "seances_reussite": 28.0,
+    "seances_echec": 27.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.3144,
+    "reussite_ic": [
+     0.30537308658291484,
+     0.32356945361452827
+    ],
+    "echec": 0.6856,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6856
+    },
+    "retrait": 0.1154,
+    "retrait_ic": [
+     0.1092849822108921,
+     0.12181038934049028
+    ],
+    "paye_moyen": 218.51989875000004,
+    "paye_erreur": 8.136062966138132,
+    "paye_si_retrait": 1893.5866442807624,
+    "seances_reussite": 10.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1882,
+    "reussite_ic": [
+     0.180659319525073,
+     0.1959801418626572
+    ],
+    "echec": 0.8118,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8118
+    },
+    "retrait": 0.0303,
+    "retrait_ic": [
+     0.027116566045499352,
+     0.03384416202960282
+    ],
+    "paye_moyen": 112.949145,
+    "paye_erreur": 7.889851211018817,
+    "paye_si_retrait": 3727.694554455446,
+    "seances_reussite": 6.0,
+    "seances_echec": 4.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Sharpe 1, longues séries de pertes": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.4839,
+    "reussite_ic": [
+     0.47411332292498404,
+     0.4936990418227469
+    ],
+    "echec": 0.5024,
+    "inachevee": 0.0137,
+    "raisons": {
+     "marge épuisée": 0.5024
+    },
+    "retrait": 0.3259,
+    "retrait_ic": [
+     0.3167818248948657,
+     0.3351518833399125
+    ],
+    "paye_moyen": 355.00995562500003,
+    "paye_erreur": 6.715282857614764,
+    "paye_si_retrait": 1089.3217417152503,
+    "seances_reussite": 86.0,
+    "seances_echec": 69.0,
+    "repli_median": 1926.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.4052,
+    "reussite_ic": [
+     0.39561611663701124,
+     0.41485668945521725
+    ],
+    "echec": 0.5948,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.5948
+    },
+    "retrait": 0.2908,
+    "retrait_ic": [
+     0.2819808663658109,
+     0.2997797985550139
+    ],
+    "paye_moyen": 456.85750500000006,
+    "paye_erreur": 10.65630918162519,
+    "paye_si_retrait": 1571.036812242091,
+    "seances_reussite": 27.0,
+    "seances_echec": 22.0,
+    "repli_median": 1914.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.3465,
+    "reussite_ic": [
+     0.3372339663891059,
+     0.3558839211125509
+    ],
+    "echec": 0.6535,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6535
+    },
+    "retrait": 0.1663,
+    "retrait_ic": [
+     0.15913049612414815,
+     0.17372578439248287
+    ],
+    "paye_moyen": 531.2729925000001,
+    "paye_erreur": 16.170586349692762,
+    "paye_si_retrait": 3194.666220685508,
+    "seances_reussite": 8.0,
+    "seances_echec": 8.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.2098,
+    "reussite_ic": [
+     0.2019318881221913,
+     0.217890984535664
+    ],
+    "echec": 0.7902,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7902
+    },
+    "retrait": 0.0541,
+    "retrait_ic": [
+     0.04983503959483903,
+     0.05870741015753069
+    ],
+    "paye_moyen": 276.155145,
+    "paye_erreur": 13.708467960574971,
+    "paye_si_retrait": 5104.531330868762,
+    "seances_reussite": 5.0,
+    "seances_echec": 4.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Sharpe 1 prévu, stops dépassés non prévus": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.2977,
+    "reussite_ic": [
+     0.2888171927129061,
+     0.30673817303031986
+    ],
+    "echec": 0.6605,
+    "inachevee": 0.0418,
+    "raisons": {
+     "marge épuisée": 0.5795,
+     "perte maximale": 0.081
+    },
+    "retrait": 0.1473,
+    "retrait_ic": [
+     0.1404892444848803,
+     0.15438162797006652
+    ],
+    "paye_moyen": 122.821194375,
+    "paye_erreur": 3.599505247379929,
+    "paye_si_retrait": 833.8166624236253,
+    "seances_reussite": 112.0,
+    "seances_echec": 76.0,
+    "repli_median": 1950.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.2743,
+    "reussite_ic": [
+     0.2656433258159289,
+     0.283130011051328
+    ],
+    "echec": 0.7257,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6253,
+     "perte maximale": 0.1004
+    },
+    "retrait": 0.1577,
+    "retrait_ic": [
+     0.15068833028426115,
+     0.16497455500444969
+    ],
+    "paye_moyen": 169.33681125,
+    "paye_erreur": 5.493279239936394,
+    "paye_si_retrait": 1073.7908132530122,
+    "seances_reussite": 30.0,
+    "seances_echec": 22.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.2711,
+    "reussite_ic": [
+     0.2624765457536478,
+     0.2798992487032202
+    ],
+    "echec": 0.7289,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6443,
+     "perte maximale": 0.0846
+    },
+    "retrait": 0.0955,
+    "retrait_ic": [
+     0.08989392036538953,
+     0.10141673432138677
+    ],
+    "paye_moyen": 214.89166124999997,
+    "paye_erreur": 9.084826486334503,
+    "paye_si_retrait": 2250.174463350785,
+    "seances_reussite": 8.0,
+    "seances_echec": 7.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1853,
+    "reussite_ic": [
+     0.17780608889404756,
+     0.19303559968426762
+    ],
+    "echec": 0.8147,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7173,
+     "perte maximale": 0.0974
+    },
+    "retrait": 0.0316,
+    "retrait_ic": [
+     0.028347190278009436,
+     0.03521253940131324
+    ],
+    "paye_moyen": 128.08053,
+    "paye_erreur": 8.781335585596226,
+    "paye_si_retrait": 4053.181329113924,
+    "seances_reussite": 5.0,
+    "seances_echec": 3.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Sharpe 1, petits gains fréquents (cible 0,5 R)": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.1296,
+    "reussite_ic": [
+     0.12315916975469766,
+     0.1363252962427855
+    ],
+    "echec": 0.0696,
+    "inachevee": 0.8008,
+    "raisons": {
+     "marge épuisée": 0.0696
+    },
+    "retrait": 0.0,
+    "retrait_ic": [
+     0.0,
+     0.00038399837673212995
+    ],
+    "paye_moyen": 0.0,
+    "paye_erreur": 0.0,
+    "paye_si_retrait": 0.0,
+    "seances_reussite": 209.0,
+    "seances_echec": 177.0,
+    "repli_median": 1065.8849500391298
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.4793,
+    "reussite_ic": [
+     0.4695184075155801,
+     0.48909749001721675
+    ],
+    "echec": 0.4438,
+    "inachevee": 0.0769,
+    "raisons": {
+     "marge épuisée": 0.4438
+    },
+    "retrait": 0.0,
+    "retrait_ic": [
+     0.0,
+     0.00038399837673212995
+    ],
+    "paye_moyen": 0.0,
+    "paye_erreur": 0.0,
+    "paye_si_retrait": 0.0,
+    "seances_reussite": 128.0,
+    "seances_echec": 86.0,
+    "repli_median": 1861.062666959202
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.3749,
+    "reussite_ic": [
+     0.3654616098165768,
+     0.38443446657728164
+    ],
+    "echec": 0.6251,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6251
+    },
+    "retrait": 0.2608,
+    "retrait_ic": [
+     0.2522873806576493,
+     0.26949632416577946
+    ],
+    "paye_moyen": 218.88437624999997,
+    "paye_erreur": 5.065823272470423,
+    "paye_si_retrait": 839.2805837806749,
+    "seances_reussite": 38.0,
+    "seances_echec": 23.0,
+    "repli_median": 1824.4158676638654
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.2934,
+    "reussite_ic": [
+     0.28455658390990507,
+     0.3024020842193607
+    ],
+    "echec": 0.7066,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7066
+    },
+    "retrait": 0.1546,
+    "retrait_ic": [
+     0.14764703257613793,
+     0.16181823350250862
+    ],
+    "paye_moyen": 148.30532999999997,
+    "paye_erreur": 5.212097256858615,
+    "paye_si_retrait": 959.2841526520052,
+    "seances_reussite": 11.0,
+    "seances_echec": 7.0,
+    "repli_median": 1800.0
+   }
+  },
+  "Sharpe 1, gros gains rares (cible 5 R)": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.4483,
+    "reussite_ic": [
+     0.438574412608407,
+     0.4580652928237472
+    ],
+    "echec": 0.5517,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.5517
+    },
+    "retrait": 0.2874,
+    "retrait_ic": [
+     0.2786131540534005,
+     0.2963501220563861
+    ],
+    "paye_moyen": 359.18340750000004,
+    "paye_erreur": 7.809851982122584,
+    "paye_si_retrait": 1249.7682933194153,
+    "seances_reussite": 50.0,
+    "seances_echec": 42.0,
+    "repli_median": 1926.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.3553,
+    "reussite_ic": [
+     0.3459767325998812,
+     0.3647343965303452
+    ],
+    "echec": 0.6447,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6447
+    },
+    "retrait": 0.1397,
+    "retrait_ic": [
+     0.13304353538657354,
+     0.14663317384369962
+    ],
+    "paye_moyen": 359.402445,
+    "paye_erreur": 11.051060830544177,
+    "paye_si_retrait": 2572.6731925554764,
+    "seances_reussite": 14.0,
+    "seances_echec": 14.0,
+    "repli_median": 1932.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.1984,
+    "reussite_ic": [
+     0.19070021849730892,
+     0.2063314093235359
+    ],
+    "echec": 0.8016,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8016
+    },
+    "retrait": 0.0383,
+    "retrait_ic": [
+     0.034712283827281976,
+     0.042242300273792485
+    ],
+    "paye_moyen": 145.04769,
+    "paye_erreur": 8.081988346788812,
+    "paye_si_retrait": 3787.145953002611,
+    "seances_reussite": 10.0,
+    "seances_echec": 5.0,
+    "repli_median": 1890.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1204,
+    "reussite_ic": [
+     0.11416703939733912,
+     0.12692449217027593
+    ],
+    "echec": 0.8796,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8796
+    },
+    "retrait": 0.0138,
+    "retrait_ic": [
+     0.011693033548079315,
+     0.01628036647345501
+    ],
+    "paye_moyen": 55.58328,
+    "paye_erreur": 5.112602032976841,
+    "paye_si_retrait": 4027.7739130434784,
+    "seances_reussite": 8.0,
+    "seances_echec": 3.0,
+    "repli_median": 1848.0
+   }
+  },
+  "Sharpe 1, trois trades par jour": {
+   "0.0025": {
+    "n": 10000,
+    "reussite": 0.4265,
+    "reussite_ic": [
+     0.4168366845014285,
+     0.43621976325995115
+    ],
+    "echec": 0.5735,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.5735
+    },
+    "retrait": 0.2844,
+    "retrait_ic": [
+     0.2756421501642256,
+     0.29332342993582133
+    ],
+    "paye_moyen": 337.636074375,
+    "paye_erreur": 7.635045279232428,
+    "paye_si_retrait": 1187.1873219936708,
+    "seances_reussite": 46.0,
+    "seances_echec": 34.0,
+    "repli_median": 1956.0
+   },
+   "0.005": {
+    "n": 10000,
+    "reussite": 0.3112,
+    "reussite_ic": [
+     0.30219962398120226,
+     0.3203453738058518
+    ],
+    "echec": 0.6888,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6888
+    },
+    "retrait": 0.1423,
+    "retrait_ic": [
+     0.1355900106570242,
+     0.14928470178169
+    ],
+    "paye_moyen": 321.7340025,
+    "paye_erreur": 10.899211837347627,
+    "paye_si_retrait": 2260.9557449051304,
+    "seances_reussite": 15.0,
+    "seances_echec": 11.0,
+    "repli_median": 1968.0
+   },
+   "0.01": {
+    "n": 10000,
+    "reussite": 0.2176,
+    "reussite_ic": [
+     0.20962218271884225,
+     0.225794699564336
+    ],
+    "echec": 0.7824,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7824
+    },
+    "retrait": 0.0493,
+    "retrait_ic": [
+     0.0452271561151695,
+     0.05371898002161685
+    ],
+    "paye_moyen": 210.39407999999997,
+    "paye_erreur": 10.974689355516645,
+    "paye_si_retrait": 4267.628397565923,
+    "seances_reussite": 7.0,
+    "seances_echec": 5.0,
+    "repli_median": 1920.0
+   },
+   "0.02": {
+    "n": 10000,
+    "reussite": 0.1626,
+    "reussite_ic": [
+     0.15549751561549766,
+     0.16996160648912115
+    ],
+    "echec": 0.8374,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8374
+    },
+    "retrait": 0.0158,
+    "retrait_ic": [
+     0.01353524155795128,
+     0.018436622470076124
+    ],
+    "paye_moyen": 81.4626,
+    "paye_erreur": 7.243574129995611,
+    "paye_si_retrait": 5155.860759493671,
+    "seances_reussite": 4.0,
+    "seances_echec": 3.0,
+    "repli_median": 1848.0
+   }
+  }
+ },
+ "vie": {
+  "Aucun edge, frais payés": {
+   "63": {
+    "n": 10000,
+    "reussite": 0.1635,
+    "reussite_ic": [
+     0.156381092205453,
+     0.17087733870208777
+    ],
+    "echec": 0.8365,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8365
+    },
+    "retrait": 0.0692,
+    "retrait_ic": [
+     0.06438936142774535,
+     0.07434149157364706
+    ],
+    "paye_moyen": 60.505582499999996,
+    "paye_erreur": 2.8819142622888414,
+    "paye_si_retrait": 874.3581286127167,
+    "seances_reussite": 35.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "126": {
+    "n": 10000,
+    "reussite": 0.1716,
+    "reussite_ic": [
+     0.16433674834966724,
+     0.1791154617841704
+    ],
+    "echec": 0.8284,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8284
+    },
+    "retrait": 0.0788,
+    "retrait_ic": [
+     0.07367961771413,
+     0.08424386251842915
+    ],
+    "paye_moyen": 63.75810375,
+    "paye_erreur": 2.781019883521263,
+    "paye_si_retrait": 809.1129917512692,
+    "seances_reussite": 35.0,
+    "seances_echec": 23.0,
+    "repli_median": 1932.0
+   },
+   "252": {
+    "n": 10000,
+    "reussite": 0.1658,
+    "reussite_ic": [
+     0.15863947618171584,
+     0.17321718833329194
+    ],
+    "echec": 0.8342,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8342
+    },
+    "retrait": 0.0785,
+    "retrait_ic": [
+     0.07338892674433395,
+     0.08393478388725126
+    ],
+    "paye_moyen": 71.19694125000001,
+    "paye_erreur": 3.226836280090775,
+    "paye_si_retrait": 906.9674044585988,
+    "seances_reussite": 36.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   }
+  },
+  "Edge brut juste égal aux frais": {
+   "63": {
+    "n": 10000,
+    "reussite": 0.2381,
+    "reussite_ic": [
+     0.22985367505522367,
+     0.24654746329450863
+    ],
+    "echec": 0.7619,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7619
+    },
+    "retrait": 0.1316,
+    "retrait_ic": [
+     0.12511546320622938,
+     0.13836746679774684
+    ],
+    "paye_moyen": 126.54424125000001,
+    "paye_erreur": 4.416644874660813,
+    "paye_si_retrait": 961.582380319149,
+    "seances_reussite": 33.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "126": {
+    "n": 10000,
+    "reussite": 0.2357,
+    "reussite_ic": [
+     0.22748368554409862,
+     0.24411929599784196
+    ],
+    "echec": 0.7643,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7643
+    },
+    "retrait": 0.1319,
+    "retrait_ic": [
+     0.1254089511670937,
+     0.1386737484378565
+    ],
+    "paye_moyen": 133.310323125,
+    "paye_erreur": 4.737095478918368,
+    "paye_si_retrait": 1010.6923663760426,
+    "seances_reussite": 35.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "252": {
+    "n": 10000,
+    "reussite": 0.236,
+    "reussite_ic": [
+     0.22777991414182858,
+     0.24442283700108597
+    ],
+    "echec": 0.764,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.764
+    },
+    "retrait": 0.1227,
+    "retrait_ic": [
+     0.1164139895805028,
+     0.12927577559457928
+    ],
+    "paye_moyen": 118.03681125,
+    "paye_erreur": 4.257452076530856,
+    "paye_si_retrait": 961.9952017114915,
+    "seances_reussite": 33.0,
+    "seances_echec": 25.0,
+    "repli_median": 1932.0
+   }
+  },
+  "Edge modéré (Sharpe 1)": {
+   "63": {
+    "n": 10000,
+    "reussite": 0.3912,
+    "reussite_ic": [
+     0.3816785273836394,
+     0.40080503066313755
+    ],
+    "echec": 0.6088,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6088
+    },
+    "retrait": 0.2588,
+    "retrait_ic": [
+     0.25030960635740934,
+     0.2674756344595262
+    ],
+    "paye_moyen": 303.05756812500005,
+    "paye_erreur": 7.479890726832054,
+    "paye_si_retrait": 1171.0106960007727,
+    "seances_reussite": 33.0,
+    "seances_echec": 26.0,
+    "repli_median": 1914.0
+   },
+   "126": {
+    "n": 10000,
+    "reussite": 0.3962,
+    "reussite_ic": [
+     0.3866552977241091,
+     0.40582442033890054
+    ],
+    "echec": 0.6038,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6038
+    },
+    "retrait": 0.26,
+    "retrait_ic": [
+     0.2514962430753944,
+     0.2686880761454371
+    ],
+    "paye_moyen": 317.94147000000004,
+    "paye_erreur": 7.906424435976195,
+    "paye_si_retrait": 1222.8518076923078,
+    "seances_reussite": 35.0,
+    "seances_echec": 26.0,
+    "repli_median": 1914.0
+   },
+   "252": {
+    "n": 10000,
+    "reussite": 0.3929,
+    "reussite_ic": [
+     0.38337051147426,
+     0.40251174097803616
+    ],
+    "echec": 0.6071,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6071
+    },
+    "retrait": 0.2581,
+    "retrait_ic": [
+     0.24961744033660874,
+     0.26676833807805433
+    ],
+    "paye_moyen": 304.9697925,
+    "paye_erreur": 7.624522562266534,
+    "paye_si_retrait": 1181.595476559473,
+    "seances_reussite": 35.0,
+    "seances_echec": 26.0,
+    "repli_median": 1914.0
+   }
+  }
+ },
+ "comptes": {
+  "25k": {
+   "Aucun edge, frais payés": {
+    "n": 10000,
+    "reussite": 0.2041,
+    "reussite_ic": [
+     0.19631483838125693,
+     0.21211241185809318
+    ],
+    "echec": 0.7959,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7959
+    },
+    "retrait": 0.0567,
+    "retrait_ic": [
+     0.052335122019208175,
+     0.06140533094160254
+    ],
+    "paye_moyen": 42.691471875,
+    "paye_erreur": 2.0365363472213627,
+    "paye_si_retrait": 752.9360119047619,
+    "seances_reussite": 27.0,
+    "seances_echec": 23.0,
+    "repli_median": 960.0
+   },
+   "Edge modéré (Sharpe 1)": {
+    "n": 10000,
+    "reussite": 0.4385,
+    "reussite_ic": [
+     0.42880004793190873,
+     0.44824718386842943
+    ],
+    "echec": 0.5615,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.5615
+    },
+    "retrait": 0.2144,
+    "retrait_ic": [
+     0.20646666752164583,
+     0.22255267235114357
+    ],
+    "paye_moyen": 203.734108125,
+    "paye_erreur": 4.872502409794473,
+    "paye_si_retrait": 950.2523699860075,
+    "seances_reussite": 27.0,
+    "seances_echec": 24.0,
+    "repli_median": 936.0
+   }
+  },
+  "50k": {
+   "Aucun edge, frais payés": {
+    "n": 10000,
+    "reussite": 0.1635,
+    "reussite_ic": [
+     0.156381092205453,
+     0.17087733870208777
+    ],
+    "echec": 0.8365,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8365
+    },
+    "retrait": 0.0692,
+    "retrait_ic": [
+     0.06438936142774535,
+     0.07434149157364706
+    ],
+    "paye_moyen": 60.505582499999996,
+    "paye_erreur": 2.8819142622888414,
+    "paye_si_retrait": 874.3581286127167,
+    "seances_reussite": 35.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "Edge modéré (Sharpe 1)": {
+    "n": 10000,
+    "reussite": 0.3912,
+    "reussite_ic": [
+     0.3816785273836394,
+     0.40080503066313755
+    ],
+    "echec": 0.6088,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6088
+    },
+    "retrait": 0.2588,
+    "retrait_ic": [
+     0.25030960635740934,
+     0.2674756344595262
+    ],
+    "paye_moyen": 303.05756812500005,
+    "paye_erreur": 7.479890726832054,
+    "paye_si_retrait": 1171.0106960007727,
+    "seances_reussite": 33.0,
+    "seances_echec": 26.0,
+    "repli_median": 1914.0
+   }
+  },
+  "100k": {
+   "Aucun edge, frais payés": {
+    "n": 10000,
+    "reussite": 0.1289,
+    "reussite_ic": [
+     0.12247458859370032,
+     0.1356104150015102
+    ],
+    "echec": 0.8711,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8711
+    },
+    "retrait": 0.0602,
+    "retrait_ic": [
+     0.05570480721909455,
+     0.06503295775307905
+    ],
+    "paye_moyen": 87.64536375,
+    "paye_erreur": 4.921716869481641,
+    "paye_si_retrait": 1455.9030523255813,
+    "seances_reussite": 30.0,
+    "seances_echec": 15.0,
+    "repli_median": 2898.0
+   },
+   "Edge modéré (Sharpe 1)": {
+    "n": 10000,
+    "reussite": 0.2997,
+    "reussite_ic": [
+     0.2907991946382594,
+     0.3087546351114597
+    ],
+    "echec": 0.7003,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7003
+    },
+    "retrait": 0.1797,
+    "retrait_ic": [
+     0.1722983999501964,
+     0.18734758940993818
+    ],
+    "paye_moyen": 361.934353125,
+    "paye_erreur": 12.164227597448143,
+    "paye_si_retrait": 2014.1032449916527,
+    "seances_reussite": 28.0,
+    "seances_echec": 17.0,
+    "repli_median": 2898.0
+   }
+  },
+  "150k": {
+   "Aucun edge, frais payés": {
+    "n": 10000,
+    "reussite": 0.1295,
+    "reussite_ic": [
+     0.12306136856080141,
+     0.1362231742363571
+    ],
+    "echec": 0.8705,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8705
+    },
+    "retrait": 0.0622,
+    "retrait_ic": [
+     0.05763236394328195,
+     0.06710386503538471
+    ],
+    "paye_moyen": 141.4945125,
+    "paye_erreur": 8.079989333371378,
+    "paye_si_retrait": 2274.831390675241,
+    "seances_reussite": 28.0,
+    "seances_echec": 15.0,
+    "repli_median": 4368.0
+   },
+   "Edge modéré (Sharpe 1)": {
+    "n": 10000,
+    "reussite": 0.2974,
+    "reussite_ic": [
+     0.2885199100659771,
+     0.3064356860762748
+    ],
+    "echec": 0.7026,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.7026
+    },
+    "retrait": 0.1808,
+    "retrait_ic": [
+     0.17338005640319099,
+     0.18846508816051477
+    ],
+    "paye_moyen": 577.62109125,
+    "paye_erreur": 18.463925396062574,
+    "paye_si_retrait": 3194.806920630531,
+    "seances_reussite": 28.0,
+    "seances_echec": 17.0,
+    "repli_median": 4368.0
+   }
+  }
+ },
+ "rupture": {
+  "seance": {
+   "Aucun edge, frais payés": {
+    "n": 10000,
+    "reussite": 0.1635,
+    "reussite_ic": [
+     0.156381092205453,
+     0.17087733870208777
+    ],
+    "echec": 0.8365,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8365
+    },
+    "retrait": 0.0692,
+    "retrait_ic": [
+     0.06438936142774535,
+     0.07434149157364706
+    ],
+    "paye_moyen": 60.505582499999996,
+    "paye_erreur": 2.8819142622888414,
+    "paye_si_retrait": 874.3581286127167,
+    "seances_reussite": 35.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "Edge modéré (Sharpe 1)": {
+    "n": 10000,
+    "reussite": 0.3912,
+    "reussite_ic": [
+     0.3816785273836394,
+     0.40080503066313755
+    ],
+    "echec": 0.6088,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6088
+    },
+    "retrait": 0.2588,
+    "retrait_ic": [
+     0.25030960635740934,
+     0.2674756344595262
+    ],
+    "paye_moyen": 303.05756812500005,
+    "paye_erreur": 7.479890726832054,
+    "paye_si_retrait": 1171.0106960007727,
+    "seances_reussite": 33.0,
+    "seances_echec": 26.0,
+    "repli_median": 1914.0
+   },
+   "Sharpe 1, trois trades par jour": {
+    "n": 10000,
+    "reussite": 0.3112,
+    "reussite_ic": [
+     0.30219962398120226,
+     0.3203453738058518
+    ],
+    "echec": 0.6888,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6888
+    },
+    "retrait": 0.1423,
+    "retrait_ic": [
+     0.1355900106570242,
+     0.14928470178169
+    ],
+    "paye_moyen": 321.7340025,
+    "paye_erreur": 10.899211837347627,
+    "paye_si_retrait": 2260.9557449051304,
+    "seances_reussite": 15.0,
+    "seances_echec": 11.0,
+    "repli_median": 1968.0
+   }
+  },
+  "cloture": {
+   "Aucun edge, frais payés": {
+    "n": 10000,
+    "reussite": 0.1635,
+    "reussite_ic": [
+     0.156381092205453,
+     0.17087733870208777
+    ],
+    "echec": 0.8365,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.8365
+    },
+    "retrait": 0.0692,
+    "retrait_ic": [
+     0.06438936142774535,
+     0.07434149157364706
+    ],
+    "paye_moyen": 60.505582499999996,
+    "paye_erreur": 2.8819142622888414,
+    "paye_si_retrait": 874.3581286127167,
+    "seances_reussite": 35.0,
+    "seances_echec": 24.0,
+    "repli_median": 1932.0
+   },
+   "Edge modéré (Sharpe 1)": {
+    "n": 10000,
+    "reussite": 0.3912,
+    "reussite_ic": [
+     0.3816785273836394,
+     0.40080503066313755
+    ],
+    "echec": 0.6088,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6088
+    },
+    "retrait": 0.2588,
+    "retrait_ic": [
+     0.25030960635740934,
+     0.2674756344595262
+    ],
+    "paye_moyen": 303.05756812500005,
+    "paye_erreur": 7.479890726832054,
+    "paye_si_retrait": 1171.0106960007727,
+    "seances_reussite": 33.0,
+    "seances_echec": 26.0,
+    "repli_median": 1908.0
+   },
+   "Sharpe 1, trois trades par jour": {
+    "n": 10000,
+    "reussite": 0.3112,
+    "reussite_ic": [
+     0.30219962398120226,
+     0.3203453738058518
+    ],
+    "echec": 0.6888,
+    "inachevee": 0.0,
+    "raisons": {
+     "marge épuisée": 0.6888
+    },
+    "retrait": 0.1423,
+    "retrait_ic": [
+     0.1355900106570242,
+     0.14928470178169
+    ],
+    "paye_moyen": 321.7340025,
+    "paye_erreur": 10.899211837347627,
+    "paye_si_retrait": 2260.9557449051304,
+    "seances_reussite": 15.0,
+    "seances_echec": 11.0,
+    "repli_median": 1968.0
+   }
+  }
+ }
+}

@@ -1,5 +1,6 @@
 # Topstep Trading Combine 50K (futures, chemin Standard). Lu sur help.topstep.com le 26/11/2026.
 id = "topstep"
+firme = "topstep"               # identité canonique de la société (lot 7b.3) ; le plan ne la remplace jamais
 nom = "Topstep"
 plan = "Trading Combine 50K"
 marche = "futures"

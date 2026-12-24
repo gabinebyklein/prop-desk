@@ -1,5 +1,7 @@
 # DECISIONS — techniques et scientifiques (datées)
 
+> **Note du 24 décembre 2026, expérience L1.** La phrase disant que, sans avantage, LucidFlex perd toujours ou n'a aucune « valeur de loterie » est retirée. Une simulation plus récente donne 10 à 20 % de réussite sans avantage, contre 1 à 12 % dans L1, et l'écart n'est pas expliqué. Le texte ci-dessous reste tel qu'il a été écrit.
+
 ## 2026-12-02
 - **Protocole** (labo/plan.toml) : exploration 2010-2014, construction 2015-2019, validation 2020-2023 (une ouverture),
   final 2024 → (autorisation écrite de Gabin). Univers figé : NQ, ES, RTY, YM, ZN, CL, GC, 6E.

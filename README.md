@@ -2,66 +2,108 @@
 
 [![Tests](https://github.com/gabinebyklein/prop-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/gabinebyklein/prop-desk/actions/workflows/tests.yml) · [Version française](README.fr.md)
 
-Prop Desk looks for intraday trading strategies, tests them, and above all **rejects** them. It then measures what each prop firm challenge is worth, exact rules included. The bot stays on paper until a strategy passes the whole protocol.
+Prop Desk tests trading ideas and rejects the ones that do not hold up. It also simulates prop firm challenges, to measure how much of a pass is luck.
 
-Claude agents propose and criticise hypotheses. Deterministic Python code tests and decides. **No agent can change a verdict or place an order.**
+> **Result so far: no profitable strategy has been demonstrated.** 18 public strategies, then 38 variants in the lab. None is validated once costs are counted.
+
+Personal project by Gabin Eby Klein, first-year management student at iaelyon (Lyon, France). Started in November 2026.
 
 **[See the project page](https://prop-desk-drab.vercel.app)** (in French)
 
-![Prop Desk](captures/accueil.jpg)
+![Prop Desk home page, in French](captures/accueil.jpg)
 
-## Status on 22 December 2026
+## The problem
 
-**38 trials counted, 0 validated edge.** 7 show a real effect before costs; none passes the threshold after costs.
+Try enough settings and you will always find a beautiful curve. It proves nothing. Prop Desk keeps two questions apart:
 
-![Results: 38 trials, none survives costs](captures/resultats.jpg)
+1. **Does this strategy have a real edge?** The lab answers, with rules written before the test.
+2. **How would it fare under a prop firm's rules?** The simulator answers. A prop firm sells an evaluation: reach a profit target without breaching a maximum loss.
 
-- **Late-session momentum is real on volatile days** (+0.20 R before costs, predicted in writing beforehand), but costs make it unprofitable.
-- **Overnight drift is real on the Nasdaq and S&P 500** (+0.19 R before costs, positive 5 years out of 5), and futures costs eat it.
-- **A published result was corrected**: "a coin flip passes the FTMO 2-Step 32% of the time" rested on a single draw. Over 50 draws it is about 25%, and a trader who chains 10 attempts has a median result of −$1,821.
+## How it works
 
-## What stops the lab from fooling itself
+```mermaid
+flowchart LR
+  A[Rule written and frozen] --> B[Data and period checks]
+  B --> C[Backtest, costs included]
+  C --> D[Statistical tests]
+  D --> E{Verdict by code}
+  E --> F[Trial registry, failures included]
+  G[Invented paths] --> H[Challenge simulator]
+  R[Official rules, dated] --> H
+  H --> I[Odds, losses, costs]
+```
 
-| Safeguard | Where |
+| Part | Role | Code |
+|---|---|---|
+| Lab | freezes the rule, protects the periods, counts every lab trial | `desk/labo.py` |
+| Statistics | separates a real effect from luck | `desk/stats.py` |
+| Gates | gives the verdict; a hand-written verdict is refused | `desk/portes.py` |
+| Firm rules | maximum loss, consistency, payouts, contract limits | `desk/regles.py`, `firmes/` |
+| Simulator | replays thousands of attempts | `desk/challenge.py`, `desk/trajectoires.py` |
+
+## Try the demo
+
+Python 3.11 or later. No market data to download.
+
+```bash
+git clone https://github.com/gabinebyklein/prop-desk.git && cd prop-desk
+python3.12 -m venv .venv          # or any Python from 3.11
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m desk.demo_challenge
+```
+
+One to two minutes later, `demo/challenge/` contains a report, a chart and the raw results (in French). The same seed gives the same files.
+
+![Invented account paths under the maximum loss rule](demo/challenge/trajectoires.svg)
+
+**These paths are invented.** They are neither real prices nor performance.
+
+To run the tests: `.venv/bin/python -m pytest -q`. Tests that need price data are skipped without it.
+
+## Results
+
+**Research, on real 2010-2019 data**
+
+| Step | Result |
 |---|---|
-| **Pre-registration**: rules, markets, periods and decision criterion are written before the test and frozen with a sha256 hash | `desk/labo.py`, `labo/prereg/` |
-| **Protected periods**: exploration 2010-2014, construction 2015-2019, validation 2020-2023 (opened once), final test from 2024 (locked) | `labo/plan.toml` |
-| **Chained registry**: each trial carries the hash of the previous one, so an edited line breaks the chain | `labo/registre-public.jsonl` |
-| **Verdicts by code only**: a hand-written verdict is refused | `desk/portes.py` |
-| **Suitable statistics**: stationary block bootstrap, Romano-Wolf, Benjamini-Yekutieli, Deflated Sharpe Ratio, PBO | `desk/stats.py` |
-| **Realistic costs**: a strategy that cannot mathematically cover its costs is rejected at once | `desk/couts.py` |
+| 18 public strategies (Nasdaq), with an earlier and simpler version of the protocol | 18 rejected |
+| 38 variants in the lab (Nasdaq, S&P 500, gold, euro-dollar) | 7 show an effect before costs, 0 validated |
+
+Those 7 variants come from only two effects: an overnight rise on US indices, and a late-session trend on volatile days. Costs wipe them out.
+
+![Results of the 38 variants, in French](captures/resultats.jpg)
+
+**Simulation, on invented paths** (LucidFlex 50K account, 0.5% risk per trade, 10,000 attempts per case)
+
+| | No edge | Sharpe ratio of 1 |
+|---|---|---|
+| Passes the evaluation | 16% | 39% |
+| Gets at least one payout | 7% | 26% |
+
+Someone with no edge passes at least once in ten independent attempts 83% of the time. **Passing one evaluation therefore proves very little.**
 
 ## Who does what
 
-- **Me** (Gabin Eby Klein, first-year management student at iaelyon, Lyon): direction, approval of every experiment and expense, final call when audits disagree.
-- **The AI agents (Claude)**: code and tests, reading papers, cross-review. They are separate agents of the same model, not independent auditors.
+- **Me**: goals, project rules, which experiments are allowed to run, decisions.
+- **AI agents (Claude)**: most of the code and tests, and cross-review. A separate agent reviews important changes. This is not an independent audit.
 - **The code**: the verdict.
-
-## Prop firm rule engine
-
-`desk/regles.py` simulates an account trade by trade, open losses included: fixed or trailing maximum loss, daily loss, consistency rule, minimum days, contract caps, payouts. Each firm has a sheet in `firmes/*.toml` with its official pages and reading date. If a rule is unknown, the simulator refuses to run rather than guess.
 
 ## Public and private
 
-The test engine, the judge, the simulator, the automated tests and the rejected trials are public. Current ideas, sensitive settings and the full registry are private. Recent code lives on a private working branch; `main` publishes the page, the project status and the earlier engine.
-
-## Run it
-
-```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-outils/telecharger.sh              # Nasdaq 100 minute data (free, not redistributable)
-python -m desk bot --jours 5       # the example bot replays 5 sessions, on paper
-pytest                             # tests; those that need price data are skipped without it
-```
-
-Going further (in French): [full README](README.fr.md) · [decisions](DECISIONS.md) · [experiments](EXPERIMENTS.md) · [status](STATUS.md)
+The test engine, the judge, the simulator, the rejected trials and part of the automated tests are public. Current ideas, sensitive settings and the full registry are private. The most recent lab code, with about 2,750 automated tests, stays on a private working branch.
 
 ## Limits
 
-- Free index and currency data (bid prices, no volume): any positive result would have to be confirmed on futures.
-- Prop firms change their rules often.
-- Broker connections have not been tested with a real account.
+- **Earlier trials.** A separate automated search had already tried more than 1.6 million rules on the Nasdaq from 2020 to 2026. Its only two candidates, replayed here, did not replicate. Those rules are not part of the 38 variants, and these years are no longer fresh for the Nasdaq.
+- **Low power.** With the project's rules, it would take about 23 years of results, in the most favourable case, to have an 80% chance of confirming a Sharpe ratio of 1. Validating nothing does not prove there is nothing.
+- Free data (indices, gold, currencies), no real futures contracts. Costs are estimated, not measured.
+- The simulator is simple: constant volatility, fixed costs, usually one trade per day. The official evaluation price and the exact moment the maximum loss triggers are still to be confirmed.
+- An older measurement on historical data gave a 1 to 12% pass rate without an edge, against 10 to 20% here depending on risk. The gap is not explained, so the earlier claim that LucidFlex has no "lottery value" is withdrawn.
+- The registry makes changes visible once they are recorded in git. Before that, a line can still be edited.
+- No real money has been used. Broker connections have not been tested with a real account.
+
+Going further (in French): [case study](ETUDE-DE-CAS.md) · [experiments](EXPERIMENTS.md) · [decisions](DECISIONS.md)
 
 ---
 
-Designed with Claude (Claude Code). All rights reserved, free to read: see [LICENSE](LICENSE). **Not investment advice.**
+Built with Claude (Claude Code). All rights reserved, free to read: see [LICENSE](LICENSE). Not affiliated with the firms mentioned. **Not investment advice.**

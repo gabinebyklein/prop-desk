@@ -57,7 +57,7 @@ def test_perte_du_jour_au_flottant():
 
 
 def test_marge_et_taille_entiere():
-    f = Firme(id="x", nom="x", plan="x", marche="futures", prix=100, prix_mensuel=True, activation=0,
+    f = Firme(id="x", firme="topstep", nom="x", plan="x", marche="futures", prix=100, prix_mensuel=True, activation=0,
               cibles=[3_000], evaluation=Compte(50_000, 2_000, "fin_de_jour", 0, 1_000),
               finance=Compte(50_000, 2_000, "fin_de_jour", 0, None), paiement=Paiement(),
               unite_par_point=2.0, unites_max=50)
@@ -70,7 +70,7 @@ def test_marge_et_taille_entiere():
 
 
 def test_cout_unique():
-    f = Firme(id="x", nom="x", plan="x", marche="cfd", prix=540, prix_mensuel=False, activation=0, cibles=[1],
+    f = Firme(id="x", firme="ftmo", nom="x", plan="x", marche="cfd", prix=540, prix_mensuel=False, activation=0, cibles=[1],
               evaluation=Compte(1, 1), finance=Compte(1, 1), paiement=Paiement(retrait_max=math.inf))
     assert f.cout_evaluation(300) == 540
 

@@ -50,15 +50,16 @@ def cycle(jours, f: Firme, t: Taille, rupture="seance", budget=10, n_chemins=100
     rng = np.random.default_rng(graine)
     n = len(J)
     I = T._matrice_indices(n, T.longueur_bloc(n) * 3, n_chemins, rng)[:, :min(longueur, n)]
-    retraits, achats, reussites, avec_retrait = [], [], [], 0
+    retraits, achats, reussites, avec_retrait, limites = [], [], [], 0, 0
     for c in range(n_chemins):
         chemin = [J[i] for i in I[c]]
         k, payes, nb, ok = 0, 0.0, 0, 0
         while nb < budget and k < len(chemin) - 5:
             r = C.tentative(chemin, k, g, t, horizon)
-            if r["statut"] == "inachevee":
-                break
-            nb += 1
+            if r["statut"] == "inachevee" and not C.limite_technique(r):
+                break                                       # fin du chemin
+            nb += 1                                         # 7b.3.1 : une limite technique est une évaluation
+            limites += C.limite_technique(r)                # achetée, non réussie, et le cycle continue
             payes += r.get("paye", 0.0)
             ok += r["statut"] == "reussie"
             k += r["seances"] + (horizon if r["statut"] == "reussie" else 0)
@@ -73,7 +74,7 @@ def cycle(jours, f: Firme, t: Taille, rupture="seance", budget=10, n_chemins=100
                 part_chemins_avec_retrait=round(avec_retrait / n_chemins, 3),
                 retraits_totaux=dict(moyenne=round(float(R.mean())), mediane=round(float(np.median(R))),
                                      p10=round(float(np.percentile(R, 10))), p90=round(float(np.percentile(R, 90)))),
-                evaluations_utilisees_moy=round(float(A.mean()), 2),
+                evaluations_utilisees_moy=round(float(A.mean()), 2), limite_technique=limites,
                 prix_equilibre_par_evaluation=round(par_eval),
                 lecture="le contrat rapporte en moyenne si le prix d'une évaluation est SOUS le prix d'équilibre ; "
                         "la médiane et le P10 disent ce que vit un trader typique")

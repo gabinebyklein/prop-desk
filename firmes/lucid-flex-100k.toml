@@ -4,6 +4,7 @@
 #   support.lucidtrading.com/en/articles/11508978 (commissions).
 # VERROUILLÉE : tant que `inconnus` n'est pas vide, desk/challenge.py refuse de la simuler.
 id = "lucidflex-100k"
+firme = "lucid"                 # identité canonique de la société (lot 7b.3) ; le plan ne la remplace jamais
 nom = "Lucid"
 plan = "LucidFlex 100K"
 marche = "futures"
@@ -24,7 +25,8 @@ sources = ["https://support.lucidtrading.com/en/articles/12945790-lucidflex-eval
            "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts",
            "https://support.lucidtrading.com/en/articles/16558826-new-live-structure",
            "https://lucidtrading.com/general-faq/",
-           "https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions"]
+           "https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions",
+           "https://support.lucidtrading.com/en/articles/12945808-lucidflex-scaling-plan"]
 notes = "Positions fermées à 16:45 ET (pas de nuit gardée ; trading de nuit 18:00 → 16:45 permis). Bots permis ; HFT, microscalping (> 50 % des gains en ≤ 5 s) et couverture interdits. Commissions MNQ 0,50 $ / côté, NQ 1,75 $ / côté. La page des retraits dit « 50 % du solde » dans le texte et « 50 % du profit » dans son tableau : le tableau est retenu."
 inconnus = ["prix de l'évaluation", "perte max : déclenchée en séance (flottant) ou seulement à la clôture ?", "programme et taille choisis par Gabin"]
 
@@ -39,6 +41,19 @@ taille = 100000
 perte_max = 3000
 dd = "fin_de_jour"
 dd_blocage = 100
+
+# Scaling plan du compte financé (aucun en évaluation) : taille permise selon le profit simulé, actualisée
+# en fin de séance. Page officielle datée du 6 mai 2026, relevée le 5 déc 2026 (lot 7b) ; copie archivée :
+# firmes/sources/2026-12-05-lucidflex-scaling-plan.md
+paliers_source = "https://support.lucidtrading.com/en/articles/12945808-lucidflex-scaling-plan"
+paliers_date = "2026-05-06"
+paliers_releve_le = "2026-12-05"
+paliers = [
+    { profit_min = 0, minis = 3, micros = 30 },
+    { profit_min = 1000, minis = 4, micros = 40 },
+    { profit_min = 2000, minis = 5, micros = 50 },
+    { profit_min = 3000, minis = 6, micros = 60 },
+]
 
 [paiement]
 partage = 0.9

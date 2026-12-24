@@ -19,10 +19,23 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-from .regles import Etat, Firme
+from .regles import Etat, Firme, plafond_unites
 from .taille import Taille
 
-MAX_SEANCES = 250          # une tentative qui n'a rien donné en un an est comptée comme ratée
+MAX_SEANCES = 250          # limite TECHNIQUE de simulation (un an) : une tentative encore ouverte à ce stade est
+                           # « inachevee », ni réussie ni ratée (décision P-2, lot 7b.3) ; aucune firme modélisée
+                           # n'a de durée maximale (duree_max absente des huit fichiers)
+RAISON_LIMITE = f"limite technique de simulation : {MAX_SEANCES} séances sans réussite ni échec"
+
+
+def limite_technique(r: dict) -> bool:
+    """Tentative arrêtée par MAX_SEANCES. Lot 7b.3.1 : dans les statistiques (simule, optimise, cycle), elle compte
+    EXACTEMENT comme l'ancienne « ratee » d'avant le lot 7b.3 : une tentative de plus au dénominateur, une
+    non-réussite, son coût d'évaluation (une fois, `cout`), un gain nul (aucun retrait possible pendant
+    l'évaluation). Seule différence : elle n'est pas un échec métier, donc absente de `raisons`, et comptée à part
+    (`limite_technique`). À ne pas confondre avec l'« inachevee » sans raison de la fin des données, qui reste
+    écartée."""
+    return r["statut"] == "inachevee" and r.get("raison") == RAISON_LIMITE
 COLS = ["R", "mae_R", "mfe_R", "dd_R", "risque"]
 INV = ["R_inverse", "mae_R_inverse", "mfe_R_inverse", "dd_R_inverse", "risque"]
 
@@ -58,7 +71,8 @@ def _journee(f: Firme, e: Etat, t: Taille, jour, cible, stats):
         if n == 0:
             stats["sautes"] += 1
             continue
-        if f.unites_max is not None and n == f.unites_max:
+        plafond = plafond_unites(f, e)
+        if plafond is not None and n == plafond:
             stats["plafonnes"] += 1
         usd = n * f.unite_par_point * risque
         a_trade = True
@@ -72,7 +86,9 @@ def _journee(f: Firme, e: Etat, t: Taille, jour, cible, stats):
     return pnl, a_trade, True
 
 
-def tentative(jours, k0, f: Firme, t: Taille, horizon=63) -> dict:
+def tentative(jours, k0, f: Firme, t: Taille, horizon=63, trace: list | None = None) -> dict:
+    """`trace` (lot 9.6-A, facultatif) : liste remplie à chaque clôture de l'évaluation de (solde, plancher, pire baisse
+    depuis le plus haut solde, latent compris). Mesure seule : le résultat rendu est le même avec ou sans."""
     if f.inconnus:
         raise ValueError(f"{f.id} : règles non vérifiées ({', '.join(f.inconnus)}) — simulation refusée")
     stats = Counter()
@@ -86,11 +102,13 @@ def tentative(jours, k0, f: Firme, t: Taille, horizon=63) -> dict:
             if f.duree_max is not None and k - debut >= f.duree_max:
                 return dict(statut="ratee", raison="temps écoulé", seances=k - k0,
                             cout=f.cout_evaluation(k - k0), stats=stats)
-            if k - k0 >= MAX_SEANCES:
-                return dict(statut="ratee", raison="un an sans atteindre l'objectif", seances=k - k0,
+            if k - k0 >= MAX_SEANCES:                      # P-2 : pas un échec métier, pas une réussite
+                return dict(statut="inachevee", raison=RAISON_LIMITE, seances=k - k0,
                             cout=f.cout_evaluation(k - k0), stats=stats)
             pnl, a_trade, vivant = _journee(f, e, t, jours[k], cible, stats)
             k += 1
+            if trace is not None:
+                trace.append((e.solde, e.plancher, e.repli_max))
             if not vivant:
                 return dict(statut="ratee", raison=e.raison, seances=k - k0, cout=f.cout_evaluation(k - k0), stats=stats)
             jours_trades += a_trade
@@ -141,9 +159,9 @@ def simule(jours, f: Firme, t: Taille, pas=1, horizon=63) -> dict:
     if f.inconnus:
         raise ValueError(f"{f.id} : règles non vérifiées ({', '.join(f.inconnus)}) — simulation refusée")
     res = [tentative(jours, k0, f, t, horizon) for k0 in range(0, len(jours), pas)]
-    finies = [r for r in res if r["statut"] != "inachevee"]
+    finies = [r for r in res if r["statut"] != "inachevee" or limite_technique(r)]   # 7b.3.1 : voir limite_technique
     if not finies:
-        return dict(n=0)
+        return dict(n=0, limite_technique=0)                # ligne vide : aucune issue connue, rien d'inventé
     ok = [r for r in finies if r["statut"] == "reussie"]
     st = sum((r["stats"] for r in res), Counter())
     cout = float(np.mean([r["cout"] for r in finies]))
@@ -157,6 +175,7 @@ def simule(jours, f: Firme, t: Taille, pas=1, horizon=63) -> dict:
         paye_si_reussie=round(float(np.mean([r["paye"] for r in ok]))) if ok else 0,
         premier_retrait=round(float(np.mean([r["premier"] is not None for r in ok])) * 100, 1) if ok else 0.0,
         raisons=dict(Counter(r["raison"] for r in finies if r["statut"] == "ratee").most_common()),
+        limite_technique=sum(map(limite_technique, finies)),
         sautes=round(st["sautes"] / max(st["trades"], 1) * 100, 1),
         plafonnes=round(st["plafonnes"] / max(st["trades"], 1) * 100, 1))
 
@@ -171,9 +190,15 @@ def optimise(jours, jours_hasard, f: Firme, risques=RISQUES, modes=("fixe", "cib
         for r in risques:
             t = Taille(risque=r, mode=mode)
             s = simule(jours, f, t, pas, horizon)
-            if jours_hasard:
-                h = [simule(jh, f, t, pas * 2, horizon) for jh in jours_hasard]
-                s["hasard_taux"] = round(float(np.mean([x["taux"] for x in h])), 1)
-                s["hasard_esperance"] = round(float(np.mean([x["esperance"] for x in h])))
+            if jours_hasard:                                # moyenne sur les seules histoires avec une issue
+                h = [x for x in (simule(jh, f, t, pas * 2, horizon) for jh in jours_hasard) if x["n"]]
+                s["hasard_taux"] = round(float(np.mean([x["taux"] for x in h])), 1) if h else None
+                s["hasard_esperance"] = round(float(np.mean([x["esperance"] for x in h]))) if h else None
             lignes.append(dict(firme=f.id, mode=mode, risque=r, **s))
-    return sorted(lignes, key=lambda x: -x["esperance"])
+    return par_esperance(lignes)
+
+
+def par_esperance(lignes: list[dict]) -> list[dict]:
+    """Lignes triées par espérance décroissante ; une ligne vide (n = 0, sans espérance) vient après toutes les
+    autres, jamais classée gagnante ni perdante (lot 7b.3.1)."""
+    return sorted(lignes, key=lambda x: (x["n"] == 0, -x.get("esperance", 0)))

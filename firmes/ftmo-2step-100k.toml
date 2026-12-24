@@ -1,5 +1,6 @@
 # FTMO Challenge 2-Step, compte de 100 000 $ (CFD US100). Lu sur ftmo.com le 26/11/2026.
 id = "ftmo-2step"
+firme = "ftmo"                  # identité canonique de la société (lot 7b.3) ; le plan ne la remplace jamais
 nom = "FTMO"
 plan = "2-Step 100K"
 marche = "cfd"

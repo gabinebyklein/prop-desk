@@ -1,5 +1,7 @@
 # STATUS — 2026-12-02
 
+> **Document d'archive.** Il décrit l'état du 2 décembre 2026. L'état actuel est dans le [README](README.fr.md). La phrase « sans avantage, Lucid perd quel que soit son prix » n'est plus défendue : deux mesures se contredisent et l'écart n'est pas expliqué.
+
 Branche de travail : `labo` (locale, rien poussé). Tests : 113 verts. Registre : 3 lignes, chaîne intacte.
 
 ## État
